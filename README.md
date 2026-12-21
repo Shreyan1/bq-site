@@ -14,6 +14,14 @@ network.html      the mentor network: builder and senior mentors, how networking
                   cycle, BQ's promise to mentors
 venues.html       generated: one open page listing spaces for tech events, with capacity, terms, contact
                   details, filters and an FAQ. Built from data/venues.json by tools/build_venues.py
+founders.html     for founders: what the accelerator gives, the four steps, the terms (including equity), the
+                  investor dinner and an FAQ
+about.html        the three founders (portraits in assets/photos/team/, cropped from the sponsorship proposal)
+                  and why BQ exists. Linked from the footer, the investors and partners dinner sections
+privacy.html      privacy policy: what the forms collect, the services that handle it, retention, deletion
+terms.html        terms and the refund policy for founder seats. The refund rules (full refund if BQ cancels or
+                  moves the date, or if the founder cancels 7 days or more before) are a first draft set on
+                  21 December 2026: have a lawyer read both legal pages, and add the registered entity's name
 apply.html        "Work with us", a short letter in numbered parts, each on its own soft panel. Four main ways in
                   (university, industry partner or sponsor, investor, mentor), plus a builder option that
                   points to the event application and The BQ Brief; the questions and the "What happens next"
@@ -42,7 +50,7 @@ favicon.ico       16, 32 and 48 px, also from ../logo
 tools/            build_venues.py (generates venues.html), build_land.mjs (hero map), check_site.py (checks, see below)
 ```
 
-The header, footer and pencil filter are repeated on every page. If you change one, change all eight. 404.html uses root-relative links (`/network.html`) so it works at any path.
+The header, footer and pencil filter are repeated on every page. If you change one, change every page. The Venues page is out of the footer and the sitemap while its listings are samples; put both back when it has real listings. 404.html uses root-relative links (`/network.html`) so it works at any path.
 
 ## Preview locally
 
@@ -122,7 +130,9 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 - [ ] Domain bought. Then add canonical links, `og:url`, and a `url` and `logo` in the Organization JSON-LD. Replace `YOUR-DOMAIN` in `sitemap.xml` and uncomment the sitemap line in `robots.txt`
 - [ ] Trademark check on the logo as a device mark, as well as the name
 - [ ] Registration and payment for the evenings: pick the tool, put it on a subdomain, and link it from invitations. The request form on this site only collects requests
-- [ ] 1200x630 PNG for `og:image`
+- [x] 1200x630 PNG for `og:image` (`assets/og.png`, on every page, 21 December 2026)
+- [ ] Name the registered entity in the footer and on `terms.html`, and have a lawyer read `privacy.html` and `terms.html`
+- [ ] Analytics: none yet. If a counter is added, name it in `privacy.html`, which says the site runs none
 - [x] Form endpoint approved and set (Web3Forms), plus a privacy note next to the form
 - [x] Contact email in the footer (hello@buildersquorum.com, 19 October 2026)
 - [ ] Venues: about 20 confirmed listings with photos before the page is shared, each with written agreement to publish its contact, and a named owner who rechecks every listing every three months
@@ -131,7 +141,7 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 
 Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word in the home lede, the FAQ, meta descriptions and JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors." It matches the description in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
 
-Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. BQ does not invest money yet, so never say or imply that it funds, invests in or takes equity in teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
+Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. Equity (decided by Shreyan, 21 December 2026): "BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort." Use that sentence word for word (founders page, home FAQ and its FAQPage data, terms page). BQ does not promise investment, so never say or imply that it funds teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
