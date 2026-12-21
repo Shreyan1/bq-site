@@ -57,7 +57,7 @@ KNOWN = {
     ('writing-places', 'apply.html'):
         'The organiser and venue options on the form list Delhi NCR areas for the venues page (same decision as venues.html).',
     ('writing-places', 'waitlist.html'):
-        'The application page for the investor dinner names where it happens. It is noindex and out of the '
+        'The application page names where the investor dinner happens. It is noindex and out of the '
         'header nav and the sitemap (9 November 2026).',
     ('writing-places', 'about.html'):
         'The founders\' credentials name the organisations and communities they come from (21 December 2026).',

@@ -1,5 +1,4 @@
-// Builders' Quorum applications: receives the application form on waitlist.html (the first
-// event) and adds each application as a row in this Google Sheet. It is not part of the
+// Builders' Quorum applications: receives the application form on waitlist.html and adds each application as a row in this Google Sheet. It is not part of the
 // published site.
 //
 // Setup, once (about five minutes). It works from Drive or from inside a sheet:

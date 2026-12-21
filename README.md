@@ -24,13 +24,14 @@ terms.html        terms and the refund policy for founder seats. The refund rule
                   21 December 2026: have a lawyer read both legal pages, and add the registered entity's name
 apply.html        "Work with us", a short letter in numbered parts, each on its own soft panel. Four main ways in
                   (university, industry partner or sponsor, investor, mentor), plus a builder option that
-                  points to the event application and The BQ Brief; the questions and the "What happens next"
+                  points to the application page and The BQ Brief; the questions and the "What happens next"
                   column change with the choice. The organiser and venue options only appear when a link
                   from the venues page asks for them. Links can preselect a role:
                   apply.html?role=campus | partner | investor | member | builder | reader | organiser | venue
                   apply.html?role=organiser&venue=Name fills in the space the organiser picked
-waitlist.html     the application page for the first event (noindex, not in the nav or sitemap). Linked as
-                  "Apply for the first event" from the home page and every footer. See "Waitlist" below
+waitlist.html     the application page for Builders’ Quorum itself (noindex, not in the nav or sitemap). Linked as
+                  "Apply to Builders’ Quorum" from the home page, the founders page and every footer. The
+                  investor dinner is a short section below the form. See "Waitlist" below
 styles.css        design tokens at the top, then components, then motion
 main.js           nav, scroll reveal, sketch drawing, tabs, form, and lazy-loading the hero field
 src/field.js      the home hero's Three.js scene. Built into assets/field.js with `npm install` then
@@ -85,18 +86,18 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 
 ## Waitlist
 
-`waitlist.html` is the founder application page for the BQ Investor Dinner (Saturday 30 January 2027, Delhi, venue not booked yet). The dinner is built for 20 to 30 angel and early-stage investors; a small group of founders join on paid seats, and it has one title sponsor and two co-sponsors (shown in `partners.html#dinner` and `investors.html#dinner`). No price is published; the payment link goes to selected founders. It keeps its file name so existing and UTM links still work. BQ reads every application and selects the founders, who then get the venue and a payment link. It is the one page that names a place outside the footer, so it stays out of search (`noindex`), the main nav and the sitemap, and `tools/check_site.py` lists it as KNOWN.
+`waitlist.html` is the application page for Builders’ Quorum, the accelerator. The site’s main call to action is "Apply to Builders’ Quorum" (decided by Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for the dinner, and BQ invites the investors itself. Founders for the dinner are selected by BQ from the same applications. The first event is the BQ Investor Dinner (Saturday 30 January 2027, Delhi, venue not booked yet). The dinner is built for 20 to 30 angel and early-stage investors; a small group of founders join on paid seats, and it has one title sponsor and two co-sponsors (shown in `partners.html#dinner` and `investors.html#dinner`). No price is published; the payment link goes to selected founders. It keeps its file name so existing and UTM links still work. BQ reads every application and selects the founders, who then get the venue and a payment link. It is the one page that names a place outside the footer, so it stays out of search (`noindex`), the main nav and the sitemap, and `tools/check_site.py` lists it as KNOWN.
 
 The dinner details are partly drafts. When they change, update these lines (search for the wording shown):
 
 | Detail | Wording now | Where |
 |---|---|---|
-| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` (title, description, link-preview title, hero, event facts, consent line), every footer and `404.html` ("Apply for the investor dinner"), the home hero, builders card, FAQ and closing band, `investors.html#dinner`, `partners.html#dinner`, `apply.html` (founder option, its step and next steps), the share text in `main.js` |
-| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` event facts ("When", "Where") and "Where and when is it?", the home closing band, `investors.html#dinner`, `partners.html#dinner` |
-| Venue | "Delhi, with the venue shared with selected founders" | `waitlist.html` event facts ("When", "Where") and "Where and when is it?" |
-| Investors | "20 to 30 angel and early-stage investors" | `waitlist.html`, `investors.html#dinner`, `partners.html#dinner` |
+| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` ("First event" fact, "The first event" section, "Before you send", next steps and two answers), the home FAQ and its FAQPage data, `founders.html#dinner` and its cost answer, `investors.html#dinner`, `partners.html#dinner` |
+| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` "First event" fact, "The first event" section and "When and where is the investor dinner?", the home FAQ, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
+| Venue | "in Delhi", with the venue shared with selected founders | `waitlist.html` "The first event" section and "When and where is the investor dinner?" |
+| Investors | "20 to 30 angel and early-stage investors" | `waitlist.html`, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
 | Sponsors | "one title sponsor and two co-sponsors", standees in the room | `partners.html#dinner` |
-| Founder seat | "Paid, only after you are selected" (no price on the site) | `waitlist.html` event facts, "Before you send" and the cost answer; the home FAQ and its FAQPage data |
+| Founder seat | "Paid, only after you are selected" (no price on the site) | `waitlist.html` "Before you send" and the cost answer; the home FAQ and its FAQPage data; `founders.html` |
 | Applications close | not stated | add a closing date to the home closing band and the `waitlist.html` intro ("Four short parts...") when there is one |
 
 Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published. The founder seat is paid only after selection; the page never shows a pay button or a price.
