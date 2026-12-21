@@ -802,7 +802,7 @@ main { counter-reset: sec; }
   text-wrap: balance;
 }
 .statement-text em { color: var(--accent); }
-.statement-live .word { color: #CFCDC6; transition: color 0.35s ease; }
+.statement-live .word { color: #8F8D86; transition: color 0.35s ease; }
 .statement-live .word.lit { color: var(--ink); }
 .statement-live em .word.lit { color: var(--accent); }
 .statement-by { margin-top: 2.5rem; text-align: center; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
@@ -1950,6 +1950,7 @@ h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08;
 }
 
 /* The dark chapter: who should apply, then the builders reel. */
+.section-ink .eyebrow::before { background: var(--paper); }
 :where(.home) .who-chapter { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .types { display: grid; margin-top: clamp(2.5rem, 5vw, 4rem); padding: 0; list-style: none; border-top: 1px solid rgb(255 255 255 / 0.18); }
 .types li { display: grid; align-content: start; gap: 0.625rem; padding-block: 1.75rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
@@ -2015,8 +2016,11 @@ main:has(.close) + .site-footer { border-top: 1px solid #2C2C33; }
 .header-apply { display: none; }
 @media (min-width: 56rem) { .nav-work { display: none; } }
 @media (max-width: 55.99rem) {
-  .js .header-apply { display: inline-flex; align-items: center; margin-left: auto; margin-right: 0.5rem; min-height: 2.375rem; padding: 0 1rem; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .js .header-apply { display: inline-flex; align-items: center; margin-left: auto; margin-right: 0.5rem; min-height: 2.75rem; padding: 0 1rem; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .js .header-apply + .nav-toggle { min-height: 2.75rem; }
   .js .nav-apply { display: none; }
+  /* Without scripts the menu is always open, so a sticky header would cover the page. */
+  html:not(.js) .site-header { position: static; }
 }
 @media (max-width: 25.99rem) {
   .js .header-apply, .js .nav-toggle { padding-inline: 0.8125rem; letter-spacing: 0.1em; }
