@@ -1089,6 +1089,10 @@ h3, .btn, .site-nav a, .nav-toggle, label, .label, .eyebrow, .tag, summary, stro
 .section:has(> .wrap > .cta-band) { padding-block: clamp(2.5rem, 4vw, 4rem) clamp(3rem, 5vw, 5rem); }
 .section:has(> .wrap > .cta-band) + .section, .statement + .section:has(.cta-band) { border-top: 0; }
 .cta-band { padding: clamp(2rem, 5vw, 4.5rem); }
+/* On a phone the longest button label, "Apply to Builders' Quorum", must stay on one line. */
+@media (max-width: 30rem) { .cta-band { padding-inline: 1.125rem; } }
+@media (min-width: 22.5rem) and (max-width: 30rem) { .cta-band .btn { white-space: nowrap; } }
+@media (min-width: 22.5rem) and (max-width: 23.5rem) { .cta-band .btn { letter-spacing: 0.08em; } }
 .cta-band .intro { max-width: 34rem; }
 @media (min-width: 56rem) {
   .cta-band { grid-template-columns: 1fr; }

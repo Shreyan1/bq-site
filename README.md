@@ -31,7 +31,7 @@ apply.html        "Work with us", a short letter in numbered parts, each on its 
                   apply.html?role=organiser&venue=Name fills in the space the organiser picked
 waitlist.html     the application page for Builders’ Quorum itself (noindex, not in the nav or sitemap). Linked as
                   "Apply to Builders’ Quorum" from the home page, the founders page and every footer. The
-                  investor dinner is a short section below the form. See "Waitlist" below
+                  investor dinner is one answer in its questions. See "Waitlist" below
 styles.css        design tokens at the top, then components, then motion
 main.js           nav, scroll reveal, sketch drawing, tabs, form, and lazy-loading the hero field
 src/field.js      the home hero's Three.js scene. Built into assets/field.js with `npm install` then
@@ -92,10 +92,11 @@ The dinner details are partly drafts. When they change, update these lines (sear
 
 | Detail | Wording now | Where |
 |---|---|---|
-| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` ("First event" fact, "The first event" section, "Before you send", next steps and two answers), the home FAQ and its FAQPage data, `founders.html#dinner` and its cost answer, `investors.html#dinner`, `partners.html#dinner` |
-| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` "First event" fact, "The first event" section and "When and where is the investor dinner?", the home FAQ, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
-| Venue | "in Delhi", with the venue shared with selected founders | `waitlist.html` "The first event" section and "When and where is the investor dinner?" |
-| Investors | "20 to 30 angel and early-stage investors" | `waitlist.html`, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
+| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` (the cost answer and "What is the BQ Investor Dinner?"), the home FAQ and its FAQPage data, `founders.html#dinner` and its cost answer, `investors.html#dinner`, `partners.html#dinner` |
+| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` "What is the BQ Investor Dinner?", the home FAQ, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
+| Venue | "in Delhi", with the venue shared with selected founders | `waitlist.html` "What is the BQ Investor Dinner?" |
+| Investors | "20 to 30 angel and early-stage investors" | `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
+| Cost | "There is no fee to apply. The investor dinner is a separate, ticketed event: only founders BQ selects for it pay for a seat." | the cost answers on `index.html` (and its FAQPage data), `waitlist.html` and `founders.html` |
 | Sponsors | "one title sponsor and two co-sponsors", standees in the room | `partners.html#dinner` |
 | Founder seat | "Paid, only after you are selected" (no price on the site) | `waitlist.html` "Before you send" and the cost answer; the home FAQ and its FAQPage data; `founders.html` |
 | Applications close | not stated | add a closing date to the home closing band and the `waitlist.html` intro ("Four short parts...") when there is one |

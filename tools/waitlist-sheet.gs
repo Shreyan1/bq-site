@@ -1,5 +1,5 @@
-// Builders' Quorum applications: receives the application form on waitlist.html and adds each application as a row in this Google Sheet. It is not part of the
-// published site.
+// Builders' Quorum applications: receives the application form on waitlist.html and adds
+// each application as a row in this Google Sheet. It is not part of the published site.
 //
 // Setup, once (about five minutes). It works from Drive or from inside a sheet:
 // 1. In the BQ Google account, open script.google.com (or Drive > New > More > Google Apps
