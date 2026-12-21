@@ -59,6 +59,10 @@ KNOWN = {
     ('writing-places', 'waitlist.html'):
         'The application page for the investor dinner names where it happens. It is noindex and out of the '
         'header nav and the sitemap (9 November 2026).',
+    ('writing-places', 'about.html'):
+        'The founders\' credentials name the organisations and communities they come from (21 December 2026).',
+    ('writing-places', 'terms.html'):
+        'The terms name the governing law (21 December 2026).',
     ('writing-places', 'venues.html'):
         'venues.html is about Delhi NCR by design (7 October decision) but the 11 October "global first" rule '
         'says nothing outside the footer names Indian places. Founders to decide: keep, or make the page '
