@@ -1900,6 +1900,8 @@ html:not(.js) .hero-field { display: none; }
 :where(.home) .statement { padding-block: clamp(4rem, 8vw, 6.5rem) clamp(1.5rem, 3vw, 2.5rem); }
 :where(.home) .statement + .section { border-top: 0; }
 :where(.home) .numbered li { padding-block: 1.375rem; }
+/* Titles in the terms list break evenly, so "opt-in" is not split at its hyphen. */
+.numbered strong { text-wrap: balance; }
 h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08; max-width: 24ch; }
 
 /* Loud sections drop the numbered rail and use the full width. */
