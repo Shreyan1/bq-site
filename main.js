@@ -165,7 +165,7 @@ if (statement && !reduceMotion) {
   const words = statement.querySelectorAll('.word');
   const light = () => {
     const box = statement.getBoundingClientRect();
-    const progress = (window.innerHeight * 0.8 - box.top) / (box.height + window.innerHeight * 0.3);
+    const progress = (window.innerHeight * 0.9 - box.top) / (box.height + window.innerHeight * 0.15);
     const lit = Math.round(Math.min(1, Math.max(0, progress)) * words.length);
     words.forEach((word, i) => word.classList.toggle('lit', i < lit));
   };
