@@ -4,7 +4,7 @@
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 const FORM_ACCESS_KEY = 'd71b280b-35eb-4fa5-8d68-7c6d44b62ac5';
 
-// Applications for the first event (waitlist.html) go to a Google Sheet through an Apps Script
+// Applications for the investor dinner (waitlist.html) go to a Google Sheet through an Apps Script
 // web app. Paste its /exec address here once it is deployed (tools/waitlist-sheet.gs has the
 // steps). While it is empty, applications are emailed through Web3Forms like the apply form.
 const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPWk3cVELRnvJ_m6UTF7piuvnA1EcQWFgNvJsTySGT1HzWqhNLQYStj5InW41KqkNV/exec';
@@ -570,7 +570,7 @@ if (wl) {
     const link = new URL(location.pathname, location.origin);
     link.searchParams.set('ref', code);
     document.getElementById('wl-share-link').value = link.href;
-    document.getElementById('wl-whatsapp-share').href = `https://wa.me/?text=${encodeURIComponent(`I’ve applied for the first Builders’ Quorum event. Open to apply, selected to build. Apply here: ${link.href}`)}`;
+    document.getElementById('wl-whatsapp-share').href = `https://wa.me/?text=${encodeURIComponent(`I’ve applied for a founder seat at the BQ Investor Dinner. Builders’ Quorum is a startup accelerator. Apply here: ${link.href}`)}`;
 
     if (card) {
       card.querySelector('.wl-card-no').textContent = `No. ${code}`;

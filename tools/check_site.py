@@ -57,7 +57,7 @@ KNOWN = {
     ('writing-places', 'apply.html'):
         'The organiser and venue options on the form list Delhi NCR areas for the venues page (same decision as venues.html).',
     ('writing-places', 'waitlist.html'):
-        'The application page for the first event names where it happens. It is noindex and out of the '
+        'The application page for the investor dinner names where it happens. It is noindex and out of the '
         'header nav and the sitemap (9 November 2026).',
     ('writing-places', 'venues.html'):
         'venues.html is about Delhi NCR by design (7 October decision) but the 11 October "global first" rule '

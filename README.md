@@ -5,7 +5,7 @@ Plain HTML, CSS and a little JS. No framework. Only venues.html and assets/field
 ```
 index.html        home: hero ("Build what’s worth building."), the problem (three questions), how BQ works
                   in four steps, who it is for, the builders reel, real problems, four doors, pilot first, FAQ
-universities.html a mentored venture cohort: what students get, the 12-week cycle, mentors, what a
+universities.html an accelerator cohort for students: what students get, the 12-week cycle, mentors, what a
                   university gets and commits, the pilot, ground rules
 partners.html     for industry partners and sponsors: the challenge partner offer and commitments, the six
                   ways to partner, plus the hidden "Backed by" section
@@ -77,20 +77,21 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 
 ## Waitlist
 
-`waitlist.html` is the application page for BQ's first event. It keeps its file name so existing and UTM links still work. Anyone who builds can apply; BQ reads every application and selects a mixed group of tech and business builders, who then get the date and the venue. It is the one page that names a place outside the footer, so it stays out of search (`noindex`), the main nav and the sitemap, and `tools/check_site.py` lists it as KNOWN.
+`waitlist.html` is the founder application page for the BQ Investor Dinner (Saturday 30 January 2027, Delhi, venue not booked yet). The dinner is built for 20 to 30 angel and early-stage investors; a small group of founders join on paid seats, and it has one title sponsor and two co-sponsors (shown in `partners.html#dinner` and `investors.html#dinner`). No price is published; the payment link goes to selected founders. It keeps its file name so existing and UTM links still work. BQ reads every application and selects the founders, who then get the venue and a payment link. It is the one page that names a place outside the footer, so it stays out of search (`noindex`), the main nav and the sitemap, and `tools/check_site.py` lists it as KNOWN.
 
-The event details are written in general terms until the founders confirm them. When they do, change these lines (search for the wording shown):
+The dinner details are partly drafts. When they change, update these lines (search for the wording shown):
 
-| Detail | General wording now | Where |
+| Detail | Wording now | Where |
 |---|---|---|
-| Event name | "the first event", "the first Builders’ Quorum event", "the first BQ event" | `waitlist.html` (title, description, link-preview title, hero, event facts, consent line), every footer and `404.html` ("Apply for the first event"), the home hero, builders card and closing band, `apply.html` (builder option, its step and next steps), the share text in `main.js` |
-| Date | "December, about four to five hours"; "in December" | `waitlist.html` event facts and the "Where and when is it?" answer |
-| Number of builders | "A small group" | `waitlist.html` event facts and the "On the day" intro |
-| Ticket | "Paid only after selection, if there is one"; "If the event has a ticket price, you pay it only after you are selected" | `waitlist.html` event facts, "Before you send" and the cost answer; the home FAQ and its FAQPage data |
-| Agenda | Three rows: Real problems, Mixed teams, Build and test | `waitlist.html`, "On the day" |
-| Applications close | "Applications for the first event are open now" | the home closing band; add a closing date to the `waitlist.html` intro ("Four short parts...") too |
+| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` (title, description, link-preview title, hero, event facts, consent line), every footer and `404.html` ("Apply for the investor dinner"), the home hero, builders card, FAQ and closing band, `investors.html#dinner`, `partners.html#dinner`, `apply.html` (founder option, its step and next steps), the share text in `main.js` |
+| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` event facts ("When", "Where") and "Where and when is it?", the home closing band, `investors.html#dinner`, `partners.html#dinner` |
+| Venue | "Delhi, with the venue shared with selected founders" | `waitlist.html` event facts ("When", "Where") and "Where and when is it?" |
+| Investors | "20 to 30 angel and early-stage investors" | `waitlist.html`, `investors.html#dinner`, `partners.html#dinner` |
+| Sponsors | "one title sponsor and two co-sponsors", standees in the room | `partners.html#dinner` |
+| Founder seat | "Paid, only after you are selected" (no price on the site) | `waitlist.html` event facts, "Before you send" and the cost answer; the home FAQ and its FAQPage data |
+| Applications close | not stated | add a closing date to the home closing band and the `waitlist.html` intro ("Four short parts...") when there is one |
 
-Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published. If there is a ticket price, it is paid only after selection; the page never shows a pay button.
+Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published. The founder seat is paid only after selection; the page never shows a pay button or a price.
 
 - Where applications go: a private Google Sheet, through the Apps Script in `tools/waitlist-sheet.gs` (setup steps at the top of that file). Its web app address is in `WAITLIST_ENDPOINT` in `main.js`. After changing the script, redeploy it (Deploy > Manage deployments > Edit > New version), or the live address keeps the old columns.
 - The sheet: an Applications tab with one row per application, a "Repeat email" flag, and Status and Notes columns for selection. An older Requests tab from the seat requests is left as it was. `setup()` also rebuilds a Summary tab that counts every answer (kind of builder, team, role, experience, interest areas, area, where people heard about BQ).
@@ -128,7 +129,9 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 
 ## Positioning
 
-Repositioned in December 2026. Builders’ Quorum is an open-to-apply, selected-to-build venture programme. Tech and business builders team up on real problems from industry, work them through with experienced mentors and pitch the strongest to early-stage investors. Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
+Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word in the home lede, the FAQ, meta descriptions and JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors." It matches the description in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
+
+Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. BQ does not invest money yet, so never say or imply that it funds, invests in or takes equity in teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
