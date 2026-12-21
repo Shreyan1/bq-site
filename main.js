@@ -62,6 +62,12 @@ function setNav(open) {
 
 toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+// Escape closes the open menu and hands focus back to the button that opened it.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+  setNav(false);
+  toggle.focus();
+});
 
 // Journey dots: fewer at each stage. Illustrative, not data.
 document.querySelectorAll('.dots').forEach((box) => {

@@ -2006,3 +2006,18 @@ h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08;
 .close .btn-ghost:hover { background: var(--paper); color: var(--ink); }
 @media (min-width: 56rem) { .close-rest { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
 main:has(.close) + .site-footer { border-top: 1px solid #2C2C33; }
+
+/* Header: "Apply" is the header button on every page. On wide screens it replaces "Work
+   with us", which stays in the footer and in the phone menu. On phones it is a small pill
+   beside Menu, so applying is always one tap away. */
+.header-apply { display: none; }
+@media (min-width: 56rem) { .nav-work { display: none; } }
+@media (max-width: 55.99rem) {
+  .js .header-apply { display: inline-flex; align-items: center; margin-left: auto; margin-right: 0.5rem; min-height: 2.375rem; padding: 0 1rem; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .js .nav-apply { display: none; }
+}
+@media (max-width: 25.99rem) {
+  .js .header-apply, .js .nav-toggle { padding-inline: 0.8125rem; letter-spacing: 0.1em; }
+  .site-header .brand { font-size: 1.125rem; gap: 0.5rem; }
+}
+@media (max-width: 22.49rem) { .site-header .brand > span { display: none; } }
