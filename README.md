@@ -129,7 +129,7 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 
 ## Positioning
 
-Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word in the home lede, the FAQ, meta descriptions and JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors."
+Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word in the home lede, the FAQ, meta descriptions and JSON-LD: "Builders’ Quorum is an open-to-apply, selected-to-build startup accelerator. Tech and business builders team up on real problems from industry, work them through with experienced mentors and pitch the strongest to early-stage investors." It matches the "Website version" in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
 
 Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. BQ does not invest money yet, so never say or imply that it funds, invests in or takes equity in teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
 
