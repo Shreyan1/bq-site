@@ -54,11 +54,10 @@ GENERIC_PARENTS = {'page', 'on-ink'}
 
 # (check, file) -> reason. Failures listed here are printed as KNOWN and do not fail the run.
 KNOWN = {
-    ('writing-places', 'apply.html'):
+    ('writing-places', 'work-with-us.html'):
         'The organiser and venue options on the form list Delhi NCR areas for the venues page (same decision as venues.html).',
-    ('writing-places', 'waitlist.html'):
-        'The application asks which area suits people for BQ events. The page is noindex and out of the sitemap '
-        '(9 November 2026).',
+    ('writing-places', 'apply.html'):
+        'The application asks which area suits people for BQ events (9 November 2026).',
     ('writing-places', 'terms.html'):
         'The terms name the governing law (21 December 2026).',
     ('writing-places', 'venues.html'):
@@ -534,8 +533,11 @@ def local_target(root, base, ref):
     if u.scheme or u.netloc:
         return None
     p = unquote(u.path)
-    path = (root / p.lstrip('/')) if p.startswith('/') else (base.parent / p)
-    return path.resolve()
+    path = ((root / p.lstrip('/')) if p.startswith('/') else (base.parent / p)).resolve()
+    if path == root:
+        return root / 'index.html'
+    page = path.with_name(path.name + '.html')  # /investors is served from investors.html
+    return page if not path.exists() and page.exists() else path
 
 
 def moved(page):
@@ -581,6 +583,9 @@ def check_links(rep, root, pages):
                     continue
                 if not exists(target):
                     rep.fail(rel, el.line, 'links', f'{k} "{ref}" does not exist')
+                    continue
+                if el.tag == 'a' and urlparse(ref).path.endswith('.html'):
+                    rep.fail(rel, el.line, 'links', f'{k} "{ref}": leave out .html (/ for the home page)')
                     continue
                 if el.tag == 'a' and target.name in pages and moved(pages[target.name]):
                     rep.fail(rel, el.line, 'links', f'{k} "{ref}" goes to an old address; link to the page that replaced it')
@@ -745,7 +750,7 @@ def check_head(rep, pages):
             n = len(d.attrs['content'])
             if n > 200:
                 rep.warn(rel, d.line, 'head', f'meta description is {n} characters; search results cut it near 160')
-        want = SITE if rel == 'index.html' else SITE + rel
+        want = SITE if rel == 'index.html' else SITE + rel.removesuffix('.html')
         canon = meta(page, rel='canonical')
         ogurl = meta(page, property='og:url')
         if not noindex:
@@ -889,7 +894,7 @@ def check_misc(rep, root, pages):
     if sm.exists():
         text = sm.read_text()
         for m in re.finditer(r'<loc>[^<]*?/([\w.-]*)</loc>', text):
-            name = m.group(1) or 'index.html'
+            name = (m.group(1) or 'index') + '.html'
             if not (root / name).exists():
                 rep.fail('sitemap.xml', text.count('\n', 0, m.start()) + 1, 'links', f'{name} is in the sitemap but does not exist')
     for rel, page in pages.items():

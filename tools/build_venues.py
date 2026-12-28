@@ -64,7 +64,7 @@ def venue_data(v):
         '@type': 'EventVenue',
         'name': v['name'],
         'description': v['about'],
-        'url': f'venues.html#{v["slug"]}',
+        'url': f'https://buildersquorum.com/venues#{v["slug"]}',
         'address': {'@type': 'PostalAddress', 'streetAddress': v['address'], 'addressLocality': v['area'],
                     'addressRegion': REGIONS.get(v['area'], ''), 'addressCountry': 'IN'},
         'maximumAttendeeCapacity': v['seats'],
@@ -164,7 +164,7 @@ main = f'''<main id="main">
         <div>
           <p class="say">Say what you want in return, whether that is your name on the event, places for your students or a fee. We publish the contact you give us, and you can change or remove it at any time.</p>
           <div class="do">
-            <a class="btn" href="apply.html?role=venue#write">List your space</a>
+            <a class="btn" href="work-with-us?role=venue#write">List your space</a>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ desc = (f'{len(venues)} spaces across Delhi NCR that host tech meetups, hackatho
 head = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', head)
 head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(title), head)
 # The template is investors.html, so point the canonical link and og:url at this page.
-head = head.replace('buildersquorum.com/investors.html', 'buildersquorum.com/venues.html')
+head = head.replace('buildersquorum.com/investors', 'buildersquorum.com/venues')
 for attr in ('name="description"', 'property="og:description"'):
     head = re.sub(rf'(<meta {attr} content=")[^"]*', lambda m: m.group(1) + e(desc), head)
 head = head.replace(' aria-current="page"', '')

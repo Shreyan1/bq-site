@@ -4,16 +4,22 @@
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 const FORM_ACCESS_KEY = 'd71b280b-35eb-4fa5-8d68-7c6d44b62ac5';
 
-// Applications to Builders’ Quorum (waitlist.html) go to a Google Sheet through an Apps Script
+// Applications to Builders’ Quorum (apply.html) go to a Google Sheet through an Apps Script
 // web app. Paste its /exec address here once it is deployed (tools/waitlist-sheet.gs has the
 // steps). While it is empty, applications are emailed through Web3Forms like the apply form.
 const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPWk3cVELRnvJ_m6UTF7piuvnA1EcQWFgNvJsTySGT1HzWqhNLQYStj5InW41KqkNV/exec';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Links on the site leave out .html. The host also answers to the longer address, which older links
+// use, so the address bar shows the short one.
+if (location.host && location.pathname.endsWith('.html')) {
+  history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+
 const params = new URLSearchParams(location.search);
 
 // Sections that used to be on the home page and are linked from elsewhere.
-const movedTo = { '#terms': 'waitlist.html#terms', '#faq': 'waitlist.html#questions' }[location.hash];
+const movedTo = { '#terms': 'apply#terms', '#faq': 'apply#questions' }[location.hash];
 if (movedTo && !document.querySelector(location.hash)) location.replace(movedTo);
 
 // Venue filters: hide listings that don't match the area, type or size.
@@ -490,7 +496,7 @@ if (form) {
     member: 'Company or organisation', organiser: 'Community or organisation', venue: 'Name of the space',
   };
   const needsOrg = ['member', 'campus', 'partner', 'organiser', 'venue'];
-  // Builders apply on waitlist.html, so for them this form shows the link and sends nothing.
+  // Builders apply on apply.html, so for them this form shows the link and sends nothing.
   const sendSteps = ['you', 'else'].map((id) => document.getElementById(id).closest('fieldset'));
 
   // Someone who arrives with the role already chosen sees it as one line instead of the whole list.
@@ -530,7 +536,7 @@ if (form) {
     if (org.hasAttribute('aria-invalid')) complain(org);
   };
 
-  // Links like apply.html?role=investor arrive with the role already chosen. The venue
+  // Links like /work-with-us?role=investor arrive with the role already chosen. The venue
   // roles only show up for people who come from the venues page.
   const wanted = [...role].find((input) => input.value === params.get('role'));
   if (wanted) {
@@ -583,7 +589,7 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (role.value === 'builder') {
-      location.href = 'waitlist.html#apply';
+      location.href = 'apply#form';
       return;
     }
     if (submit.disabled || !check(form)) return;
@@ -620,7 +626,7 @@ if (form) {
   });
 }
 
-// Applications (waitlist.html). The form is shown in four short parts, with a list beside it
+// Applications (apply.html). The form is shown in four short parts, with a list beside it
 // (a line above it on phones) that says where you are. Continue checks the part you are on,
 // Back and the browser's own Back button return to the one before. The answers are kept in this
 // tab only (sessionStorage), so a refresh doesn't lose them, and cleared once they are sent. The teammates field appears for teams, and once an application is sent the
@@ -781,7 +787,7 @@ if (wl) {
   window.addEventListener('pageshow', sync);
   // The Apply links in the header and footer lead here. Without this they would reload the page
   // and lose what has been typed.
-  document.querySelectorAll('a[href="waitlist.html#apply"]').forEach((a) => { a.href = '#apply'; });
+  document.querySelectorAll('a[href="apply#form"]').forEach((a) => { a.href = '#form'; });
 
   const send = async (data) => {
     if (WAITLIST_ENDPOINT) {
