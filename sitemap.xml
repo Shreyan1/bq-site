@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- apply.html is left out on purpose. venues.html is left out while its listings are samples. -->
+<!-- waitlist.html is left out on purpose. venues.html is left out while its listings are samples. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buildersquorum.com/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/network.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/universities.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/partners.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/investors.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/founders.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/about.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://buildersquorum.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://buildersquorum.com/investors.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://buildersquorum.com/apply.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://buildersquorum.com/about.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://buildersquorum.com/privacy.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://buildersquorum.com/terms.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://buildersquorum.com/terms.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

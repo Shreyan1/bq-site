@@ -12,12 +12,6 @@ const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPWk3cVELRnv
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 
-// Sections waiting on real names or venues stay hidden. Add ?preview to the URL to see them.
-if (params.has('preview')) {
-  document.querySelectorAll('[data-preview]').forEach((el) => { el.hidden = false; });
-  document.querySelectorAll('[data-preview-hide]').forEach((el) => { el.hidden = true; });
-}
-
 // Venue filters: hide listings that don't match the area, type or size.
 const filters = document.querySelector('.venue-filters');
 
@@ -69,82 +63,66 @@ document.addEventListener('keydown', (e) => {
   toggle.focus();
 });
 
-// Journey dots: fewer at each stage. Illustrative, not data.
-document.querySelectorAll('.dots').forEach((box) => {
-  for (let i = 0; i < Number(box.dataset.count); i++) {
-    const dot = document.createElement('i');
-    dot.style.setProperty('--d', i);
-    box.append(dot);
-  }
-});
+// Everything that follows the scroll position shares one listener and runs once per frame.
+const followers = [];
+let framed = false;
+const follow = (fn) => {
+  followers.push(fn);
+  fn();
+};
+const onFrame = () => {
+  framed = false;
+  followers.forEach((fn) => fn());
+};
+['scroll', 'resize'].forEach((type) => window.addEventListener(type, () => {
+  if (framed) return;
+  framed = true;
+  requestAnimationFrame(onFrame);
+}, { passive: true }));
+const between = (v) => Math.min(1, Math.max(0, v));
 
-// Scroll reveal and pencil sketches. Anything whose top has reached the lower part of
-// the screen is marked as in, including things already scrolled past, so fast scrolling
-// never leaves blank gaps.
+// Scroll reveal. Anything whose top has reached the lower part of the screen is marked as in,
+// including things already scrolled past, so fast scrolling never leaves blank gaps.
 if (!reduceMotion) {
   const pending = new Set();
-
-  // Siblings get a stagger index so grids come in one by one.
   document.querySelectorAll(
-    '.section .eyebrow, .section h2, .section .intro, .grid > *, .flow > li, .split > *, .stages > li, .outcomes, .numbered, .stuck, .faq, .callout, .reel-strip, .reel-close > *'
+    '.pair-head > :not(.parts), .list > li, .path-head > *, .path-steps > li, .story-copy > .big, .makers-head > *, .reel-strip, .makers-foot > *, .people-head > *, .three > li, .spread-copy > *, .evening .page > *, .end .page > *'
   ).forEach((el) => {
     el.classList.add('reveal');
-    el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
+    // Things that sit side by side come in one after another. Rows of a list come in as you reach them.
+    if (!el.closest('.list')) el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
     pending.add(el);
   });
-
-  // Each stroke in a sketch gets its own delay, so it draws like a pencil.
-  document.querySelectorAll('.sketch').forEach((sketch) => {
-    sketch.querySelectorAll('[pathLength]').forEach((stroke, i) => stroke.style.setProperty('--i', i));
-    sketch.classList.add('draw');
-    pending.add(sketch);
-  });
-
   // The footer wordmark rises when the footer comes into view. The footer is checked, not
   // the wordmark, because the wordmark's own box is lowered until then.
-  const footer = document.querySelector('.site-footer');
-  if (footer) pending.add(footer);
-  // Photographs open upwards as they arrive.
-  document.querySelectorAll('.photo').forEach((el) => pending.add(el));
+  pending.add(document.querySelector('.site-footer'));
 
-  let queued = false;
-  const check = () => {
-    queued = false;
+  follow(() => {
     const line = window.innerHeight * 0.94;
     pending.forEach((el) => {
-      if (el.getBoundingClientRect().top < line) {
-        el.classList.add('is-in');
-        pending.delete(el);
-      }
+      if (el.getBoundingClientRect().top >= line) return;
+      el.classList.add('is-in');
+      pending.delete(el);
     });
-  };
-  const queue = () => {
-    if (!queued && pending.size) {
-      queued = true;
-      requestAnimationFrame(check);
-    }
-  };
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  check();
-} else {
-  // SMIL movers ignore CSS media queries, so stop them here.
-  document.querySelectorAll('svg').forEach((svg) => svg.pauseAnimations?.());
+  });
 }
 
-// Home hero field (assets/field.js, about 120 KB with Three.js). It loads once the page
-// is idle so it never holds up the text, and is skipped when data saver is on.
-const fieldHost = document.querySelector('[data-field]');
+// Buttons fill from the point where the pointer comes in.
+document.addEventListener('pointerover', (e) => {
+  const btn = e.target.closest?.('.btn');
+  if (!btn || btn.contains(e.relatedTarget)) return;
+  const r = btn.getBoundingClientRect();
+  btn.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
+});
 
-if (fieldHost && navigator.connection?.saveData) {
-  fieldHost.remove();
-} else if (fieldHost) {
-  const load = () => import('./assets/field.js')
-    .then(({ default: mount }) => mount(fieldHost, { still: reduceMotion }))
-    .catch(() => fieldHost.remove()); // No WebGL: the hero stays typographic.
-  const idle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 200));
-  if (document.readyState === 'complete') idle();
-  else addEventListener('load', idle, { once: true });
+// Home: the red thread is drawn as it moves up the screen.
+const thread = document.querySelector('.thread');
+
+if (thread && !reduceMotion) {
+  follow(() => {
+    const box = thread.getBoundingClientRect();
+    thread.style.setProperty('--p', between((window.innerHeight * 0.92 - box.top) / (box.height + window.innerHeight * 0.2)).toFixed(3));
+  });
 }
 
 // Statement: words light up in reading order as the paragraph moves up the screen.
@@ -169,22 +147,88 @@ if (statement && !reduceMotion) {
   statement.classList.add('statement-live');
 
   const words = statement.querySelectorAll('.word');
-  const light = () => {
+  follow(() => {
     const box = statement.getBoundingClientRect();
-    const progress = (window.innerHeight * 0.9 - box.top) / (box.height + window.innerHeight * 0.15);
-    const lit = Math.round(Math.min(1, Math.max(0, progress)) * words.length);
+    const progress = (window.innerHeight * 0.85 - box.top) / (box.height + window.innerHeight * 0.2);
+    const lit = Math.round(between(progress) * words.length);
     words.forEach((word, i) => word.classList.toggle('lit', i < lit));
+  });
+}
+
+// Home: what a selected team gets. One photograph for each point. It changes with the point
+// you are reading, and with the one under the pointer if there is one.
+const stage = document.querySelector('.story-stage');
+
+if (stage) {
+  const list = document.querySelector('.story-copy .list');
+  const rows = [...list.children];
+  const photos = [...stage.children];
+  let on = -1;
+  let pointed = -1;
+
+  const showPoint = (i) => {
+    if (i === on) return;
+    photos.forEach((photo, n) => {
+      photo.classList.toggle('is-under', n === on);
+      photo.classList.toggle('is-on', n === i);
+    });
+    rows.forEach((row, n) => row.classList.toggle('is-on', n === i));
+    on = i;
   };
-  window.addEventListener('scroll', () => requestAnimationFrame(light), { passive: true });
-  light();
+  const read = () => {
+    const line = window.innerHeight * (window.innerWidth < 960 ? 0.78 : 0.62);
+    const passed = rows.filter((row) => row.getBoundingClientRect().top < line).length;
+    showPoint(pointed >= 0 ? pointed : Math.max(0, passed - 1));
+  };
+  list.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pointed = rows.indexOf(e.target.closest('li'));
+    read();
+  });
+  list.addEventListener('pointerleave', () => {
+    pointed = -1;
+    read();
+  });
+  stage.classList.add('is-live');
+  list.classList.add('is-live');
+  follow(read);
+}
+
+// Home: the four steps. The red line reaches one step after another as they move up the
+// screen, or runs to the one under the pointer.
+const path = document.querySelector('.path-steps');
+
+if (path && !reduceMotion) {
+  const steps = [...path.children];
+  let pointed = -1;
+  const reach = () => {
+    const tops = steps.map((step) => step.offsetTop);
+    const sideBySide = tops[0] === tops[steps.length - 1];
+    const top = path.getBoundingClientRect().top;
+    steps.forEach((step, i) => {
+      const line = window.innerHeight * (sideBySide ? 0.84 - i * 0.12 : 0.74);
+      const reached = top + tops[i] - tops[0] < line;
+      step.classList.toggle('is-on', pointed >= 0 ? i <= pointed : reached);
+    });
+  };
+  path.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pointed = steps.indexOf(e.target.closest('li'));
+    reach();
+  });
+  path.addEventListener('pointerleave', () => {
+    pointed = -1;
+    reach();
+  });
+  path.classList.add('is-live');
+  follow(reach);
 }
 
 // Builders reel: a film strip that drifts to the left and loops. The track holds a second,
 // hidden copy of the builders so the loop has no seam. It can be dragged, swiped, scrolled
 // sideways on a trackpad or moved with the arrow keys, and it carries on with the momentum
-// it was given before settling back to its drift. Pressing Pause eases it to a stop, a
-// page scroll gives it a push, and the faster it moves the more the portraits lean into
-// the motion. It only runs while it is on screen.
+// it was given before settling back to its drift. Pressing Pause eases it to a stop and a
+// page scroll gives it a push. It only runs while it is on screen.
 const strip = document.querySelector('.reel-strip');
 
 if (strip && !reduceMotion) {
@@ -197,8 +241,6 @@ if (strip && !reduceMotion) {
   const MAX_SCROLL_PUSH = 900;
   const MAX_FLING = 2400;
   const KEY_PUSH = 700;
-  const LEAN = 0.004; // degrees of lean per pixel per second of momentum
-  const MAX_LEAN = 6;
 
   [...track.children].forEach((frame) => {
     const copy = frame.cloneNode(true);
@@ -214,14 +256,26 @@ if (strip && !reduceMotion) {
   strip.setAttribute('aria-label', 'Builders. Use the left and right arrow keys to move through them.');
   toggle.hidden = false;
 
+  // With a mouse, a small round label follows the pointer and says what the strip does.
+  const hint = document.createElement('span');
+  hint.className = 'reel-hint';
+  hint.textContent = 'Drag';
+  hint.setAttribute('aria-hidden', 'true');
+  strip.append(hint);
+  strip.addEventListener('pointermove', (e) => {
+    hint.classList.toggle('is-on', e.pointerType === 'mouse');
+    const r = strip.getBoundingClientRect();
+    hint.style.setProperty('--hx', `${e.clientX - r.left}px`);
+    hint.style.setProperty('--hy', `${e.clientY - r.top}px`);
+  });
+
   const clamp = (v, max) => Math.max(-max, Math.min(max, v));
 
   // Start with the first builder lined up with the text column, not in the faded edge.
   let loop = track.scrollWidth / 2;
-  let offset = loop - document.querySelector('.reel-label').getBoundingClientRect().left;
+  let offset = loop - document.querySelector('.makers-head .big').getBoundingClientRect().left;
   let speed = SPEED;
   let push = 0;
-  let lean = 0;
   let drag = null;
   let paused = false;
   let held = false;
@@ -242,11 +296,9 @@ if (strip && !reduceMotion) {
       push *= Math.exp(-dt * FRICTION);
       offset = wrap(offset + (speed + push) * dt);
     }
-    lean += (clamp((drag ? drag.v : push) * LEAN, MAX_LEAN) - lean) * Math.min(1, dt * 8);
     track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
-    track.style.setProperty('--lean', `${lean.toFixed(3)}deg`);
-    const settled = !drag && target === 0 && Math.abs(speed) + Math.abs(push) + Math.abs(lean) < 0.5;
-    if (settled) speed = push = lean = 0;
+    const settled = !drag && target === 0 && Math.abs(speed) + Math.abs(push) < 0.5;
+    if (settled) speed = push = 0;
     running = onScreen && !settled;
     if (running) requestAnimationFrame(tick);
   };
@@ -329,30 +381,6 @@ if (strip && !reduceMotion) {
   window.addEventListener('resize', () => { loop = track.scrollWidth / 2; });
 }
 
-// Builders reel opening: its lines come out of a blur one after another as the block moves
-// up the screen, and blur again when it moves back down. Scroll position drives it, so it
-// never holds the page.
-const opening = document.querySelector('.reel-open');
-
-if (opening && !reduceMotion) {
-  opening.querySelectorAll('.reel-line').forEach((line, i) => line.style.setProperty('--i', i));
-  opening.classList.add('is-scrubbed');
-  let queued = false;
-  const scrub = () => {
-    queued = false;
-    const progress = (window.innerHeight * 0.9 - opening.getBoundingClientRect().top) / (window.innerHeight * 0.6);
-    opening.style.setProperty('--open', Math.min(1, Math.max(0, progress)).toFixed(3));
-  };
-  window.addEventListener('scroll', () => {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(scrub);
-    }
-  }, { passive: true });
-  window.addEventListener('resize', scrub);
-  scrub();
-}
-
 // Social links: the hover fill grows from where the pointer comes in and shrinks towards
 // where it leaves.
 document.querySelectorAll('.social a').forEach((cell) => {
@@ -365,44 +393,83 @@ document.querySelectorAll('.social a').forEach((cell) => {
   cell.addEventListener('pointerleave', aim);
 });
 
-// "What's stopping you" tabs. Without JS every answer is shown.
-const tabs = [...document.querySelectorAll('.stuck [role="tab"]')];
+// Forms say what is missing in words, under the answer it belongs to, and take you to the
+// first one. Without scripts the browser's own checks do this.
+const ASK = {
+  name: 'Enter your name.',
+  email: 'Enter your email address.',
+  whatsapp: 'Enter a phone number with its country code.',
+  linkedin: 'Enter the address of your LinkedIn profile.',
+  role: 'Choose your current role.',
+  organisation: 'Enter where you work or study.',
+  experience: 'Choose how much experience you have.',
+  builder_type: 'Choose the kind of builder you are.',
+  team: 'Choose solo or a team.',
+  working_on: 'Tell us one thing you have built, shipped or run.',
+  areas: 'Choose at least one area.',
+  problem: 'Tell us what you are building and who it is for.',
+  area: 'Choose the area that suits you best.',
+  heard_from: 'Choose how you heard about us.',
+  contact_ok: 'Tick this box so that we can write back to you.',
+  public_email: 'Enter the email address to publish.',
+  publish_ok: 'Tick this box so that we can publish the listing.',
+};
 
-function selectTab(tab) {
-  tabs.forEach((t) => {
-    const selected = t === tab;
-    t.setAttribute('aria-selected', String(selected));
-    t.tabIndex = selected ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+function complain(input) {
+  const box = input.closest('.field') || input.closest('.check') || input.parentElement;
+  let error = box.querySelector('.error') || (box.nextElementSibling?.matches('.error') ? box.nextElementSibling : null);
+  const bad = !input.checkValidity();
+  if (!bad) {
+    error?.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    return false;
+  }
+  if (!error) {
+    error = document.createElement('p');
+    error.className = 'error';
+    error.id = `${input.name}-error`;
+    if (box.matches('.check')) box.after(error);
+    else box.append(error);
+  }
+  error.textContent = input.dataset.ask || ASK[input.name] || (input.matches('select, [type="radio"]') ? 'Choose one.' : 'Fill this in to go on.');
+  input.setAttribute('aria-invalid', 'true');
+  input.setAttribute('aria-describedby', error.id);
+  return true;
+}
+
+// Every group of radio buttons counts once, on its first button.
+function answers(scope) {
+  const seen = new Set();
+  return [...scope.elements].filter((el) => {
+    if (!el.willValidate || !el.name || el.type === 'hidden') return false;
+    if (!['radio', 'checkbox'].includes(el.type)) return true;
+    if (seen.has(el.name)) return false;
+    return seen.add(el.name);
   });
 }
 
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => {
-    selectTab(tab);
-    // On narrow screens the answer sits below the list, so bring it into view.
-    if (window.matchMedia('(max-width: 55.99rem)').matches) {
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
+function check(scope) {
+  const bad = answers(scope).filter(complain);
+  bad[0]?.focus();
+  return !bad.length;
+}
+
+// A complaint goes away as soon as the answer is right.
+function forgive(form) {
+  form.noValidate = true;
+  form.addEventListener('input', (e) => {
+    const first = answers(form).find((el) => el.name === e.target.name);
+    if (first?.hasAttribute('aria-invalid')) complain(first);
   });
-  tab.addEventListener('keydown', (e) => {
-    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    selectTab(next);
-    next.focus();
-  });
-});
-if (tabs.length) selectTab(tabs[0]);
+}
 
 // Apply form: each role sees its own questions, and the button label follows the role.
 const form = document.getElementById('interest-form');
 
 if (form) {
   const role = form.elements.role;
-  const roleFields = document.querySelectorAll('fieldset[data-for], .apply-aside [data-for]');
+  const roleFields = form.querySelectorAll('[data-for]');
   const org = document.getElementById('org');
   const orgOptional = document.getElementById('org-optional');
   const submit = document.getElementById('submit');
@@ -430,6 +497,7 @@ if (form) {
     sendSteps.forEach((step) => { step.hidden = step.disabled = role.value === 'builder'; });
     org.required = needsOrg.includes(role.value);
     orgOptional.hidden = org.required;
+    org.dataset.ask = role.value === 'venue' ? 'Enter the name of the space.' : 'Enter the name of your organisation.';
     submit.textContent = submitLabels[role.value] || 'Send';
     orgLabel.textContent = orgLabels[role.value] || 'Institution or organisation';
   };
@@ -446,16 +514,37 @@ if (form) {
   form.addEventListener('change', (e) => { if (e.target.name === 'role') syncRole(); });
   syncRole();
 
+  // The buttons further up the page choose the role and bring you to the form.
+  document.querySelectorAll('[data-role]').forEach((link) => link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const input = [...role].find((r) => r.value === link.dataset.role);
+    input.checked = true;
+    syncRole();
+    status.textContent = '';
+    history.pushState(null, '', link.href);
+    document.getElementById('write').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    input.focus({ preventScroll: true });
+  }));
+
+  forgive(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (role.value === 'builder') {
+      location.href = 'waitlist.html#apply';
+      return;
+    }
+    if (!check(form)) return;
 
     if (!FORM_ACCESS_KEY) {
       status.textContent = 'Thanks. This form is not live yet, so nothing was sent. Please write to hello@buildersquorum.com instead.';
       return;
     }
 
+    const data = new FormData(form);
+    submit.disabled = true;
+    status.textContent = 'Sending…';
     try {
-      const data = new FormData(form);
       data.append('access_key', FORM_ACCESS_KEY);
       data.append('from_name', 'Builders’ Quorum website');
       data.append('subject', `BQ website: ${data.get('role')} (${data.get('name') || 'no name'})`);
@@ -471,18 +560,21 @@ if (form) {
       status.textContent = 'Thanks. We will be in touch.';
     } catch {
       status.textContent = 'Something went wrong. Please try again in a moment or write to hello@buildersquorum.com.';
+    } finally {
+      submit.disabled = false;
     }
   });
 }
 
-// Applications (waitlist.html). The side card fills in as the form is filled, finished parts
-// get a filled number, the teammates field appears for teams, and once an application is sent
-// the form gives way to a link the person can share. Each application carries a short random
+// Applications (waitlist.html). The form is shown in four short parts, with a list beside it
+// (a line above it on phones) that says where you are. Continue checks the part you are on,
+// Back and the browser's own Back button return to the one before, and nothing you typed is
+// lost or stored. The teammates field appears for teams, and once an application is sent the
+// form gives way to a link the person can share. Each application carries a short random
 // code; links shared from it carry the code back as ?ref=, so the sheet shows who brought whom.
 const wl = document.getElementById('waitlist-form');
 
 if (wl) {
-  const card = document.querySelector('.wl-card');
   const steps = [...wl.querySelectorAll('.step')];
   const teammates = document.getElementById('wl-teammates-field');
   const working = wl.elements.working_on;
@@ -507,19 +599,16 @@ if (wl) {
   });
 
   const picked = (name) => [...wl.querySelectorAll(`[name="${name}"]:checked`)].map((i) => i.value);
-  const text = (name) => wl.elements[name].value.trim();
 
   // Checkbox groups that need at least one tick report it on their first box.
   const checkGroups = () => ['areas'].forEach((name) => {
     wl.querySelector(`[name="${name}"]`).setCustomValidity(picked(name).length ? '' : 'Choose at least one.');
   });
 
-  const show = (key, value) => {
-    const el = card?.querySelector(`[data-show="${key}"]`);
-    if (!el) return;
-    el.textContent = value || el.dataset.empty;
-    el.classList.toggle('is-empty', !value);
-  };
+  const parts = steps.map((step) => ({ step, title: step.querySelector('.step-title') }));
+  const names = parts.map(({ title }) => title.textContent);
+  let current = 0;
+  let reached = 0;
 
   const sync = () => {
     // A solo applicant's teammates field is disabled as well as hidden, so anything typed
@@ -528,26 +617,90 @@ if (wl) {
     document.getElementById('wl-working-count').textContent = `${working.value.length} / ${working.maxLength}`;
     checkGroups();
 
-    const finished = steps.filter((step) => {
-      const complete = [...step.elements].every((el) => el.checkValidity());
-      step.classList.toggle('is-done', complete);
-      return complete;
-    }).length;
-
-    if (!card) return;
-    show('name', text('name'));
-    show('who', [text('role'), text('organisation')].filter(Boolean).join(', '));
-    show('builder', picked('builder_type')[0]);
-    show('team', picked('team')[0]);
-    show('areas', picked('areas').join(', '));
-    show('where', picked('area')[0]);
-    card.querySelector('.wl-meter').style.setProperty('--p', finished);
-    card.querySelector('.wl-meter-label').textContent = `${finished} of ${steps.length} parts done`;
+    parts.forEach(({ step, button }, i) => {
+      button?.classList.toggle('is-done', i <= reached && i !== current && answers(step).every((el) => el.checkValidity()));
+    });
   };
 
   wl.addEventListener('input', sync);
   wl.addEventListener('change', sync);
-  sync();
+  forgive(wl);
+
+  const list = document.createElement('ol');
+  list.className = 'parts';
+  parts.forEach((part, i) => {
+    const item = document.createElement('li');
+    part.button = document.createElement('button');
+    part.button.type = 'button';
+    part.button.textContent = names[i];
+    part.button.addEventListener('click', () => { if (i !== current) open(i, true); });
+    item.append(part.button);
+    list.append(item);
+
+    const row = document.createElement('div');
+    row.className = 'step-do';
+    if (i < parts.length - 1) {
+      const next = document.createElement('button');
+      next.className = 'btn';
+      next.type = 'submit';
+      next.textContent = 'Continue';
+      row.append(next);
+      part.step.append(row);
+    } else {
+      submit.before(row);
+      row.append(submit);
+    }
+    if (i > 0) {
+      const back = document.createElement('button');
+      back.className = 'quiet';
+      back.type = 'button';
+      back.textContent = 'Back';
+      back.addEventListener('click', () => {
+        if (history.state?.part === current) history.back();
+        else open(current - 1);
+      });
+      row.append(back);
+    }
+    part.title.tabIndex = -1;
+    part.title.setAttribute('aria-label', `Part ${i + 1} of ${parts.length}: ${names[i]}`);
+  });
+  wl.closest('.pair').querySelector('.pair-head').append(list);
+
+  const meter = document.createElement('div');
+  meter.className = 'meter';
+  meter.setAttribute('aria-hidden', 'true');
+  meter.append(document.createElement('p'), document.createElement('span'));
+  wl.prepend(meter);
+
+  // Show one part. `keep` adds it to the browser's history, so Back returns to the one before.
+  const show = (i) => {
+    current = i;
+    reached = Math.max(reached, i);
+    parts.forEach(({ step, button }, n) => {
+      step.hidden = n !== i;
+      button.disabled = n > reached;
+      if (n === i) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    meter.firstChild.textContent = `Part ${i + 1} of ${parts.length}`;
+    meter.style.setProperty('--p', (i + 1) / parts.length);
+    sync();
+  };
+  const open = (i, keep) => {
+    show(i);
+    if (keep) history.pushState({ part: i }, '');
+    const top = wl.getBoundingClientRect().top;
+    if (top < header.offsetHeight || top > window.innerHeight * 0.6) {
+      wl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    parts[i].title.focus({ preventScroll: true });
+  };
+  window.addEventListener('popstate', (e) => {
+    const part = e.state?.part ?? (location.hash === '#terms' ? current : 0);
+    if (part !== current && !wl.hidden) open(part);
+  });
+  wl.classList.add('is-stepped');
+  show(0);
 
   const send = async (data) => {
     if (WAITLIST_ENDPOINT) {
@@ -578,11 +731,8 @@ if (wl) {
     document.getElementById('wl-share-link').value = link.href;
     document.getElementById('wl-whatsapp-share').href = `https://wa.me/?text=${encodeURIComponent(`I’ve applied to Builders’ Quorum, a startup accelerator. Apply here: ${link.href}`)}`;
 
-    if (card) {
-      card.querySelector('.wl-card-no').textContent = `No. ${code}`;
-      card.classList.add('is-sent');
-    }
     wl.hidden = true;
+    list.hidden = true;
     done.hidden = false;
     done.focus({ preventScroll: true });
     done.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -601,6 +751,16 @@ if (wl) {
 
   wl.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (current < parts.length - 1) {
+      if (check(parts[current].step)) open(current + 1, true);
+      return;
+    }
+    const unfinished = parts.findIndex(({ step }) => answers(step).some((el) => !el.checkValidity()));
+    if (unfinished >= 0) {
+      if (unfinished !== current) open(unfinished, true);
+      check(parts[unfinished].step);
+      return;
+    }
     submit.disabled = true;
     status.textContent = 'Sending your application…';
     const data = new FormData(wl);

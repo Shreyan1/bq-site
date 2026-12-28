@@ -34,26 +34,22 @@
   <script src="main.js" defer></script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="pencil" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-2" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-3" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="page header-inner">
       <a class="brand" href="index.html">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
-      <a class="btn btn-primary btn-small header-apply" href="waitlist.html#apply" aria-current="page">Apply</a>
+      <a class="btn header-apply" href="waitlist.html#apply">Apply</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="founders.html">Founders</a></li>
-          <li><a href="universities.html">Universities</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="investors.html">Investors</a></li>
-          <li><a href="network.html">Mentors</a></li>
-          <li class="nav-work"><a class="btn btn-primary btn-small" href="apply.html">Work with us</a></li>
-          <li class="nav-apply"><a class="btn btn-primary btn-small" href="waitlist.html#apply" aria-current="page">Apply</a></li>
+          <li><a href="apply.html">Work with us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="nav-apply"><a class="btn" href="waitlist.html#apply" aria-current="page">Apply</a></li>
         </ul>
       </nav>
     </div>
@@ -61,61 +57,56 @@
   </header>
 
   <main id="main">
-    <section class="hero page-hero apply-hero wl-hero">
-      <div class="wrap">
-        <p class="hero-meta"><span class="live" aria-hidden="true"></span> Applications open</p>
-        <h1>Apply to Builders’ <em>Quorum</em>.</h1>
-        <p class="lede">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
-        <div class="actions">
-          <a class="btn btn-primary btn-arrow" href="#apply">Apply now</a>
-          <a class="btn btn-ghost" href="index.html#how">How BQ works</a>
+    <section class="cover on-ink">
+      <div class="page cover-in">
+        <div class="cover-copy">
+          <h1 class="h1-page">Apply to Builders’ Quorum.</h1>
+          <p class="cover-say">Applications are open to anyone who builds, alone or as a team of two to four. BQ reads every application and tells you either way.</p>
+          <div class="do">
+            <a class="btn" href="#apply">Apply now</a>
+            <a class="quiet" href="#terms">Read the terms</a>
+          </div>
         </div>
-        <dl class="wl-facts">
-          <div><dt>Who</dt><dd>Anyone who builds, alone or as a team of two to four</dd></div>
-          <div><dt>Ownership</dt><dd>Teams own their ideas and their code</dd></div>
-          <div><dt>Selection</dt><dd>BQ reads every application</dd></div>
-          <div><dt>Length</dt><dd>Cycles of about 12 weeks</dd></div>
-        </dl>
       </div>
+      <figure class="photo cover-plate"><img class="grade-table" src="assets/photos/table-1000.webp" srcset="assets/photos/table-1000.webp 1000w, assets/photos/table-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%"></figure>
     </section>
 
-    <section class="section section-wash" id="apply" aria-labelledby="apply-title">
-      <div class="wrap">
-        <p class="eyebrow">Apply</p>
-        <h2 id="apply-title">Tell us what you <em>build</em>.</h2>
-        <p class="intro">Four short parts. BQ reads every application.</p>
+    <section class="pair" id="apply" aria-labelledby="apply-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="apply-title">Tell us what you build.</h2>
+          <p class="say">Four short parts.</p>
+        </div>
+        <div class="pair-body">
+          <form id="waitlist-form" class="form" method="post">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
 
-        <div class="apply-grid wl-grid">
-          <div>
-            <form id="waitlist-form" class="form" method="post">
-              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
-
-              <fieldset class="step" aria-labelledby="wl-you">
-                <h3 class="step-title" id="wl-you">About you</h3>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="wl-name">Name</label>
-                    <input id="wl-name" name="name" type="text" autocomplete="name" required>
-                  </div>
-                  <div class="field">
-                    <label for="wl-email">Email</label>
-                    <input id="wl-email" name="email" type="email" autocomplete="email" required>
-                  </div>
+            <fieldset class="step" aria-labelledby="wl-you">
+              <h3 class="step-title" id="wl-you">About you</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="wl-name">Name</label>
+                  <input id="wl-name" name="name" type="text" autocomplete="name" required>
                 </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="wl-whatsapp">WhatsApp number</label>
-                    <input id="wl-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" pattern="[0-9 \+\(\)\-]{8,20}" title="A phone number with country code, for example +91 followed by ten digits" required>
-                  </div>
-                  <div class="field">
-                    <label for="wl-linkedin">LinkedIn profile</label>
-                    <input id="wl-linkedin" name="linkedin" type="text" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/" pattern=".*[Ll]inked[Ii]n\.com/.+" title="Your LinkedIn profile address" required>
-                  </div>
+                <div class="field">
+                  <label for="wl-email">Email</label>
+                  <input id="wl-email" name="email" type="email" autocomplete="email" required>
                 </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="wl-role">Current role</label>
-                    <select id="wl-role" name="role" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="wl-whatsapp">WhatsApp number</label>
+                  <input id="wl-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" pattern="[0-9 \+\(\)\-]{8,20}" title="A phone number with country code, for example +91 followed by ten digits" required>
+                </div>
+                <div class="field">
+                  <label for="wl-linkedin">LinkedIn profile</label>
+                  <input id="wl-linkedin" name="linkedin" type="text" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/" pattern=".*[Ll]inked[Ii]n\.com/.+" title="Your LinkedIn profile address" required>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="wl-role">Current role</label>
+                  <select id="wl-role" name="role" required>
                     <option value="">Choose one</option>
                     <option>Student (tech)</option>
                     <option>Student (business or design)</option>
@@ -123,95 +114,95 @@
                     <option>Working in business</option>
                     <option>Founder</option>
                     <option>Other</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="wl-org">Company, university or organisation</label>
-                    <input id="wl-org" name="organisation" type="text" autocomplete="organization" required>
-                  </div>
+                  </select>
                 </div>
                 <div class="field">
-                  <span class="label" id="wl-exp-label">Years of experience</span>
-                  <div class="checks" role="radiogroup" aria-labelledby="wl-exp-label">
-                    <label><input type="radio" name="experience" value="Still studying" required> Still studying</label>
-                    <label><input type="radio" name="experience" value="Under 2 years"> Under 2</label>
-                    <label><input type="radio" name="experience" value="2 to 5 years"> 2 to 5</label>
-                    <label><input type="radio" name="experience" value="5 to 10 years"> 5 to 10</label>
-                    <label><input type="radio" name="experience" value="More than 10 years"> More than 10</label>
-                  </div>
+                  <label for="wl-org">Company, university or organisation</label>
+                  <input id="wl-org" name="organisation" type="text" autocomplete="organization" required>
                 </div>
-              </fieldset>
+              </div>
+              <div class="field">
+                <span class="label" id="wl-exp-label">Years of experience</span>
+                <div class="checks" role="radiogroup" aria-labelledby="wl-exp-label">
+                  <label><input type="radio" name="experience" value="Still studying" required> Still studying</label>
+                  <label><input type="radio" name="experience" value="Under 2 years"> Under 2</label>
+                  <label><input type="radio" name="experience" value="2 to 5 years"> 2 to 5</label>
+                  <label><input type="radio" name="experience" value="5 to 10 years"> 5 to 10</label>
+                  <label><input type="radio" name="experience" value="More than 10 years"> More than 10</label>
+                </div>
+              </div>
+            </fieldset>
 
-              <fieldset class="step" aria-labelledby="wl-build">
-                <h3 class="step-title" id="wl-build">What you build</h3>
-                <div class="field">
-                  <span class="label" id="wl-kind-label">What kind of builder are you?</span>
-                  <div class="checks" role="radiogroup" aria-labelledby="wl-kind-label">
-                    <label><input type="radio" name="builder_type" value="Mostly tech" required> Mostly tech</label>
-                    <label><input type="radio" name="builder_type" value="Mostly business"> Mostly business</label>
-                    <label><input type="radio" name="builder_type" value="Both"> Both</label>
-                  </div>
+            <fieldset class="step" aria-labelledby="wl-build">
+              <h3 class="step-title" id="wl-build">What you build</h3>
+              <div class="field">
+                <span class="label" id="wl-kind-label">What kind of builder are you?</span>
+                <div class="checks" role="radiogroup" aria-labelledby="wl-kind-label">
+                  <label><input type="radio" name="builder_type" value="Mostly tech" required> Mostly tech</label>
+                  <label><input type="radio" name="builder_type" value="Mostly business"> Mostly business</label>
+                  <label><input type="radio" name="builder_type" value="Both"> Both</label>
                 </div>
-                <div class="field">
-                  <span class="label" id="wl-team-label">Are you applying with a team?</span>
-                  <div class="checks" role="radiogroup" aria-labelledby="wl-team-label">
-                    <label><input type="radio" name="team" value="Solo" required> Solo</label>
-                    <label><input type="radio" name="team" value="Team of two to four"> I have a team of two to four</label>
-                  </div>
+              </div>
+              <div class="field">
+                <span class="label" id="wl-team-label">Are you applying with a team?</span>
+                <div class="checks" role="radiogroup" aria-labelledby="wl-team-label">
+                  <label><input type="radio" name="team" value="Solo" required> Solo</label>
+                  <label><input type="radio" name="team" value="Team of two to four"> I have a team of two to four</label>
                 </div>
-                <div class="field" id="wl-teammates-field" hidden>
-                  <label for="wl-teammates">Your teammates’ emails <span class="optional">(optional)</span></label>
-                  <input id="wl-teammates" name="teammates" type="text" placeholder="Separate them with commas">
+              </div>
+              <div class="field" id="wl-teammates-field" hidden>
+                <label for="wl-teammates">Your teammates’ emails <span class="optional">(optional)</span></label>
+                <input id="wl-teammates" name="teammates" type="text" placeholder="Separate them with commas">
+              </div>
+              <div class="field">
+                <label for="wl-working">Something you have built, shipped or run <span class="optional">(a link helps)</span></label>
+                <textarea id="wl-working" name="working_on" rows="2" maxlength="280" required></textarea>
+                <span class="hint" id="wl-working-count" aria-live="polite">0 / 280</span>
+              </div>
+              <div class="field">
+                <span class="label" id="wl-areas-label">Areas that interest you</span>
+                <div class="checks" role="group" aria-labelledby="wl-areas-label">
+                  <label><input type="checkbox" name="areas" value="AI products"> AI products</label>
+                  <label><input type="checkbox" name="areas" value="Fintech"> Fintech</label>
+                  <label><input type="checkbox" name="areas" value="Climate and energy"> Climate and energy</label>
+                  <label><input type="checkbox" name="areas" value="Health"> Health</label>
+                  <label><input type="checkbox" name="areas" value="Consumer and D2C"> Consumer and D2C</label>
+                  <label><input type="checkbox" name="areas" value="Education"> Education</label>
+                  <label><input type="checkbox" name="areas" value="B2B SaaS"> B2B SaaS</label>
+                  <label><input type="checkbox" name="areas" value="Mobility"> Mobility</label>
+                  <label><input type="checkbox" name="areas" value="Social impact"> Social impact</label>
+                  <label><input type="checkbox" name="areas" value="Something else"> Something else</label>
                 </div>
-                <div class="field">
-                  <label for="wl-working">Something you have built, shipped or run <span class="optional">(a link helps)</span></label>
-                  <textarea id="wl-working" name="working_on" rows="2" maxlength="280" required></textarea>
-                  <span class="wl-hint" id="wl-working-count" aria-live="polite">0 / 280</span>
-                </div>
-                <div class="field">
-                  <span class="label" id="wl-areas-label">Areas that interest you</span>
-                  <div class="checks" role="group" aria-labelledby="wl-areas-label">
-                    <label><input type="checkbox" name="areas" value="AI products"> AI products</label>
-                    <label><input type="checkbox" name="areas" value="Fintech"> Fintech</label>
-                    <label><input type="checkbox" name="areas" value="Climate and energy"> Climate and energy</label>
-                    <label><input type="checkbox" name="areas" value="Health"> Health</label>
-                    <label><input type="checkbox" name="areas" value="Consumer and D2C"> Consumer and D2C</label>
-                    <label><input type="checkbox" name="areas" value="Education"> Education</label>
-                    <label><input type="checkbox" name="areas" value="B2B SaaS"> B2B SaaS</label>
-                    <label><input type="checkbox" name="areas" value="Mobility"> Mobility</label>
-                    <label><input type="checkbox" name="areas" value="Social impact"> Social impact</label>
-                    <label><input type="checkbox" name="areas" value="Something else"> Something else</label>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="wl-problem">What you are building or want to build, and who it is for</label>
-                  <textarea id="wl-problem" name="problem" rows="3" required></textarea>
-                </div>
-              </fieldset>
+              </div>
+              <div class="field">
+                <label for="wl-problem">What you are building or want to build, and who it is for</label>
+                <textarea id="wl-problem" name="problem" rows="3" required></textarea>
+              </div>
+            </fieldset>
 
-              <fieldset class="step" aria-labelledby="wl-plan">
-                <h3 class="step-title" id="wl-plan">Where suits you</h3>
-                <p class="wl-step-note">This helps us plan BQ events.</p>
-                <div class="field">
-                  <span class="label" id="wl-where-label">Which area suits you best for BQ events?</span>
-                  <div class="checks" role="radiogroup" aria-labelledby="wl-where-label">
-                    <label><input type="radio" name="area" value="South Delhi" required> South Delhi</label>
-                    <label><input type="radio" name="area" value="Central Delhi"> Central Delhi</label>
-                    <label><input type="radio" name="area" value="Gurugram"> Gurugram</label>
-                    <label><input type="radio" name="area" value="Noida"> Noida</label>
-                    <label><input type="radio" name="area" value="Anywhere in NCR"> Anywhere in NCR works</label>
-                    <label><input type="radio" name="area" value="Outside Delhi NCR"> I am somewhere else</label>
-                  </div>
+            <fieldset class="step" aria-labelledby="wl-plan">
+              <h3 class="step-title" id="wl-plan">Where suits you</h3>
+              <p class="step-note">This helps us plan BQ events.</p>
+              <div class="field">
+                <span class="label" id="wl-where-label">Which area suits you best for BQ events?</span>
+                <div class="checks" role="radiogroup" aria-labelledby="wl-where-label">
+                  <label><input type="radio" name="area" value="South Delhi" required> South Delhi</label>
+                  <label><input type="radio" name="area" value="Central Delhi"> Central Delhi</label>
+                  <label><input type="radio" name="area" value="Gurugram"> Gurugram</label>
+                  <label><input type="radio" name="area" value="Noida"> Noida</label>
+                  <label><input type="radio" name="area" value="Anywhere in NCR"> Anywhere in NCR works</label>
+                  <label><input type="radio" name="area" value="Outside Delhi NCR"> I am somewhere else</label>
                 </div>
-              </fieldset>
+              </div>
+            </fieldset>
 
-              <fieldset class="step" aria-labelledby="wl-send">
-                <h3 class="step-title" id="wl-send">Before you send</h3>
-                <p class="wl-seat-note">What BQ asks in return is under <a href="#questions">Questions</a>. Read it before you send.</p>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="wl-heard">How did you hear about us?</label>
-                    <select id="wl-heard" name="heard_from" required>
+            <fieldset class="step" aria-labelledby="wl-send">
+              <h3 class="step-title" id="wl-send">Before you send</h3>
+              <p class="step-note"><a href="#terms">Read the terms</a> before you send.</p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="wl-heard">How did you hear about us?</label>
+                  <select id="wl-heard" name="heard_from" required>
                     <option value="">Choose one</option>
                     <option>One of the founders</option>
                     <option>A friend or colleague</option>
@@ -220,108 +211,107 @@
                     <option>Instagram</option>
                     <option>X</option>
                     <option>Somewhere else</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="wl-sent-by">Who sent you? <span class="optional">(optional)</span></label>
-                    <input id="wl-sent-by" name="sent_by" type="text">
-                  </div>
+                  </select>
                 </div>
-                <label class="check"><input type="checkbox" name="contact_ok" value="Yes" required> Builders’ Quorum can contact me by email and WhatsApp about the BQ accelerator and its events.</label>
-                <div class="send">
-                  <button class="btn btn-primary btn-arrow" type="submit">Send my application</button>
-                  <p class="send-note">Read only by the BQ founders and kept in a private spreadsheet. Never shared outside the team, and deleted if you ask. <a href="privacy.html">Privacy policy</a> and <a href="terms.html">terms and refunds</a>.</p>
+                <div class="field">
+                  <label for="wl-sent-by">Who sent you? <span class="optional">(optional)</span></label>
+                  <input id="wl-sent-by" name="sent_by" type="text">
                 </div>
-                <p id="wl-status" class="form-status" role="status" aria-live="polite"></p>
-              </fieldset>
-            </form>
-
-            <div class="wl-done" id="wl-done" tabindex="-1" hidden>
-              <p class="label">Application received</p>
-              <h3>Thank you, <span data-first>there</span>.</h3>
-              <p>BQ reads every application and tells you either way, by email and WhatsApp.</p>
-              <div class="wl-share">
-                <p class="wl-share-title">Know someone who builds?</p>
-                <p>Send them your link. We’ll see that they came through you.</p>
-                <div class="wl-share-row">
-                  <input id="wl-share-link" type="text" readonly aria-label="Your link to share">
-                  <button class="btn btn-ghost btn-small" type="button" id="wl-copy">Copy link</button>
-                  <a class="btn btn-ghost btn-small" id="wl-whatsapp-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
-                </div>
+              </div>
+              <label class="check"><input type="checkbox" name="contact_ok" value="Yes" required> Builders’ Quorum can contact me by email and WhatsApp about the BQ accelerator and its events.</label>
+              <div class="send">
+                <button class="btn" type="submit">Send my application</button>
+                <p class="send-note">Read only by the BQ founders and kept in a private spreadsheet. Never shared outside the team, and deleted if you ask. <a href="privacy.html">Privacy policy</a> and <a href="terms.html">terms and refunds</a>.</p>
+              </div>
+              <p id="wl-status" class="form-status" role="status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+          <div class="done" id="wl-done" tabindex="-1" hidden>
+            <h3 class="big">Thank you, <span data-first>there</span>.</h3>
+            <p>Your application is with the founders.</p>
+            <ol class="next">
+              <li>BQ reads every application.</li>
+              <li>We select the strongest people and teams, and tell you either way, by email and WhatsApp.</li>
+              <li>If you are selected, we write to you about the first cohort.</li>
+            </ol>
+            <div class="share">
+              <p class="name">Know someone who builds?</p>
+              <p>Send them your link. We’ll see that they came through you.</p>
+              <div class="share-row">
+                <input id="wl-share-link" type="text" readonly aria-label="Your link to share">
+                <button class="quiet" type="button" id="wl-copy">Copy link</button>
+                <a class="quiet" id="wl-whatsapp-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
               </div>
             </div>
           </div>
-
-          <aside class="apply-aside wl-aside" aria-labelledby="wl-next-title">
-            <div class="wl-card" aria-hidden="true">
-              <div class="wl-card-top">
-                <span>Application</span>
-                <span class="wl-card-no">Draft</span>
-              </div>
-              <p class="wl-card-name is-empty" data-show="name" data-empty="Your name">Your name</p>
-              <p class="wl-card-sub is-empty" data-show="who" data-empty="Role and organisation">Role and organisation</p>
-              <dl class="wl-card-rows">
-                <div><dt>Builder</dt><dd class="is-empty" data-show="builder" data-empty="Not chosen yet">Not chosen yet</dd></div>
-                <div><dt>Team</dt><dd class="is-empty" data-show="team" data-empty="Not chosen yet">Not chosen yet</dd></div>
-                <div><dt>Interests</dt><dd class="is-empty" data-show="areas" data-empty="Not chosen yet">Not chosen yet</dd></div>
-                <div><dt>Where</dt><dd class="is-empty" data-show="where" data-empty="Not chosen yet">Not chosen yet</dd></div>              </dl>
-              <div class="wl-card-stub">
-                <div class="wl-meter"><span></span></div>
-                <span class="wl-meter-label">0 of 4 parts done</span>
-              </div>
-            </div>
-
-            <p class="label" id="wl-next-title">What happens next</p>
-            <ol class="next">
-              <li>BQ reads every application.</li>
-              <li>We select the strongest people and teams, and tell you either way.</li>
-              <li>If you are selected, we write to you about the first cohort.</li>
-            </ol>
-          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="questions-title">
-      <div class="wrap">
-        <p class="eyebrow">Questions</p>
-        <h2 id="questions-title">Before you <em>apply</em>.</h2>
-        <div class="faq">
-          <details>
-            <summary>Who can apply?</summary>
-            <p>Anyone who builds. Engineers, designers, product people, analysts, consultants, marketers and operators can all apply, whether they are students, working professionals or early founders.</p>
-          </details>
-          <details>
-            <summary>Do I need a team?</summary>
-            <p>You can apply on your own or as a team of two to four. BQ forms mixed teams of tech and business builders from the people it selects.</p>
-          </details>
-          <details>
-            <summary>Do I need to be technical?</summary>
-            <p>Business builders are as welcome as engineers. BQ puts both on the same team, because showing that a problem is real and that someone will pay takes both.</p>
-          </details>
-          <details>
-            <summary>How much does it cost?</summary>
-            <p>There is no fee to apply. The three-month programme has a joining fee, which we refund if your team gets investment. We share the exact amount with selected teams before they accept a place. The investor dinner is a separate, ticketed event: only founders BQ selects for it pay for a seat.</p>
-          </details>
-          <details>
-            <summary>Does BQ take equity?</summary>
-            <p>Yes. BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort.</p>
-          </details>
-          <details>
-            <summary>What is the BQ Investor Dinner?</summary>
-            <p>It is BQ’s first event, on the evening of Saturday 30 January 2027 in Delhi, with angel and early-stage investors invited by BQ. BQ selects the founders who join from its applications, and they get the venue and the timings.</p>
-          </details>
-          <details>
-            <summary>Who owns what we build?</summary>
-            <p>Teams own their ideas and their code. Every hiring or investment introduction is opt-in for the builder.</p>
-          </details>
+    <section class="pair on-ink" id="terms" aria-labelledby="terms-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="terms-title">What BQ asks in return.</h2>
+          <p class="say">Nothing is signed until you have read the terms.</p>
+        </div>
+        <div class="pair-body">
+          <ul class="list">
+            <li>
+              <h3 class="name">No fee to apply</h3>
+              <p>Applying to the accelerator costs nothing.</p>
+            </li>
+            <li>
+              <h3 class="name">A joining fee</h3>
+              <p>The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place.</p>
+            </li>
+            <li>
+              <h3 class="name">Equity</h3>
+              <p>BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort.</p>
+            </li>
+            <li>
+              <h3 class="name">You own what you build</h3>
+              <p>Teams own their ideas and their code.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pair" id="questions" aria-labelledby="questions-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="questions-title">Before you apply.</h2>
+        </div>
+        <div class="pair-body">
+          <div class="faq">
+            <details name="questions">
+              <summary>Do I need a company already?</summary>
+              <p>You can apply with a registered company, a team or on your own with a problem you want to work on.</p>
+            </details>
+            <details name="questions">
+              <summary>Do I need a team?</summary>
+              <p>You can apply on your own or as a team of two to four. BQ forms mixed teams of tech and business builders from the people it selects.</p>
+            </details>
+            <details name="questions">
+              <summary>Do I need to be technical?</summary>
+              <p>Business builders are as welcome as engineers. BQ puts both on the same team, because showing that a problem is real and that someone will pay takes both.</p>
+            </details>
+            <details name="questions">
+              <summary>How are people selected?</summary>
+              <p>BQ reads every application and picks the strongest people and teams, with the clearest problem and early evidence.</p>
+            </details>
+            <details name="questions">
+              <summary>Does BQ invest in my company?</summary>
+              <p>BQ does not promise investment. It prepares teams and puts the strongest in front of angel and early-stage investors, who make their own decisions.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="site-footer on-ink">
+    <div class="page">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html">
@@ -341,12 +331,9 @@
         <nav aria-label="Footer">
           <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="founders.html">For founders</a></li>
-            <li><a href="universities.html">For universities</a></li>
-            <li><a href="partners.html">For partners</a></li>
-            <li><a href="investors.html">For investors</a></li>
-            <li><a href="network.html">For mentors</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="waitlist.html#apply">Apply to Builders’ Quorum</a></li>
+            <li><a href="investors.html">Investors</a></li>
             <li><a href="apply.html">Work with us</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
@@ -354,9 +341,9 @@
           </ul>
         </nav>
         <div>
-          <h2 class="footer-title">The BQ Brief <span class="tag tag-accent">Coming soon</span></h2>
+          <h2 class="footer-title">The BQ Brief <span>Coming soon</span></h2>
           <p>A weekly briefing, written by the BQ team, on what moved in AI, finance and the sectors builders work in, in India and globally, with practical notes on building businesses that scale and last.</p>
-          <p><a class="link-arrow" href="apply.html?role=reader">Get the first issue</a></p>
+          <p><a class="quiet" href="apply.html?role=reader#write">Get the first issue</a></p>
         </div>
       </div>
       <p class="footer-base">© 2026 Builders’ Quorum. Delhi NCR, India.</p>
