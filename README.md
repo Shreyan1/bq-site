@@ -21,9 +21,10 @@ founders.html, universities.html, partners.html, network.html, waitlist.html
                   old addresses. Each sends people to the section that replaced it, with or without scripts.
                   Keep them, because the links are out in messages and documents, but never link to them
 privacy.html      privacy policy: what the forms collect, the services that handle it, retention, deletion
-terms.html        terms and the refund policy for founder seats. The refund rules (full refund if BQ cancels or
-                  moves the date, or if the founder cancels 7 days or more before) are a first draft set on
-                  21 December 2026: have a lawyer read both legal pages, and add the registered entity's name
+terms.html        terms and the refund policy. Founder seats at the dinner are not refundable (Shreyan,
+                  29 December 2026), except where BQ cancels or moves the dinner.
+                  Privacy: details are kept until someone asks for them to be deleted (Shreyan, same day).
+                  Have a lawyer read both legal pages, and add the registered entity's name
 styles.css        design tokens at the top, then components, then motion
 main.js           nav, scroll effects, the reel, venue filters and both forms
 src/field.js      a Three.js map of the world, not used on any page now. Built into assets/field.js with `npm install` then
