@@ -394,7 +394,7 @@ if (strip && !reduceMotion) {
 
 // Social links: the hover fill grows from where the pointer comes in and shrinks towards
 // where it leaves.
-document.querySelectorAll('.social a').forEach((cell) => {
+document.querySelectorAll('.footer-icons a').forEach((cell) => {
   const aim = (e) => {
     const r = cell.getBoundingClientRect();
     cell.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
