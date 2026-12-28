@@ -153,9 +153,11 @@ Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", 
 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
+The three months, or about 12 weeks, start when a team is selected and end at the pitch finale (Shreyan, 28 December 2026). Never count them from the application, and don’t say how long selection takes, because that has not been decided.
+
 ## Copy that still needs founder sign-off
 
-- The 12-week cycle and mentor commitments on Work with us, which come from the partner proposal and are indicative
+- The mentor commitments on Work with us, which come from the partner proposal and are indicative
 - The ways to partner, and "pricing on request" for universities
 - Work with us: "One of the founders reads every message and writes back" and what happens next for each role
 - Venues page (unchanged): "you can change or remove it at any time" and "through the communities we run"
