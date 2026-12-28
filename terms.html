@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -67,9 +67,13 @@
       <div class="legal">
         <h2 id="site">Using this site</h2>
         <p>The site describes BQ and takes applications. We keep it accurate, and event details such as the date and venue can change. If they change after you have applied, we tell you by email.</p>
-        <p>The text, design and logo belong to BQ. Photographs are used under the licences listed in the site’s credits.</p>
+        <p>The text, design and logo belong to BQ. Photographs are used under licence.</p>
         <h2 id="apply">Applications</h2>
-        <p>Applying costs nothing. Give us accurate details, and apply only for yourself and teammates who know you are applying. BQ reads every application and its selection is final. Being selected for an event does not promise a place in a cohort, an introduction or an investment.</p>
+        <p>Applying costs nothing. Give us accurate details, and apply only for yourself and teammates who know you are applying. BQ reads every application and its selection is final. An invitation to a BQ event does not promise a place in a cohort, an introduction or an investment.</p>
+        <h2 id="accelerator">The accelerator</h2>
+        <p>The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place.</p>
+        <p>BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort. That agreement, once signed, sets the terms between BQ and the team. Until it is signed, neither side owes the other anything.</p>
+        <p>Teams own their ideas and their code. Mentors assess how each team works, and investors at the finale see that assessment. Every hiring or investment introduction is opt-in. BQ does not give investment, legal or tax advice, and investors make their own decisions.</p>
         <h2 id="seats">Founder seats at the investor dinner</h2>
         <ul>
           <li>A founder seat is paid, and only after BQ selects you. Selected founders get the price and a payment link by email. This site never takes payment.</li>
@@ -77,7 +81,7 @@
           <li>A seat can pass to a co-founder of the same company if you tell us at least 48 hours before the dinner.</li>
           <li>A seat puts you in the room. It does not promise a meeting with a particular investor, or investment.</li>
         </ul>
-        <h2 id="refunds">Refunds and cancellation</h2>
+        <h2 id="refunds">Refunds for dinner seats</h2>
         <ul>
           <li><strong>If BQ cancels the dinner,</strong> you get a full refund.</li>
           <li><strong>If BQ changes the date or the city</strong> and you cannot attend, you get a full refund if you ask before the new date.</li>
@@ -85,10 +89,6 @@
           <li><strong>If you cancel later than that,</strong> there is no refund. The seat can still pass to a co-founder.</li>
         </ul>
         <p>Refunds go back to the way you paid, within 7 working days of our confirming them. To cancel or ask for a refund, write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a>.</p>
-        <h2 id="accelerator">The accelerator</h2>
-        <p>The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place.</p>
-        <p>BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort. That agreement, once signed, sets the terms between BQ and the team. Until it is signed, neither side owes the other anything.</p>
-        <p>Teams own their ideas and their code. Every hiring or investment introduction is opt-in. BQ does not give investment, legal or tax advice, and investors make their own decisions.</p>
         <h2 id="conduct">At BQ events</h2>
         <p>Treat other guests with respect. BQ can ask anyone who harasses or misleads other guests to leave, without a refund.</p>
         <p>BQ takes photographs at its events and may use them to show what its events are like. Tell us before or at the event if you do not want to appear in them.</p>

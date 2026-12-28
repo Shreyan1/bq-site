@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,7 +90,7 @@
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -124,9 +124,9 @@
           </div>
         </div>
       </div>
-      <figure class="photo cover-plate"><img class="grade-board" src="assets/photos/chalkboard-1000.webp" srcset="assets/photos/chalkboard-1000.webp 1000w, assets/photos/chalkboard-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="563" alt="" fetchpriority="high" decoding="async" style="object-position: 35% 50%"></figure>
+      <figure class="photo cover-plate"><img class="grade-board" src="assets/photos/chalkboard-1000.webp" srcset="assets/photos/chalkboard-1000.webp 1000w, assets/photos/chalkboard-1400.webp 1400w, assets/photos/chalkboard-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="563" alt="" fetchpriority="high" decoding="async" style="object-position: 35% 50%"></figure>
       <ul class="cover-facts" aria-label="The essentials">
-        <li>No fee to apply</li>
+        <li>Every application read</li>
         <li>Alone or a team of two to four</li>
         <li>Cycles of about 12 weeks</li>
         <li>Teams own their ideas and code</li>
@@ -140,10 +140,10 @@
 
     <section class="story" id="get" aria-labelledby="get-title">
       <div class="story-stage">
-        <figure class="photo"><img src="assets/photos/hackathon-1000.webp" srcset="assets/photos/hackathon-1000.webp 1000w, assets/photos/hackathon-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 40% 50%"></figure>
-        <figure class="photo"><img src="assets/photos/solar-1000.webp" srcset="assets/photos/solar-1000.webp 1000w, assets/photos/solar-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="665" alt="" loading="lazy" decoding="async" style="object-position: 30% 50%"></figure>
-        <figure class="photo"><img src="assets/photos/mentor-pod-1000.webp" srcset="assets/photos/mentor-pod-1000.webp 1000w, assets/photos/mentor-pod-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="563" alt="" loading="lazy" decoding="async" style="object-position: 57% 50%"></figure>
-        <figure class="photo"><img src="assets/photos/launch-1000.webp" srcset="assets/photos/launch-1000.webp 1000w, assets/photos/launch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 62% 50%"></figure>
+        <figure class="photo"><img src="assets/photos/hackathon-1000.webp" srcset="assets/photos/hackathon-1000.webp 1000w, assets/photos/hackathon-1400.webp 1400w, assets/photos/hackathon-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 40% 50%"></figure>
+        <figure class="photo"><img src="assets/photos/solar-1000.webp" srcset="assets/photos/solar-1000.webp 1000w, assets/photos/solar-1400.webp 1400w, assets/photos/solar-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="665" alt="" loading="lazy" decoding="async" style="object-position: 30% 50%"></figure>
+        <figure class="photo"><img class="grade-listen" src="assets/photos/listening-1000.webp" srcset="assets/photos/listening-1000.webp 1000w, assets/photos/listening-1400.webp 1400w, assets/photos/listening-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 46% 50%"></figure>
+        <figure class="photo"><img src="assets/photos/launch-1000.webp" srcset="assets/photos/launch-1000.webp 1000w, assets/photos/launch-1400.webp 1400w, assets/photos/launch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 62% 50%"></figure>
       </div>
       <div class="story-copy">
         <h2 class="big" id="get-title">What a selected team gets.</h2>
@@ -172,7 +172,7 @@
       <div class="page">
         <div class="path-head">
           <h2 class="big" id="how-title">Open to apply. Selected to build.</h2>
-          <p class="say">Four steps over about 12 weeks. The plan is indicative.</p>
+          <p class="say">Four steps, from your application to the finale. The plan is indicative.</p>
         </div>
         <ol class="path-steps">
           <li>
@@ -189,13 +189,13 @@
           </li>
           <li>
             <h3 class="name">Pitch finale</h3>
-            <p>The strongest teams pitch to investors. Every investor sees the same teams at the same time.</p>
+            <p>The strongest teams pitch to angel and early-stage investors at one finale.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <figure class="photo wide"><img class="grade-hall" src="assets/photos/conference-1000.webp" srcset="assets/photos/conference-1000.webp 1000w, assets/photos/conference-2000.webp 2000w" sizes="100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 50% 72%"></figure>
+    <figure class="photo wide"><img class="grade-hall" src="assets/photos/conference-1000.webp" srcset="assets/photos/conference-1000.webp 1000w, assets/photos/conference-1400.webp 1400w, assets/photos/conference-2000.webp 2000w" sizes="100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 50% 72%"></figure>
 
     <section class="makers on-ink" id="builders" aria-labelledby="makers-title">
       <div class="page makers-head">
@@ -337,7 +337,7 @@
       <div class="page">
         <h2 class="big" id="end-title">Proof over pitch.</h2>
         <div>
-          <p class="say">Applications are open, and BQ reads every application.</p>
+          <p class="say">Applications are open.</p>
           <div class="do">
             <a class="btn" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
             <a class="quiet" href="waitlist.html#terms">Read the terms</a>

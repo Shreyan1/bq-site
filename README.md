@@ -33,7 +33,8 @@ assets/fonts/     self-hosted woff2 files (Latin only) with their OFL licences, 
 src/land.json     the world's land as a grid of dots for the hero map (about 12,800 dots, 7 KB). Rebuild
                   with `npm run land` (tools/build_land.mjs: Natural Earth 1:50m via world-atlas, Miller
                   projection, spherical land test with d3-geo; takes about two minutes)
-assets/photos/    photographs at 1000 and 2000 px wide, WebP. Credits below
+assets/photos/    photographs at 1000, 1400 and 2000 px wide, WebP. The ones in use are stored in grey to keep
+                  them small (the colour versions are in the history before 28 December 2026). Credits below
 assets/photos/builders/
                   twelve black-and-white portraits for the builders reel on the home page, WebP, all cropped
                   to 4:5 with the head in frame, 800 x 1000 px. Sources and licences below. source/ holds the originals locally and is git-ignored
@@ -72,7 +73,7 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 ## Common changes
 
 - Logo: the chosen mark (11 October 2026) lives in `../logo`, with its own README and build scripts. To update the site, copy `svg/bq-icon.svg` to `assets/logo.svg`, `svg/bq-favicon.svg` to `assets/favicon.svg`, `png/apple-touch-icon.png` to `assets/` and `favicon.ico` to the site root.
-- Accent colour: change `--accent` in `styles.css`. `--accent-ink` is derived from it.
+- Accent colour: change `--accent` in `styles.css`. `--accent-ink` is the same colour with 18% black, so change both.
 - Form: Web3Forms emails submissions to hello@buildersquorum.com. The public access key is set as `FORM_ACCESS_KEY` in `main.js`. If it is emptied, the form sends nothing.
 - Apply links go to `waitlist.html#apply`, so they open at the form and not at the top of the page.
 - Header: the button is "Apply" (to `waitlist.html#apply`) on every page. On phones it is a button beside Menu (`.header-apply`).
@@ -84,7 +85,7 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 
 `waitlist.html` is the application page for Builders’ Quorum, the accelerator. It keeps its file name so existing links and UTM links still work. The site’s main call to action is "Apply to Builders’ Quorum" (Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for it, and BQ invites the investors itself.
 
-The form is one HTML form in four fieldsets. `main.js` shows them one at a time with a list of parts beside them (a line above them on phones). Continue checks the part you are on and says in words what is missing. Back and the browser’s own Back button return to the part before. Nothing typed is stored, as the privacy page promises. Without scripts all four parts show, one after another.
+The form is one HTML form in four fieldsets. `main.js` shows them one at a time with a list of parts beside them (a line above them on phones). Continue checks the part you are on and says in words what is missing. Back and the browser’s own Back button return to the part before. The answers are kept in the visitor’s own tab (`sessionStorage`), so a refresh doesn’t lose them, and cleared once they are sent; the privacy page says so. Without scripts all four parts show, one after another.
 
 | Detail | Wording | Where |
 |---|---|---|
@@ -107,7 +108,7 @@ Black, ivory and one thin red line. Simpler means more elegant, not basic (Shrey
 - Type: Gloock for headings and names only. Full sentences are never set in it, because they are hard to read. It has one upright weight, so serif text is never italic or bold. Urbanist for everything else: 400 for text, 500 for interface text and 800 for the wordmark. To rebuild the fonts, subset to Latin and convert to woff2 with fontTools, keeping the name table, and limit Urbanist’s weight axis to 400–800.
 - Colour: ink #15151A, ivory #FBFAF7 and vermilion #E0482B. The accent is a line, a word or a full stop, never an area: it shows where you are (the page in the header, the part of the form, the row you point at). Wherever the wordmark stands alone its apostrophe and full stop are in the accent; running text spells the name plainly.
 - Layout: square corners, hairlines and no cards, icons, numbers or small capital labels. A section is either ivory or `.on-ink`. `.pair` keeps its heading in view beside a list, form or questions.
-- Photographs: all black and white, neutral and deep, for a private and exclusive feel (Shreyan, 28 December 2026). The files are in colour and `--grade` in `styles.css` sets the look; a photograph that starts out dark, flat or bright takes a grade class. Text never sits on a photograph. Each one is used once on the site and is chosen for what the text beside it says. None shows a logo, a flag or a recognisable public figure. They are atmosphere, so `alt` is empty, and none is presented as BQ’s own people or events. Replace them with photographs from real cohorts when there are some.
+- Photographs: all black and white, neutral and deep, for a private and exclusive feel (Shreyan, 28 December 2026). `--grade` in `styles.css` sets the look; a photograph that starts out dark, flat or bright takes a grade class. Text never sits on a photograph. Each one is used once on the site and is chosen for what the text beside it says. None shows a logo, a flag or a recognisable public figure. They are atmosphere, so `alt` is empty, and none is presented as BQ’s own people or events. Replace them with photographs from real cohorts when there are some.
 - Founders: three equal portraits, always in the order Vanshika, Shreyan, Mukul. The About page has each founder’s role, one line and one paragraph, and no list of credentials (Shreyan, 28 December 2026).
 - Global first: nothing outside the footer says where BQ is based. Language tags are en-GB and spelling is British.
 - Social links: LinkedIn, Instagram, Facebook and X sit in every footer and in the Organization `sameAs` in `index.html`. The marks are in `assets/social.svg`, from Bootstrap Icons (MIT, licence beside it).
@@ -122,7 +123,7 @@ Everything moves for a reason: it answers the pointer, follows the scroll or sho
 - Four steps (`.path`): the red line reaches one step after another as they come up the screen, or runs to the one you point at.
 - Builders reel: drifts and loops. It can be dragged, swiped, scrolled sideways or moved with the arrow keys, and Pause brings it to a soft stop. It only runs while it is on screen.
 - Founders on Home and Investors: pointing at one brings up their line and dims the others. Each opens that founder on the About page. On touch screens the lines always show.
-- Work with us: the button in each section picks that role in the form and brings you to it.
+- Work with us: the button in each section picks that role in the form and brings you to it. Someone who arrives with a role sees it as one line with "Change" beside it. A sent message gives way to a thank-you with what happens next.
 - Questions: one is open at a time.
 
 ## Before going live
@@ -159,7 +160,8 @@ From Unsplash, under the Unsplash Licence (free for commercial use; credit is no
 - chalkboard (home cover): Vitaly Gariev, "Woman writing complex formulas on a chalkboard wall" (unsplash.com/photos/4wSQmHIlD0Q)
 - hackathon (home, a place you earn): Alex Kotliarskyi, "People doing office works" (unsplash.com/photos/QBpZGqEMsKg)
 - solar (home, a problem someone has): American Public Power Association, "Solar panels on green field" (unsplash.com/photos/513dBrMJ_5w)
-- mentor-pod (home, people who test your case): Vitaly Gariev, "Diverse team collaborating on a project in an office" (unsplash.com/photos/PSksbOVDhWk)
+- listening (home, people who test your case): Molla Monir, "Businesswoman engaging in professional conversation", from Pexels under the Pexels licence (pexels.com/photo/businesswoman-engaging-in-professional-conversation-41422458)
+- mentor-pod (not used now): Vitaly Gariev, "Diverse team collaborating on a project in an office" (unsplash.com/photos/PSksbOVDhWk)
 - lecture-hall (Work with us, universities): Austin, "A group of people sitting in front of a blackboard" (unsplash.com/photos/N8Z8s3n3qBk)
 - table (Apply cover): Jaykumar Bherwani, "Students studying together at a long table" (unsplash.com/photos/Dg8WzlOE1as)
 - london-cranes (not used now): MChe Lee, "London skyline with construction cranes" (unsplash.com/photos/EXLnFP4p3Vg)

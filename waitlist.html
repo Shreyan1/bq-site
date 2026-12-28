@@ -31,14 +31,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -68,7 +68,7 @@
           </div>
         </div>
       </div>
-      <figure class="photo cover-plate"><img class="grade-table" src="assets/photos/table-1000.webp" srcset="assets/photos/table-1000.webp 1000w, assets/photos/table-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%"></figure>
+      <figure class="photo cover-plate"><img class="grade-table" src="assets/photos/table-1000.webp" srcset="assets/photos/table-1000.webp 1000w, assets/photos/table-1400.webp 1400w, assets/photos/table-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%"></figure>
     </section>
 
     <section class="pair" id="apply" aria-labelledby="apply-title">
@@ -78,6 +78,7 @@
           <p class="say">Four short parts.</p>
         </div>
         <div class="pair-body">
+          <noscript><p class="step-note no-script">Sending this form needs JavaScript. Without it, write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a>.</p></noscript>
           <form id="waitlist-form" class="form" method="post">
             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
 
@@ -96,7 +97,7 @@
               <div class="field-row">
                 <div class="field">
                   <label for="wl-whatsapp">WhatsApp number</label>
-                  <input id="wl-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" pattern="[0-9 \+\(\)\-]{8,20}" title="A phone number with country code, for example +91 followed by ten digits" required>
+                  <input id="wl-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="With country code" pattern="[0-9 \+\(\)\-]{8,20}" title="A phone number with its country code" required>
                 </div>
                 <div class="field">
                   <label for="wl-linkedin">LinkedIn profile</label>
@@ -156,8 +157,8 @@
               </div>
               <div class="field">
                 <label for="wl-working">Something you have built, shipped or run <span class="optional">(a link helps)</span></label>
-                <textarea id="wl-working" name="working_on" rows="2" maxlength="280" required></textarea>
-                <span class="hint" id="wl-working-count" aria-live="polite">0 / 280</span>
+                <textarea id="wl-working" aria-describedby="wl-working-count" name="working_on" rows="2" maxlength="280" required></textarea>
+                <span class="hint" id="wl-working-count">0 / 280</span>
               </div>
               <div class="field">
                 <span class="label" id="wl-areas-label">Areas that interest you</span>
@@ -219,11 +220,11 @@
                 </div>
               </div>
               <label class="check"><input type="checkbox" name="contact_ok" value="Yes" required> Builders’ Quorum can contact me by email and WhatsApp about the BQ accelerator and its events.</label>
+              <p id="wl-status" class="form-status" role="status" aria-live="polite"></p>
               <div class="send">
                 <button class="btn" type="submit">Send my application</button>
-                <p class="send-note">Read only by the BQ founders and kept in a private spreadsheet. Never shared outside the team, and deleted if you ask. <a href="privacy.html">Privacy policy</a> and <a href="terms.html">terms and refunds</a>.</p>
+                <p class="send-note">Read only by the BQ founders and kept in a private spreadsheet. Never shared outside the team, and deleted if you ask. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> and <a href="terms.html" target="_blank" rel="noopener">terms and refunds</a>.</p>
               </div>
-              <p id="wl-status" class="form-status" role="status" aria-live="polite"></p>
             </fieldset>
           </form>
           <div class="done" id="wl-done" tabindex="-1" hidden>
@@ -273,6 +274,7 @@
               <p>Teams own their ideas and their code.</p>
             </li>
           </ul>
+          <p class="do"><a class="quiet" href="#apply">Back to the form</a></p>
         </div>
       </div>
     </section>

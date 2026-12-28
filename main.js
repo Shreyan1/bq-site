@@ -12,6 +12,10 @@ const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPWk3cVELRnv
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 
+// Sections that used to be on the home page and are linked from elsewhere.
+const movedTo = { '#terms': 'waitlist.html#terms', '#faq': 'waitlist.html#questions' }[location.hash];
+if (movedTo && !document.querySelector(location.hash)) location.replace(movedTo);
+
 // Venue filters: hide listings that don't match the area, type or size.
 const filters = document.querySelector('.venue-filters');
 
@@ -52,6 +56,7 @@ const nav = document.getElementById('site-nav');
 function setNav(open) {
   toggle.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('is-open', open);
+  toggle.textContent = open ? 'Close' : 'Menu';
 }
 
 toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -432,7 +437,7 @@ function complain(input) {
     if (box.matches('.check')) box.after(error);
     else box.append(error);
   }
-  error.textContent = input.dataset.ask || ASK[input.name] || (input.matches('select, [type="radio"]') ? 'Choose one.' : 'Fill this in to go on.');
+  error.textContent = input.dataset.ask || ASK[input.name] || (input.matches('select, [type="radio"]') ? 'Choose one.' : 'Fill this in.');
   input.setAttribute('aria-invalid', 'true');
   input.setAttribute('aria-describedby', error.id);
   return true;
@@ -488,6 +493,28 @@ if (form) {
   // Builders apply on waitlist.html, so for them this form shows the link and sends nothing.
   const sendSteps = ['you', 'else'].map((id) => document.getElementById(id).closest('fieldset'));
 
+  // Someone who arrives with the role already chosen sees it as one line instead of the whole list.
+  const who = document.getElementById('who');
+  const ways = form.querySelectorAll('.ways, .ways-more');
+  const roleNames = {
+    campus: 'a university', partner: 'a partner or sponsor', investor: 'an investor', member: 'a mentor',
+    builder: 'a builder', reader: 'a reader of The BQ Brief', organiser: 'an event organiser', venue: 'a venue',
+  };
+  const change = document.createElement('button');
+  Object.assign(change, { type: 'button', className: 'quiet', textContent: 'Change', hidden: true });
+  change.setAttribute('aria-label', 'Change who you are writing as');
+  who.after(change);
+  who.tabIndex = -1;
+  const settle = (known) => {
+    ways.forEach((el) => { el.hidden = known; });
+    change.hidden = !known;
+    who.textContent = known ? `Writing as ${roleNames[role.value]}` : 'Who are you writing as?';
+  };
+  change.addEventListener('click', () => {
+    settle(false);
+    [...role].find((r) => r.checked).focus();
+  });
+
   const syncRole = () => {
     roleFields.forEach((group) => {
       const active = group.dataset.for.split(' ').includes(role.value);
@@ -500,6 +527,7 @@ if (form) {
     org.dataset.ask = role.value === 'venue' ? 'Enter the name of the space.' : 'Enter the name of your organisation.';
     submit.textContent = submitLabels[role.value] || 'Send';
     orgLabel.textContent = orgLabels[role.value] || 'Institution or organisation';
+    if (org.hasAttribute('aria-invalid')) complain(org);
   };
 
   // Links like apply.html?role=investor arrive with the role already chosen. The venue
@@ -508,11 +536,34 @@ if (form) {
   if (wanted) {
     wanted.checked = true;
     wanted.closest('[data-local]')?.removeAttribute('hidden');
+    settle(true);
   }
   if (params.get('venue')) document.getElementById('venue-pick').value = params.get('venue');
 
   form.addEventListener('change', (e) => { if (e.target.name === 'role') syncRole(); });
   syncRole();
+  window.addEventListener('pageshow', syncRole); // the browser may have put back an earlier choice
+
+  // Once a message is sent, a thank-you with what happens next takes the form's place.
+  const done = document.getElementById('interest-done');
+  const thank = (name) => {
+    done.querySelector('[data-first]').textContent = name.trim().split(/\s+/)[0];
+    done.querySelector('[data-next]').innerHTML = form.querySelector('.after p:not([hidden])').innerHTML;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    document.getElementById('write').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  function writeAgain() {
+    form.hidden = false;
+    done.hidden = true;
+    status.textContent = '';
+  }
+  document.getElementById('write-again').addEventListener('click', () => {
+    writeAgain();
+    settle(false);
+    who.focus();
+  });
 
   // The buttons further up the page choose the role and bring you to the form.
   document.querySelectorAll('[data-role]').forEach((link) => link.addEventListener('click', (e) => {
@@ -520,11 +571,12 @@ if (form) {
     e.preventDefault();
     const input = [...role].find((r) => r.value === link.dataset.role);
     input.checked = true;
+    writeAgain();
     syncRole();
-    status.textContent = '';
+    settle(true);
     history.pushState(null, '', link.href);
     document.getElementById('write').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    input.focus({ preventScroll: true });
+    who.focus({ preventScroll: true });
   }));
 
   forgive(form);
@@ -534,7 +586,7 @@ if (form) {
       location.href = 'waitlist.html#apply';
       return;
     }
-    if (!check(form)) return;
+    if (submit.disabled || !check(form)) return;
 
     if (!FORM_ACCESS_KEY) {
       status.textContent = 'Thanks. This form is not live yet, so nothing was sent. Please write to hello@buildersquorum.com instead.';
@@ -543,7 +595,8 @@ if (form) {
 
     const data = new FormData(form);
     submit.disabled = true;
-    status.textContent = 'Sending…';
+    submit.textContent = 'Sending…';
+    status.textContent = '';
     try {
       data.append('access_key', FORM_ACCESS_KEY);
       data.append('from_name', 'Builders’ Quorum website');
@@ -555,21 +608,22 @@ if (form) {
       });
       const result = await res.json();
       if (!res.ok || !result.success) throw new Error(result.message || res.statusText);
+      thank(data.get('name'));
       form.reset();
-      syncRole();
-      status.textContent = 'Thanks. We will be in touch.';
     } catch {
-      status.textContent = 'Something went wrong. Please try again in a moment or write to hello@buildersquorum.com.';
+      status.textContent = 'Something went wrong, and your message wasn’t sent. Please try again in a moment or write to hello@buildersquorum.com.';
+      status.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     } finally {
       submit.disabled = false;
+      syncRole();
     }
   });
 }
 
 // Applications (waitlist.html). The form is shown in four short parts, with a list beside it
 // (a line above it on phones) that says where you are. Continue checks the part you are on,
-// Back and the browser's own Back button return to the one before, and nothing you typed is
-// lost or stored. The teammates field appears for teams, and once an application is sent the
+// Back and the browser's own Back button return to the one before. The answers are kept in this
+// tab only (sessionStorage), so a refresh doesn't lose them, and cleared once they are sent. The teammates field appears for teams, and once an application is sent the
 // form gives way to a link the person can share. Each application carries a short random
 // code; links shared from it carry the code back as ?ref=, so the sheet shows who brought whom.
 const wl = document.getElementById('waitlist-form');
@@ -656,8 +710,8 @@ if (wl) {
       back.type = 'button';
       back.textContent = 'Back';
       back.addEventListener('click', () => {
-        if (history.state?.part === current) history.back();
-        else open(current - 1);
+        if (history.state?.part === current && history.state.from === current - 1) history.back();
+        else open(current - 1, true);
       });
       row.append(back);
     }
@@ -672,6 +726,22 @@ if (wl) {
   meter.append(document.createElement('p'), document.createElement('span'));
   wl.prepend(meter);
 
+  const DRAFT = 'bq-application';
+  const save = () => {
+    const answered = [...new FormData(wl)].filter(([name]) => !(name in tracking) && name !== 'botcheck');
+    try { sessionStorage.setItem(DRAFT, JSON.stringify({ part: current, answered })); } catch { /* storage is off */ }
+  };
+  const restore = () => {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(DRAFT));
+      draft.answered.forEach(([name, value]) => wl.querySelectorAll(`[name="${name}"]`).forEach((el) => {
+        if (['radio', 'checkbox'].includes(el.type)) el.checked ||= el.value === value;
+        else el.value = value;
+      }));
+      return Math.min(draft.part, parts.length - 1);
+    } catch { return 0; }
+  };
+
   // Show one part. `keep` adds it to the browser's history, so Back returns to the one before.
   const show = (i) => {
     current = i;
@@ -685,10 +755,11 @@ if (wl) {
     meter.firstChild.textContent = `Part ${i + 1} of ${parts.length}`;
     meter.style.setProperty('--p', (i + 1) / parts.length);
     sync();
+    save();
   };
   const open = (i, keep) => {
+    if (keep) history.pushState({ part: i, from: current }, '');
     show(i);
-    if (keep) history.pushState({ part: i }, '');
     const top = wl.getBoundingClientRect().top;
     if (top < header.offsetHeight || top > window.innerHeight * 0.6) {
       wl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -696,11 +767,21 @@ if (wl) {
     parts[i].title.focus({ preventScroll: true });
   };
   window.addEventListener('popstate', (e) => {
-    const part = e.state?.part ?? (location.hash === '#terms' ? current : 0);
-    if (part !== current && !wl.hidden) open(part);
+    const part = e.state?.part ?? current;
+    if (wl.hidden) {
+      if (e.state?.part > 0) history.back(); // sent: there is no part to go back to
+    } else if (part !== current) setTimeout(() => open(part)); // after the browser has settled its own focus
   });
   wl.classList.add('is-stepped');
-  show(0);
+  const start = restore();
+  if (history.state?.part !== start) history.replaceState({ part: start }, '');
+  show(start);
+  wl.addEventListener('input', save);
+  // Coming back to this page, the browser fills the answers in again after this script has run.
+  window.addEventListener('pageshow', sync);
+  // The Apply links in the header and footer lead here. Without this they would reload the page
+  // and lose what has been typed.
+  document.querySelectorAll('a[href="waitlist.html#apply"]').forEach((a) => { a.href = '#apply'; });
 
   const send = async (data) => {
     if (WAITLIST_ENDPOINT) {
@@ -732,8 +813,12 @@ if (wl) {
     document.getElementById('wl-whatsapp-share').href = `https://wa.me/?text=${encodeURIComponent(`I’ve applied to Builders’ Quorum, a startup accelerator. Apply here: ${link.href}`)}`;
 
     wl.hidden = true;
-    list.hidden = true;
+    // The heading beside the form now says that it is sent.
+    const head = wl.closest('.pair').querySelector('.pair-head');
+    head.querySelector('.big').textContent = 'Application sent.';
+    head.querySelector('.say').hidden = list.hidden = true;
     done.hidden = false;
+    try { sessionStorage.removeItem(DRAFT); } catch { /* storage is off */ }
     done.focus({ preventScroll: true });
     done.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
@@ -751,6 +836,7 @@ if (wl) {
 
   wl.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submit.disabled) return; // already sending
     if (current < parts.length - 1) {
       if (check(parts[current].step)) open(current + 1, true);
       return;
@@ -762,16 +848,18 @@ if (wl) {
       return;
     }
     submit.disabled = true;
-    status.textContent = 'Sending your application…';
+    submit.textContent = 'Sending…';
+    status.textContent = '';
     const data = new FormData(wl);
     try {
       await send(data);
-      status.textContent = '';
       finish(data);
     } catch {
-      status.textContent = 'Something went wrong, and your application wasn’t sent. Please try again in a moment or write to hello@buildersquorum.com.';
+      status.textContent = 'Something went wrong, and your application wasn’t sent. Your answers are still here. Please try again in a moment or write to hello@buildersquorum.com.';
+      status.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     } finally {
       submit.disabled = false;
+      submit.textContent = 'Send my application';
     }
   });
 }

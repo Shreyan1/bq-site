@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -94,7 +94,7 @@
     <section class="pair" id="why" aria-labelledby="why-title">
       <div class="page">
         <div class="pair-head">
-          <h2 class="big" id="why-title">People can build. Few learn what is worth building.</h2>
+          <h2 class="big" id="why-title"><span>People can build.</span> <span>Few learn what is worth building.</span></h2>
           <p class="say">BQ helps every team answer three questions before it pitches.</p>
         </div>
         <div class="pair-body">
@@ -128,8 +128,8 @@
               <p>On the strength of each team’s problem and evidence.</p>
             </li>
             <li>
-              <h3 class="name">One view for every investor</h3>
-              <p>Every investor sees the same teams at the same time.</p>
+              <h3 class="name">One finale for every investor</h3>
+              <p>Every investor at the finale sees the same pitches.</p>
             </li>
             <li>
               <h3 class="name">No conflicts on the panel</h3>

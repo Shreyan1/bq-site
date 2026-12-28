@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -59,29 +59,29 @@
     <section class="cover cover-type on-ink">
       <div class="page">
         <h1 class="h1-page">How BQ handles your details.</h1>
-        <p class="cover-say">Builders’ Quorum (BQ) collects only what you type into its forms, uses it to answer you and to select applicants, and deletes it when you ask. Last updated 21 December 2026.</p>
+        <p class="cover-say">Builders’ Quorum (BQ) collects only what you send through its forms, uses it to answer you and to select applicants, and deletes it when you ask. Last updated 28 December 2026.</p>
       </div>
     </section>
 
     <section class="page">
       <div class="legal">
         <h2 id="collect">What we collect</h2>
-        <p>This site sets no cookies, runs no analytics and shows no adverts. We collect personal details only when you send a form.</p>
+        <p>This site sets no cookies, runs no analytics and shows no adverts. While you fill in the application, your answers are kept in your own browser tab, so that a refresh doesn’t lose them. They are cleared when you send it or close the tab. We collect personal details only when you send a form.</p>
         <ul>
           <li><strong>Work with us form:</strong> your name, email, organisation, role and what you write to us.</li>
-          <li><strong>Application to Builders’ Quorum:</strong> your name, email, WhatsApp number, LinkedIn profile, role, organisation, years of experience, what you build, your teammates’ emails if you add them, and how you heard about us.</li>
-          <li><strong>The BQ Brief:</strong> your email address.</li>
+          <li><strong>Application to Builders’ Quorum:</strong> your name, email, WhatsApp number, LinkedIn profile, role, organisation, years of experience, what you build, the areas that interest you, where suits you, your teammates’ emails if you add them and how you heard about us. It also carries the page or shared link that brought you here.</li>
+          <li><strong>The BQ Brief:</strong> your name and email address.</li>
         </ul>
         <h2 id="use">Why we use it</h2>
         <ul>
           <li>To read and answer your message.</li>
           <li>To select applicants and tell them the result.</li>
           <li>To send selected founders the venue, the timings and the payment link.</li>
-          <li>To contact you about the event you applied for and about the BQ accelerator, by email and WhatsApp, where you ticked the box that allows it.</li>
+          <li>To contact you about the BQ accelerator and its events, by email and WhatsApp, where you ticked the box that allows it.</li>
         </ul>
         <p>We rely on your consent, which you give when you send a form. You can withdraw it at any time.</p>
         <h2 id="share">Who sees it</h2>
-        <p>The BQ founders read every form. We do not sell your details, and we do not pass them to investors, sponsors or partners unless you ask us to make an introduction.</p>
+        <p>The BQ founders read every form. We do not sell your details, and we do not pass them to investors, sponsors or partners unless you ask us to make an introduction. If you list a space, we publish only the contact details you agree to publish.</p>
         <p>Three services handle the data for us:</p>
         <ul>
           <li><strong>Web3Forms</strong> delivers the Work with us form to our inbox by email and keeps a copy for 30 days.</li>

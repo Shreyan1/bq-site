@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -67,7 +67,7 @@
           </div>
         </div>
       </div>
-      <figure class="photo cover-plate"><img src="assets/photos/pitch-1000.webp" srcset="assets/photos/pitch-1000.webp 1000w, assets/photos/pitch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="714" alt="" fetchpriority="high" decoding="async" style="object-position: 66% 50%"></figure>
+      <figure class="photo cover-plate"><img src="assets/photos/pitch-1000.webp" srcset="assets/photos/pitch-1000.webp 1000w, assets/photos/pitch-1400.webp 1400w, assets/photos/pitch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="714" alt="" fetchpriority="high" decoding="async" style="object-position: 66% 50%"></figure>
     </section>
 
     <section class="pair" id="stage" aria-labelledby="stage-title">
@@ -79,8 +79,8 @@
         <div class="pair-body">
           <ul class="list">
             <li>
-              <h3 class="name">A few teams, matched to you</h3>
-              <p>A small number of selected teams, matched to the stage you invest at.</p>
+              <h3 class="name">A few selected teams</h3>
+              <p>BQ picks them from open applications, so you meet a small number of teams at your stage.</p>
             </li>
             <li>
               <h3 class="name">Mentor assessments</h3>
@@ -102,7 +102,7 @@
     <!-- Investor dinner. To take it off this page, delete this section and change the heading of the
          next one ("Who is inviting you.") to "Run by three founders." -->
     <section class="evening on-ink" id="dinner" aria-labelledby="dinner-title">
-      <figure class="photo wide"><img class="grade-print" src="assets/photos/conversation-1000.webp" srcset="assets/photos/conversation-1000.webp 1000w, assets/photos/conversation-2000.webp 2000w" sizes="100vw" width="1000" height="473" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%"></figure>
+      <figure class="photo wide"><img class="grade-print" src="assets/photos/conversation-1000.webp" srcset="assets/photos/conversation-1000.webp 1000w, assets/photos/conversation-1400.webp 1400w, assets/photos/conversation-2000.webp 2000w" sizes="100vw" width="1000" height="473" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%"></figure>
       <div class="page">
         <h2 class="big" id="dinner-title">The investor dinner.</h2>
         <div>

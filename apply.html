@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
@@ -68,11 +68,11 @@
     </section>
 
     <section class="spread" id="universities" aria-labelledby="universities-title">
-      <figure class="photo spread-photo"><img class="grade-lecture" src="assets/photos/lecture-hall-1000.webp" srcset="assets/photos/lecture-hall-1000.webp 1000w, assets/photos/lecture-hall-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="773" alt="" loading="lazy" decoding="async" style="object-position: 12% 50%"></figure>
+      <figure class="photo spread-photo"><img class="grade-lecture" src="assets/photos/lecture-hall-1000.webp" srcset="assets/photos/lecture-hall-1000.webp 1000w, assets/photos/lecture-hall-1400.webp 1400w, assets/photos/lecture-hall-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="773" alt="" loading="lazy" decoding="async" style="object-position: 12% 50%"></figure>
       <div class="spread-copy">
         <p class="who">Universities</p>
         <h2 class="big" id="universities-title">A startup accelerator for your students.</h2>
-        <p class="say">An industry partner’s challenge, a campus round, a mentored cohort and a pitch finale, in one cycle of about 12 weeks.</p>
+        <p class="say">An industry partner’s challenge, a campus round, a mentored cohort and a pitch finale with early-stage investors, in one cycle of about 12 weeks.</p>
         <div class="deal">
           <div>
             <h3>You get</h3>
@@ -93,7 +93,7 @@
         </div>
         <div class="faq">
           <details name="universities">
-            <summary>The 12-week plan</summary>
+            <summary>The 12-week plan, agreed with you</summary>
             <dl class="rows">
               <div><dt>Weeks 1 to 2</dt><dd>Challenge launch</dd></div>
               <div><dt>Weeks 3 to 4</dt><dd>Campus round</dd></div>
@@ -114,7 +114,7 @@
     </section>
 
     <section class="spread flip" id="partners" aria-labelledby="partners-title">
-      <figure class="photo spread-photo"><img src="assets/photos/robot-lab-1000.webp" srcset="assets/photos/robot-lab-1000.webp 1000w, assets/photos/robot-lab-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 56% 50%"></figure>
+      <figure class="photo spread-photo"><img src="assets/photos/robot-lab-1000.webp" srcset="assets/photos/robot-lab-1000.webp 1000w, assets/photos/robot-lab-1400.webp 1400w, assets/photos/robot-lab-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 56% 50%"></figure>
       <div class="spread-copy">
         <p class="who">Companies and sponsors</p>
         <h2 class="big" id="partners-title">Put a real problem in front of builders.</h2>
@@ -133,11 +133,15 @@
             <ul>
                 <li>A challenge brief with a named owner</li>
                 <li>Two mentor sessions during the cohort</li>
-                <li>Funding for the challenge</li>
+                <li>Funding for the challenge, scoped to the brief</li>
             </ul>
           </div>
         </div>
         <div class="faq">
+          <details name="partners">
+            <summary>Who owns the work</summary>
+            <p>Teams own their ideas and their code. Every hiring introduction happens only if the builder agrees to it.</p>
+          </details>
           <details name="partners">
             <summary>Other ways to partner</summary>
             <dl class="rows">
@@ -155,7 +159,7 @@
     </section>
 
     <section class="spread" id="mentors" aria-labelledby="mentors-title">
-      <figure class="photo spread-photo"><img src="assets/photos/small-room-1000.webp" srcset="assets/photos/small-room-1000.webp 1000w, assets/photos/small-room-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="750" alt="" loading="lazy" decoding="async" style="object-position: 68% 50%"></figure>
+      <figure class="photo spread-photo"><img src="assets/photos/small-room-1000.webp" srcset="assets/photos/small-room-1000.webp 1000w, assets/photos/small-room-1400.webp 1400w, assets/photos/small-room-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="750" alt="" loading="lazy" decoding="async" style="object-position: 68% 50%"></figure>
       <div class="spread-copy">
         <p class="who">Mentors</p>
         <h2 class="big" id="mentors-title">Mentor the teams worth backing.</h2>
@@ -164,7 +168,7 @@
           <div>
             <h3>Builder mentors</h3>
             <ul>
-                <li>Weekly, hands-on support for one team</li>
+                <li>Weekly, hands-on support for one team, over one cycle</li>
                 <li>Leadership experience and visibility</li>
                 <li>Access to senior mentors and founders</li>
             </ul>
@@ -181,7 +185,7 @@
         <div class="faq">
           <details name="mentors">
             <summary>How mentors join</summary>
-            <p>Most meet BQ at a curated event. We come back with one specific first ask, and it can grow into a role in a cycle.</p>
+            <p>Builder mentors are young professionals. Senior mentors are founders, leaders and seasoned builders. We come back with one specific first ask, and it can grow into a role in a cycle.</p>
           </details>
         </div>
         <div class="do">
@@ -197,6 +201,7 @@
           <p class="say">One of the founders reads every message and writes back. You can also write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a>.</p>
         </div>
         <div class="pair-body">
+          <noscript><p class="step-note no-script">Sending this form needs JavaScript. Without it, write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a>.</p></noscript>
           <form id="interest-form" class="form" method="post">
             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
             <fieldset class="step" aria-labelledby="who">
@@ -224,7 +229,7 @@
                 </label>
               </div>
               <div class="ways-more" role="group" aria-labelledby="ways-more-label">
-                <p class="label" id="ways-more-label">Or something more specific</p>
+                <p class="label" id="ways-more-label">Or something else</p>
                 <label><input type="radio" name="role" value="builder"> A builder or founder applying to Builders’ Quorum</label>
                 <label><input type="radio" name="role" value="reader"> A reader of The BQ Brief</label>
                 <label data-local hidden><input type="radio" name="role" value="organiser"> Organising an event and looking for a space</label>
@@ -254,7 +259,7 @@
               <h3 class="step-title" id="about-you">How you would mentor</h3>
               <div class="field-row">
                 <div class="field">
-                  <label for="level">Where you are</label>
+                  <label for="level">Your position</label>
                   <select id="level" name="level" required>
                     <option value="">Choose one</option>
                     <option>Founder</option>
@@ -497,9 +502,10 @@
                 <label for="message">What should we know before we talk? <span class="optional">(optional)</span></label>
                 <textarea id="message" name="message" rows="4"></textarea>
               </div>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
               <div class="send">
                 <button class="btn" type="submit" id="submit">Start the conversation</button>
-                <p class="send-note">Read by one of the founders. Delivered by email through Web3Forms, which keeps a copy for 30 days, and never shared further. <a href="privacy.html">Privacy policy</a>.</p>
+                <p class="send-note">Read by one of the founders. Delivered by email through Web3Forms, which keeps a copy for 30 days, and never shared further. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>.</p>
               </div>
               <div class="after">
                 <h4 class="label">What happens next</h4>
@@ -511,9 +517,14 @@
                 <p data-for="reader">The first issue comes to this address when it launches. It is written by the BQ team, once a week, on what moved in AI, finance and the sectors builders work in.</p>
                 <p data-for="organiser venue">We confirm each listing with the venue before it goes up and recheck it every three months. We publish only the contact details a venue agrees to. <a href="venues.html">See the spaces</a>.</p>
               </div>
-              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </fieldset>
           </form>
+          <div class="done" id="interest-done" tabindex="-1" hidden>
+            <h3 class="big">Thank you, <span data-first>there</span>.</h3>
+            <p>Your message is with the founders.</p>
+            <p data-next></p>
+            <p><button class="quiet" type="button" id="write-again">Write another message</button></p>
+          </div>
         </div>
       </div>
     </section>
