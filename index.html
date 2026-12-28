@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Builders’ Quorum (BQ): build what’s worth building</title>
+  <title>Builders’ Quorum (BQ): startup accelerator for early-stage founders</title>
   <meta name="description" content="Builders’ Quorum is a startup accelerator for early-stage founders and builders: selected teams, real problems, experienced mentors and angel and early-stage investors.">
   <meta name="theme-color" content="#15151A">
   <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://buildersquorum.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Builders’ Quorum">
-  <meta property="og:title" content="Builders’ Quorum (BQ): build what’s worth building">
+  <meta property="og:title" content="Builders’ Quorum (BQ): startup accelerator for early-stage founders">
   <meta property="og:description" content="Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://buildersquorum.com/assets/og.png">
@@ -69,17 +69,44 @@
         "Climate and energy",
         "Health",
         "Education"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "@id": "https://buildersquorum.com/about#vanshika",
+          "name": "Vanshika Gupta",
+          "jobTitle": "Co-founder, Partnerships and Relations",
+          "url": "https://buildersquorum.com/about#vanshika",
+          "image": "https://buildersquorum.com/assets/photos/team/vanshika-gupta.webp"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://buildersquorum.com/about#shreyan",
+          "name": "Shreyan Basu Ray",
+          "jobTitle": "Co-founder, Technology and Operations",
+          "url": "https://buildersquorum.com/about#shreyan",
+          "image": "https://buildersquorum.com/assets/photos/team/shreyan-basu-ray.webp"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://buildersquorum.com/about#mukul",
+          "name": "Mukul Goyal",
+          "jobTitle": "Co-founder, Business and Strategy",
+          "url": "https://buildersquorum.com/about#mukul",
+          "image": "https://buildersquorum.com/assets/photos/team/mukul-goyal.webp"
+        }
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "#website",
+      "@id": "https://buildersquorum.com/#website",
       "name": "Builders’ Quorum",
       "alternateName": "BQ",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "#organization"
-      }
+        "@id": "https://buildersquorum.com/#organization"
+      },
+      "url": "https://buildersquorum.com/"
     }
   ]
 }
@@ -90,18 +117,18 @@
 
   <header class="site-header">
     <div class="page header-inner">
-      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
+      <a class="brand" href="/" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
-      <a class="btn header-apply" href="waitlist.html#apply">Apply</a>
+      <a class="btn header-apply" href="apply#form">Apply</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="investors.html">Investors</a></li>
-          <li><a href="apply.html">Work with us</a></li>
-          <li><a href="about.html">About</a></li>
-          <li class="nav-apply"><a class="btn" href="waitlist.html#apply">Apply</a></li>
+          <li><a href="investors">Investors</a></li>
+          <li><a href="work-with-us">Work with us</a></li>
+          <li><a href="about">About</a></li>
+          <li class="nav-apply"><a class="btn" href="apply#form">Apply</a></li>
         </ul>
       </nav>
     </div>
@@ -119,7 +146,7 @@
           </h1>
           <p class="cover-say">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
           <div class="do">
-            <a class="btn" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
+            <a class="btn" href="apply#form">Apply to Builders’ Quorum</a>
             <a class="quiet" href="#get">What you get</a>
           </div>
         </div>
@@ -291,11 +318,11 @@
       <div class="page">
         <div class="people-head">
           <h2 class="big" id="team-title">Run by three founders.</h2>
-          <a class="quiet" href="about.html">About the founders</a>
+          <a class="quiet" href="about">About the founders</a>
         </div>
         <ul class="three three-short">
           <li>
-            <a href="about.html#vanshika">
+            <a href="about#vanshika">
               <figure><img src="assets/photos/team/vanshika-gupta.webp" width="520" height="650" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
               <h3 class="name">Vanshika Gupta</h3>
               <p class="role">Partnerships and Relations</p>
@@ -303,7 +330,7 @@
             </a>
           </li>
           <li>
-            <a href="about.html#shreyan">
+            <a href="about#shreyan">
               <figure><img src="assets/photos/team/shreyan-basu-ray.webp" width="520" height="650" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
               <h3 class="name">Shreyan Basu Ray</h3>
               <p class="role">Technology and Operations</p>
@@ -311,7 +338,7 @@
             </a>
           </li>
           <li>
-            <a href="about.html#mukul">
+            <a href="about#mukul">
               <figure><img src="assets/photos/team/mukul-goyal.webp" width="520" height="650" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
               <h3 class="name">Mukul Goyal</h3>
               <p class="role">Business and Strategy</p>
@@ -323,11 +350,11 @@
     </section>
 
     <nav class="doorway" aria-label="Other ways in">
-      <a href="investors.html">
+      <a href="investors">
         <h2>Investors</h2>
         <p>Meet teams you have seen work.</p>
       </a>
-      <a href="apply.html">
+      <a href="work-with-us">
         <h2>Work with us</h2>
         <p>For universities, companies and mentors.</p>
       </a>
@@ -339,8 +366,8 @@
         <div>
           <p class="say">Applications are open.</p>
           <div class="do">
-            <a class="btn" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
-            <a class="quiet" href="waitlist.html#terms">Read the terms</a>
+            <a class="btn" href="apply#form">Apply to Builders’ Quorum</a>
+            <a class="quiet" href="apply#terms">Read the terms</a>
           </div>
         </div>
       </div>
@@ -351,7 +378,7 @@
     <div class="page">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="index.html">
+          <a class="brand" href="/">
             <img src="assets/logo.svg" alt="" width="24" height="24">
             <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
           </a>
@@ -368,19 +395,19 @@
         <nav aria-label="Footer">
           <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="waitlist.html#apply">Apply to Builders’ Quorum</a></li>
-            <li><a href="investors.html">Investors</a></li>
-            <li><a href="apply.html">Work with us</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="terms.html">Terms and refunds</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="apply#form">Apply to Builders’ Quorum</a></li>
+            <li><a href="investors">Investors</a></li>
+            <li><a href="work-with-us">Work with us</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="privacy">Privacy</a></li>
+            <li><a href="terms">Terms and refunds</a></li>
           </ul>
         </nav>
         <div>
           <h2 class="footer-title">The BQ Brief <span>Coming soon</span></h2>
           <p>A weekly briefing, written by the BQ team, on what moved in AI, finance and the sectors builders work in, in India and globally, with practical notes on building businesses that scale and last.</p>
-          <p><a class="quiet" href="apply.html?role=reader#write">Get the first issue</a></p>
+          <p><a class="quiet" href="work-with-us?role=reader#write">Get the first issue</a></p>
         </div>
       </div>
       <p class="footer-base">© 2026 Builders’ Quorum. Delhi NCR, India.</p>

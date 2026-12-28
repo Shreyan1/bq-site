@@ -7,17 +7,17 @@ index.html        home: the cover, what BQ is for in one sentence, what a select
                   the builders reel, the three founders, two doors (investors, work with us) and the closing
 investors.html    for investors: what they get, the investor dinner (one marked section, easy to remove) and
                   who is inviting them
-apply.html        "Work with us": one section each for universities (#universities), companies and sponsors
+work-with-us.html "Work with us": one section each for universities (#universities), companies and sponsors
                   (#partners) and mentors (#mentors), then the contact form (#write). Links can preselect a role:
-                  apply.html?role=campus | partner | investor | member | builder | reader | organiser | venue
-                  apply.html?role=organiser&venue=Name fills in the space the organiser picked. The organiser
+                  /work-with-us?role=campus | partner | investor | member | builder | reader | organiser | venue
+                  /work-with-us?role=organiser&venue=Name fills in the space the organiser picked. The organiser
                   and venue options only appear when a link from the venues page asks for them
-waitlist.html     "Apply": the application form (#apply), what BQ asks in return (#terms) and questions
-                  (#questions). noindex and out of the sitemap. See "Applications" below
+apply.html        "Apply": the application form (#form), what BQ asks in return (#terms) and questions
+                  (#questions), which are also in the page's FAQPage data: change both. See "Applications" below
 about.html        the three founders (portraits in assets/photos/team/, 520 x 650), why BQ exists and the rules
 venues.html       generated: one open page listing spaces for tech events, with capacity, terms, contact
                   details, filters and an FAQ. Built from data/venues.json by tools/build_venues.py
-founders.html, universities.html, partners.html, network.html
+founders.html, universities.html, partners.html, network.html, waitlist.html
                   old addresses. Each sends people to the section that replaced it, with or without scripts.
                   Keep them, because the links are out in messages and documents, but never link to them
 privacy.html      privacy policy: what the forms collect, the services that handle it, retention, deletion
@@ -41,17 +41,20 @@ assets/photos/builders/
 assets/          logo.svg (icon in header and footer), favicon.svg, apple-touch-icon.png. Copied from ../logo
 favicon.ico       16, 32 and 48 px, also from ../logo
 404.html, robots.txt, sitemap.xml
-tools/            build_venues.py (generates venues.html), build_land.mjs (hero map), check_site.py (checks, see below)
+tools/            build_venues.py (generates venues.html), build_land.mjs (hero map), check_site.py (checks, see below),
+                  serve.py (local preview)
 ```
 
-The header and footer are repeated on every page. If you change one, change every page and run `python3 tools/build_venues.py`. The Venues page is out of the footer and the sitemap while its listings are samples; put both back when it has real listings. 404.html uses root-relative links (`/about.html`) so it works at any path.
+The header and footer are repeated on every page. If you change one, change every page and run `python3 tools/build_venues.py`. The Venues page is out of the footer and the sitemap while its listings are samples; put both back when it has real listings. 404.html uses root-relative links (`/about`) so it works at any path.
+
+Addresses leave out `.html` (Shreyan, 28 December 2026): link to `/` for the home page, and to `investors` or `apply#form` for the others. GitHub Pages finds the file behind them. `main.js` tidies a longer address that someone arrives with. On the same day the application moved from `/waitlist` to `/apply`, and Work with us moved from `/apply` to `/work-with-us`. `waitlist.html` and the script at the top of `apply.html` send old links on with everything they carry (`?ref=`, `utm_` values, `?role=`).
 
 Nine pages became five on 28 December 2026 because the same facts were scattered over all of them. Each fact now has one home: what a team gets is on Home, terms and questions are on Apply, the dinner is on Investors, and everything for universities, companies and mentors is on Work with us. Before adding a line, check that no other page already says it.
 
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000
+python3 tools/serve.py
 ```
 
 Then open http://localhost:8000.
@@ -62,7 +65,7 @@ Then open http://localhost:8000.
 python3 tools/check_site.py          # Python standard library only
 ```
 
-It exits 1 if anything fails and prints `file:line [check] message`. It fails on links to old addresses. It covers CSS class collisions (a bare selector such as `.step` that styles unrelated components on different pages), local links, anchors and ids, image alt, width and height against the real file size, portrait credits against this README, fonts, head tags, JSON-LD, whether `venues.html` is stale against its generator, the CLAUDE.md writing rules (em dashes, brand spelling, Oxford comma, US spelling, Indian place names outside the footer) and leftover square-bracket placeholders such as `[EVENT NAME]`. `FAIL` must be fixed, `WARN` needs a look, `NOTE` is information, and `KNOWN` is a failure the founders have been told about, listed with its reason in `KNOWN` at the top of the script. By default `NOTE` lines are only counted and `KNOWN` ones are grouped; `--verbose` lists every one of them, `--collisions` also lists every shared class, `--quiet` hides warnings and `--root PATH` checks another copy of the site. It runs from any folder. Run it before every push; it takes under a second. The deploy workflow runs it too, and a `FAIL` stops the site being published. It does not render anything, so layout, overflow and contrast still need a look in the browser at 1440 px and 375 px.
+It exits 1 if anything fails and prints `file:line [check] message`. It fails on links to old addresses and on links that end in `.html`. It covers CSS class collisions (a bare selector such as `.step` that styles unrelated components on different pages), local links, anchors and ids, image alt, width and height against the real file size, portrait credits against this README, fonts, head tags, JSON-LD, whether `venues.html` is stale against its generator, the CLAUDE.md writing rules (em dashes, brand spelling, Oxford comma, US spelling, Indian place names outside the footer) and leftover square-bracket placeholders such as `[EVENT NAME]`. `FAIL` must be fixed, `WARN` needs a look, `NOTE` is information, and `KNOWN` is a failure the founders have been told about, listed with its reason in `KNOWN` at the top of the script. By default `NOTE` lines are only counted and `KNOWN` ones are grouped; `--verbose` lists every one of them, `--collisions` also lists every shared class, `--quiet` hides warnings and `--root PATH` checks another copy of the site. It runs from any folder. Run it before every push; it takes under a second. The deploy workflow runs it too, and a `FAIL` stops the site being published. It does not render anything, so layout, overflow and contrast still need a look in the browser at 1440 px and 375 px.
 
 ## Deploy to GitHub Pages
 
@@ -75,30 +78,30 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 - Logo: the chosen mark (11 October 2026) lives in `../logo`, with its own README and build scripts. To update the site, copy `svg/bq-icon.svg` to `assets/logo.svg`, `svg/bq-favicon.svg` to `assets/favicon.svg`, `png/apple-touch-icon.png` to `assets/` and `favicon.ico` to the site root.
 - Accent colour: change `--accent` in `styles.css`. `--accent-ink` is the same colour with 18% black, so change both.
 - Form: Web3Forms emails submissions to hello@buildersquorum.com. The public access key is set as `FORM_ACCESS_KEY` in `main.js`. If it is emptied, the form sends nothing.
-- Apply links go to `waitlist.html#apply`, so they open at the form and not at the top of the page.
-- Header: the button is "Apply" (to `waitlist.html#apply`) on every page. On phones it is a button beside Menu (`.header-apply`).
+- Apply links go to `/apply#form`, so they open at the form and not at the top of the page.
+- Header: the button is "Apply" (to `/apply#form`) on every page. On phones it is a button beside Menu (`.header-apply`).
 - The founders’ roles are on the home, investors and about pages. Change them together.
-- Removing the investor dinner: delete the marked section in `investors.html` and follow the note there. Then remove "or on the investor dinner" under "Other ways to partner" in `apply.html` and the seat and refund sections in `terms.html`.
+- Removing the investor dinner: delete the marked section in `investors.html` and follow the note there. Then remove "or on the investor dinner" under "Other ways to partner" in `work-with-us.html` and the seat and refund sections in `terms.html`.
 - Venues: edit `data/venues.json`, then run `python3 tools/build_venues.py`. Don't edit `venues.html` by hand. Listings are labelled venue partner or paid, and contact details are shown in full so search engines and AI assistants can read them. Publish only the contacts a venue has agreed to in writing. While any entry has `"sample": true` the page is marked noindex; delete the samples before launch, then add `venues.html` to the sitemap if it isn't there.
 
 ## Applications
 
-`waitlist.html` is the application page for Builders’ Quorum, the accelerator. It keeps its file name so existing links and UTM links still work. The site’s main call to action is "Apply to Builders’ Quorum" (Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for it, and BQ invites the investors itself.
+`apply.html` is the application page for Builders’ Quorum, the accelerator. The site’s main call to action is "Apply to Builders’ Quorum" (Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for it, and BQ invites the investors itself.
 
 The form is one HTML form in four fieldsets. `main.js` shows them one at a time with a list of parts beside them (a line above them on phones). Continue checks the part you are on and says in words what is missing. Back and the browser’s own Back button return to the part before. The answers are kept in the visitor’s own tab (`sessionStorage`), so a refresh doesn’t lose them, and cleared once they are sent; the privacy page says so. Without scripts all four parts show, one after another.
 
 | Detail | Wording | Where |
 |---|---|---|
-| Joining fee | "The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place." (Shreyan, 28 December 2026). This is all the site says about it: every other detail goes to interested teams in documents before onboarding, and stays out of this repository, which is public. Other lines don’t explain the fee, and never suggest that the programme is free or that equity is the only cost | once on `waitlist.html#terms`, once in "The accelerator" in `terms.html` |
+| Joining fee | "The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place." (Shreyan, 28 December 2026). This is all the site says about it: every other detail goes to interested teams in documents before onboarding, and stays out of this repository, which is public. Other lines don’t explain the fee, and never suggest that the programme is free or that equity is the only cost | once on `/apply#terms`, once in "The accelerator" in `terms.html` |
 | Equity | the sentence under "Positioning" | the same two places |
-| Investor dinner | "Saturday 30 January 2027", "By personal invitation", "selected and curated". No number of guests, no price and no venue | `investors.html#dinner`; the paid founder seats and their refunds are in `terms.html` |
-| Applications close | not stated | add a closing date to the home closing band and the cover of `waitlist.html` when there is one |
+| Investor dinner | "Saturday 30 January 2027", "By personal invitation", "selected and curated". No number of guests, no price and no venue | `/investors#dinner`; the paid founder seats and their refunds are in `terms.html` |
+| Applications close | not stated | add a closing date to the home closing band and the cover of `apply.html` when there is one |
 
 Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published.
 
 - Where applications go: a private Google Sheet, through the Apps Script in `tools/waitlist-sheet.gs` (setup steps at the top of that file). Its web app address is in `WAITLIST_ENDPOINT` in `main.js`. After changing the script, redeploy it (Deploy > Manage deployments > Edit > New version), or the live address keeps the old columns.
 - The sheet: an Applications tab with one row per application, a "Repeat email" flag, and Status and Notes columns for selection. An older Requests tab from the seat requests is left as it was. `setup()` also rebuilds a Summary tab that counts every answer (kind of builder, team, role, experience, interest areas, area, where people heard about BQ).
-- Tracking: every application gets a six-character code. After sending, people get a link with `?ref=CODE` to share, and applications that arrive through it record the code. `utm_source`, `utm_medium` and `utm_campaign` are saved too, so give each channel its own link, for example `waitlist.html?utm_source=whatsapp&utm_campaign=cdi`.
+- Tracking: every application gets a six-character code. After sending, people get a link with `?ref=CODE` to share, and applications that arrive through it record the code. `utm_source`, `utm_medium` and `utm_campaign` are saved too, so give each channel its own link, for example `buildersquorum.com/apply?utm_source=whatsapp&utm_campaign=cdi`.
 - The site has no pay button. If there is a ticket price, the payment link goes to selected applicants in their selection email.
 
 ## Design system
@@ -142,7 +145,7 @@ Everything moves for a reason: it answers the pointer, follows the scroll or sho
 
 Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word on the home cover, the About page and in JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors." It matches the description in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
 
-Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. Equity (decided by Shreyan, 21 December 2026): "BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort." Use that sentence word for word (`waitlist.html#terms` and `terms.html`). BQ does not promise investment, so never say or imply that it funds teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
+Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. Equity (decided by Shreyan, 21 December 2026): "BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort." Use that sentence word for word (`/apply#terms` and `terms.html`). BQ does not promise investment, so never say or imply that it funds teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
