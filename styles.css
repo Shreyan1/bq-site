@@ -1266,16 +1266,15 @@ html:not(.js) .hero-field { display: none; }
 /* Every column is wide enough for "Anywhere in Delhi NCR" and "Venue partner or paid" at the select's text size. */
 .venue-filters { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 
-/* Photographs: muted colour, the same grade as the printed booklet, so they sit quietly beside
-   ink and paper. `--grade` is the default; a photograph that starts out very dark, very blue
-   or dim gets one of the grade classes instead. Portraits of people named on the site stay
-   black and white. Credits are in the README. */
+/* Photographs: black and white, neutral and deep, for a private and exclusive feel (Shreyan,
+   28 December 2026). `--grade` is the default; a photograph that starts out very dark, very
+   flat or dim gets one of the grade classes instead. Credits are in the README. */
 .photo { margin: 0; overflow: hidden; background: var(--wash); }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--grade, saturate(0.55) contrast(1.07) brightness(0.92)); }
-.photo .grade-open { --grade: saturate(0.6) contrast(1.02) brightness(1.02); }
-.photo .grade-lift { --grade: saturate(0.55) contrast(0.98) brightness(1.45); }
-.photo .grade-cool { --grade: saturate(0.24) contrast(1.05) brightness(0.98); }
-.photo .grade-done { --grade: brightness(1.04); } /* already graded in the file */
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--grade, grayscale(1) contrast(1.12) brightness(0.9)); }
+.photo .grade-open { --grade: grayscale(1) contrast(1.08) brightness(1.02); }
+.photo .grade-lift { --grade: grayscale(1) contrast(1.06) brightness(1.5); }
+.photo .grade-cool { --grade: grayscale(1) contrast(1.16) brightness(0.94); }
+.photo .grade-done { --grade: grayscale(1) contrast(1.1) brightness(1.02); } /* graded darker in the file */
 /* Full-bleed bands break up long runs of text on the audience pages. Mark them up as
    `<figure class="photo photo-band">` so they open upwards like the other photographs. */
 .photo-band { height: clamp(16rem, 46vw, 38rem); }
