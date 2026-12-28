@@ -789,7 +789,7 @@ main { counter-reset: sec; }
   text-align: center;
   text-wrap: balance;
 }
-.statement-text em { color: var(--accent); }
+.statement-text em { font-style: normal; color: var(--accent); }
 .statement-live .word { color: #8F8D86; transition: color 0.35s ease; }
 .statement-live .word.lit { color: var(--ink); }
 .statement-live em .word.lit { color: var(--accent); }
@@ -1512,7 +1512,7 @@ html:not(.js) .hero-field { display: none; }
   filter: blur(calc((1 - var(--v)) * 10px));
   transform: translateY(calc((1 - var(--v)) * 0.5em));
 }
-.reel-line-big { max-width: 14ch; margin-top: 0.75rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.025em; color: var(--paper); }
+.reel-line-big { max-width: 14ch; margin-top: 1.25rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.025em; color: var(--paper); }
 
 .reel-strip {
   margin-top: clamp(3.5rem, 8vw, 6rem);
