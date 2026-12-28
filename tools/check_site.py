@@ -916,7 +916,8 @@ def main():
     root = Path(args.root).resolve()
     rep = Report()
 
-    names = sorted(p.name for p in root.glob('*.html'))
+    # Google's verification file (google….html) is one line of text, not a page.
+    names = sorted(p.name for p in root.glob('*.html') if not re.fullmatch(r'google[0-9a-f]+\.html', p.name))
     pages = {n: Page(root / n, n) for n in names}
     css_path = root / 'styles.css'
     css_text = css_path.read_text()

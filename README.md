@@ -42,6 +42,9 @@ assets/photos/builders/
 assets/          logo.svg (icon in header and footer), favicon.svg, apple-touch-icon.png. Copied from ../logo
 favicon.ico       16, 32 and 48 px, also from ../logo
 404.html, robots.txt, sitemap.xml
+googled3dbe2f4fc1f97e7.html
+                  proves to Google Search Console that the site is ours. Keep the name and content exactly as they
+                  are, because Google checks it again later. It is not a page, so leave it out of the sitemap
 tools/            build_venues.py (generates venues.html), build_land.mjs (hero map), check_site.py (checks, see below),
                   serve.py (local preview)
 ```
