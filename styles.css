@@ -234,11 +234,6 @@ h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; text-wrap: balan
 .note::before { content: ""; display: inline-block; width: 0.4rem; height: 0.4rem; margin-right: 0.5rem; vertical-align: 0.15em; background: var(--accent); border-radius: 50%; }
 
 .hero-art { max-width: 30rem; width: 100%; justify-self: center; }
-/* Audience pages open on their photograph, beside the headline on wide screens and under
-   the buttons on narrow ones. */
-.hero-photo { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); }
-@media (min-width: 60rem) { .hero-photo { aspect-ratio: 4 / 5; max-height: min(36rem, 72svh); justify-self: end; } }
-
 /* Sections */
 
 .section { padding-block: clamp(4.5rem, 10vw, 7.5rem); border-top: 1px solid var(--line); }
@@ -469,12 +464,6 @@ span.step { font-size: 0.75rem; letter-spacing: 0.14em; color: var(--ink); font-
 [data-placeholder] { color: var(--ink-soft); font-size: 0.875rem; }
 .logo-wall [data-placeholder] { outline: 1px dashed #CFCFD4; outline-offset: -0.75rem; }
 
-/* Closing band */
-
-.cta-band { display: grid; gap: 2.5rem; padding: clamp(2rem, 6vw, 4rem); background: var(--wash); border-radius: calc(var(--radius) * 1.5); }
-@media (min-width: 56rem) { .cta-band { grid-template-columns: 1.4fr 1fr; align-items: center; } }
-.cta-band h2 { max-width: 14ch; }
-.cta-band .actions { margin-top: 1.75rem; }
 .brief-card { padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .brief-card h3 { margin: 0.875rem 0 0.5rem; font: 400 1.75rem/1.1 var(--serif); }
 .brief-card p { color: var(--ink-soft); font-size: 0.9375rem; }
@@ -754,7 +743,6 @@ main { counter-reset: sec; }
     color: var(--accent);
   }
   .section-ink > .wrap > .eyebrow { border-color: var(--line); }
-  .section > .wrap > .cta-band { grid-column: 1 / -1; }
 
   /* Four-up grids get cramped in the right column, so they go two-up. */
   .section > .wrap .grid-4:not(.journey) { grid-template-columns: repeat(2, 1fr); }
@@ -1065,7 +1053,6 @@ h3, .btn, .site-nav a, .nav-toggle, label, .label, .eyebrow, .tag, summary, stro
   }
   .section-ink > .wrap > .eyebrow { border-color: var(--line); }
   .section-ink > .wrap > .eyebrow::before { color: var(--paper); }
-  .section > .wrap > .cta-band { grid-column: 1 / -1; }
   .section > .wrap .grid-4:not(.journey) { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 64rem) {
@@ -1083,29 +1070,6 @@ h3, .btn, .site-nav a, .nav-toggle, label, .label, .eyebrow, .tag, summary, stro
 }
 .flow-captions span:nth-child(2) { text-align: center; }
 .flow-captions span:last-child { text-align: right; }
-
-/* Closing CTA: on wide screens the heading takes the left and the note and buttons sit
-   on the right, so the band has no empty half. Less air above the footer too. */
-.section:has(> .wrap > .cta-band) { padding-block: clamp(2.5rem, 4vw, 4rem) clamp(3rem, 5vw, 5rem); }
-.section:has(> .wrap > .cta-band) + .section, .statement + .section:has(.cta-band) { border-top: 0; }
-.cta-band { padding: clamp(2rem, 5vw, 4.5rem); }
-/* On a phone the longest button label, "Apply to Builders' Quorum", must stay on one line. */
-@media (max-width: 30rem) { .cta-band { padding-inline: 1.125rem; } }
-@media (min-width: 22.5rem) and (max-width: 30rem) { .cta-band .btn { white-space: nowrap; } }
-@media (min-width: 22.5rem) and (max-width: 23.5rem) { .cta-band .btn { letter-spacing: 0.08em; } }
-.cta-band .intro { max-width: 34rem; }
-@media (min-width: 56rem) {
-  .cta-band { grid-template-columns: 1fr; }
-  .cta-band > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: clamp(2.5rem, 6vw, 6rem);
-    align-items: end;
-  }
-  .cta-band h2 { grid-row: 1 / span 2; max-width: 13ch; margin: 0; }
-  .cta-band .intro { margin: 0; }
-  .cta-band .actions { margin-top: 1.75rem; }
-}
 
 /* Venues: filters, listing cards and the empty state. */
 .venue-filters {
@@ -1302,17 +1266,19 @@ html:not(.js) .hero-field { display: none; }
 /* Every column is wide enough for "Anywhere in Delhi NCR" and "Venue partner or paid" at the select's text size. */
 .venue-filters { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 
-/* Photographs: warm black and white, so they sit in the ink-on-paper palette. Full-bleed
-   bands between sections, and a pair on the home page. Credits are in the README. */
+/* Photographs: muted colour, the same grade as the printed booklet, so they sit quietly beside
+   ink and paper. `--grade` is the default; a photograph that starts out very dark, very blue
+   or dim gets one of the grade classes instead. Portraits of people named on the site stay
+   black and white. Credits are in the README. */
 .photo { margin: 0; overflow: hidden; background: var(--wash); }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(0.12) contrast(1.04); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--grade, saturate(0.55) contrast(1.07) brightness(0.92)); }
+.photo .grade-open { --grade: saturate(0.6) contrast(1.02) brightness(1.02); }
+.photo .grade-lift { --grade: saturate(0.55) contrast(0.98) brightness(1.45); }
+.photo .grade-cool { --grade: saturate(0.24) contrast(1.05) brightness(0.98); }
+.photo .grade-done { --grade: brightness(1.04); } /* already graded in the file */
 /* Full-bleed bands break up long runs of text on the audience pages. Mark them up as
    `<figure class="photo photo-band">` so they open upwards like the other photographs. */
 .photo-band { height: clamp(16rem, 46vw, 38rem); }
-.photo-pair { display: grid; gap: 1rem; padding-block: clamp(1rem, 3vw, 2rem); }
-.photo-pair .photo { height: clamp(16rem, 34vw, 30rem); }
-@media (min-width: 60rem) { .photo-pair { grid-template-columns: 7fr 5fr; } }
-
 @media (prefers-reduced-motion: no-preference) {
   .js .photo { transition: clip-path 1.4s var(--ease); }
   .js .photo:not(.is-in) { clip-path: inset(14% 0 0 0); }
@@ -1320,41 +1286,8 @@ html:not(.js) .hero-field { display: none; }
   .js .photo:not(.is-in) img { transform: scale(1.08); }
 }
 
-/* Frontiers: the sectors in large serif type on a hairline grid. */
-.nowrap { white-space: nowrap; }
-.frontiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-@media (min-width: 48rem) { .frontiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.frontiers li {
-  display: grid;
-  place-items: center;
-  min-height: clamp(6rem, 11vw, 9rem);
-  padding: 1rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font: 400 clamp(1.375rem, 1rem + 1.4vw, 2.25rem)/1.1 var(--serif);
-  letter-spacing: -0.01em;
-  text-align: center;
-  color: #6F6D66;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  cursor: default;
-  transition: color 0.2s var(--ease);
-}
-.frontiers li::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--ink);
-  clip-path: circle(0% at var(--x, 50%) var(--y, 100%));
-  transition: clip-path 0.35s var(--ease);
-}
-.frontiers li:hover { color: var(--paper); }
-.frontiers li:hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 100%)); }
-@media (prefers-reduced-motion: reduce) {
-  .frontiers li, .frontiers li::before { transition-duration: 0.01s; }
-}
+/* Keeps a name on one line. Not on phones, where a headline may need to break it. */
+@media (min-width: 30rem) { .nowrap { white-space: nowrap; } }
 
 /* Dark band for "Why BQ": labels stay neutral and the captions stay legible on ink. */
 .section-ink .eyebrow { color: var(--ink-soft); }
@@ -1556,14 +1489,6 @@ html:not(.js) .hero-field { display: none; }
 .next p { padding-block: 1rem; font: 400 1.25rem/1.3 var(--serif); }
 .next .link-arrow { display: inline-block; margin-top: 0.5rem; }
 
-/* Three of the sectors in pictures, under the frontiers grid. */
-.photo-trio { display: grid; gap: 1.5rem 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
-@media (min-width: 48rem) { .photo-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.photo-trio .photo { background: none; }
-.photo-trio img { height: auto; aspect-ratio: 16 / 10; background: var(--wash); }
-@media (min-width: 48rem) { .photo-trio img { aspect-ratio: 4 / 5; } }
-.photo-trio figcaption { margin-top: 0.75rem; font: 500 0.6875rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-
 /* Builders reel (home): the opening lines, a film strip of ten builders in black and
    white, then the closing lines. The section scrolls like any other: nothing is pinned.
    main.js brings the opening lines out of a blur as they move up the screen, and loops
@@ -1659,7 +1584,7 @@ html:not(.js) .hero-field { display: none; }
 .reel-strip.is-moving .reel-frame:hover .reel-shot img { transform: scale(1.05); filter: grayscale(1) contrast(1.12); }
 
 /* Social links: round buttons that carry each platform's mark and fill with vermilion from
-   where the pointer comes in, like the sectors. The deeper vermilion keeps the white mark
+   where the pointer comes in. The deeper vermilion keeps the white mark
    clear. The name lives in each link's aria-label. */
 .social { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.5rem; }
 .footer-title + .social { margin-top: 0; }
@@ -1810,16 +1735,7 @@ html:not(.js) .hero-field { display: none; }
   .cycle td[data-label]::before { content: attr(data-label) ": "; color: var(--ink-soft); }
 }
 
-/* About page: the three founders. Legal pages: plain reading text. Footer legal links. */
-.team { display: grid; gap: 2.5rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding: 0; list-style: none; }
-@media (min-width: 48rem) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.team-shot { margin: 0 0 1.25rem; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--wash); }
-.team-shot img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(0.12) contrast(1.04); }
-.team h3 { font: 400 1.75rem/1.1 var(--serif); }
-.team .tag { margin-top: 0.75rem; }
-.team p:not(.tag) { margin-top: 0.75rem; }
-.team-creds { margin-top: 1rem; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--ink-soft); }
-.team-creds li { padding-block: 0.625rem; border-bottom: 1px solid var(--line); }
+/* Legal pages: plain reading text. Footer legal links. */
 .legal { max-width: 46rem; }
 .legal h2 { margin-top: 3rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .legal h2:first-child { margin-top: 0; }
@@ -1841,7 +1757,7 @@ html:not(.js) .hero-field { display: none; }
 .hero-cover .hero-grid { grid-template-columns: minmax(0, 1fr); }
 
 .hero-plate { position: relative; height: clamp(20rem, 112vw, 34rem); }
-.hero-plate img { object-position: 34% 50%; filter: grayscale(1) sepia(0.12) contrast(1.14) brightness(0.9); }
+.hero-plate img { object-position: 34% 50%; }
 .hero-plate figcaption {
   position: absolute; left: 0; bottom: 0;
   padding: 0.8rem 1.4rem 0.7rem var(--gutter);
@@ -1894,6 +1810,35 @@ html:not(.js) .hero-field { display: none; }
   .hero.hero-cover h1 { font-size: min(clamp(3rem, 1.2rem + 7vw, 7.5rem), 11.5svh); }
 }
 
+/* The same cover on the audience pages, with longer headlines and no rail of facts. */
+.page-cover h1 { font-size: clamp(2.625rem, 1.2rem + 4.1vw, 5rem); line-height: 1; max-width: 12ch; }
+.page-cover .hero-rest { display: block; margin-top: 1.75rem; }
+.page-cover .hero-rest .actions { margin-top: 2rem; }
+.page-cover .lede { max-width: 36rem; }
+.page-cover + .section { border-top: 0; }
+@media (max-width: 29.99rem) {
+  .hero.page-cover h1 { font-size: clamp(2.25rem, 11.5vw, 3.25rem); line-height: 1; }
+  .page-cover .hero-plate { height: 17rem; }
+}
+@media (min-width: 60rem) {
+  .hero.page-cover { grid-template-rows: 1fr; min-height: min(calc(100svh - var(--header-h) - 1px), 50rem); }
+  .page-cover .hero-copy { max-width: calc(50% + 1rem); }
+  .page-cover .hero-plate { inset: 0 0 0 calc(50% + 4rem); }
+}
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .hero.page-cover h1 { font-size: min(clamp(2.625rem, 1.2rem + 4.1vw, 5rem), 9.5svh); }
+}
+
+/* About: the headline and the positioning sentence side by side, above the founders. */
+.about-hero { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.about-hero h1 { max-width: none; }
+@media (min-width: 60rem) {
+  .about-hero > .wrap { display: grid; grid-template-columns: 1.3fr 0.9fr; column-gap: 4rem; align-items: end; width: 100%; }
+  .about-hero .hero-meta { grid-column: 1 / -1; }
+  .about-hero h1 { font-size: clamp(2.75rem, 1rem + 3.9vw, 4.625rem); }
+  .about-hero .lede { margin: 0 0 0.5rem; font-size: 1.125rem; }
+}
+
 /* Pacing: less air between chapters than the other pages have. */
 :where(.home) .section { padding-block: clamp(3.75rem, 7.5vw, 6.5rem); }
 :where(.home) .section-tight { padding-block: clamp(3rem, 6vw, 5rem); }
@@ -1916,7 +1861,7 @@ h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08;
 /* What a selected team gets, then one large photograph with no box. */
 .get-cards { margin-top: clamp(2rem, 4vw, 3rem); }
 .photo-bleed { height: clamp(14rem, 58svh, 38rem); border-radius: 0; }
-.photo-bleed img { object-position: 50% 40%; filter: grayscale(1) sepia(0.12) contrast(1.1) brightness(0.92); }
+.photo-bleed img { object-position: 50% 62%; }
 
 /* The three questions as compact rows on a phone. */
 @media (max-width: 29.99rem) {
@@ -1967,19 +1912,62 @@ h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08;
 .reel-strip { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .reel-open .reel-line:not(.reel-line-big) { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); }
 
-/* Sector grid at full width in big serif type. */
-.section-wide .frontiers li { min-height: clamp(5.5rem, 10vw, 9.5rem); font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3.25rem); }
-@media (max-width: 47.99rem) { .section-wide .frontiers li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-
-/* Founders on the home page: three across, compact rows on a phone. */
-@media (max-width: 47.99rem) {
-  .team-home { gap: 1.5rem; }
-  .team-home li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.125rem; align-content: start; }
-  .team-home .team-shot { grid-row: 1 / span 3; margin: 0; }
-  .team-home h3 { font-size: 1.5rem; }
-  .team-home .tag { margin-top: 0.5rem; justify-self: start; }
-  .team-home p:not(.tag) { margin-top: 0.5rem; }
+/* The areas problems come from: one photograph off the left edge, a short list beside it. */
+.fields { display: grid; }
+.fields-photo { height: 17rem; }
+.fields-copy { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+.fields-copy .intro { margin-top: 1.25rem; }
+.fields-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 2.25rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.fields-list li { padding-block: 0.875rem; border-bottom: 1px solid var(--line); font: 400 clamp(1.25rem, 1rem + 0.7vw, 1.625rem)/1.15 var(--serif); }
+@media (min-width: 60rem) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields-photo { height: auto; min-height: 42rem; }
+  .fields-copy { align-self: center; max-width: 40rem; padding-inline: clamp(2.5rem, 5vw, 5rem) var(--gutter); }
 }
+
+/* The three founders: equal portraits edge to edge on ink, always in the same order. The
+   About page has the full text. Other pages use .founders-short: portrait, name and title. */
+.founders-ink { background: var(--ink); color: var(--paper); }
+.founders-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem); }
+.founders-ink h2 { max-width: none; color: var(--paper); }
+.founders-ink .link-arrow { color: var(--paper); }
+.trio { display: grid; margin: 0; padding: 0; list-style: none; }
+.trio-shot { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #0E0E12; }
+.trio-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.06) brightness(0.94); }
+.trio-text { padding: 1.75rem var(--gutter) 2.75rem; }
+.trio h3 { font: 400 clamp(1.875rem, 1.4rem + 1.1vw, 2.5rem)/1.05 var(--serif); letter-spacing: -0.015em; color: var(--paper); }
+.trio-role { margin-top: 0.625rem; font: 500 0.9375rem/1.4 var(--sans); color: #A9A79F; }
+.trio-line { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.18); font: 500 1.25rem/1.35 var(--sans); color: var(--paper); text-wrap: balance; }
+.trio-line + p { margin-top: 0.875rem; color: #C9C7C0; }
+.trio-creds { margin: 1.75rem 0 0; font-size: 0.9375rem; }
+.trio-creds div { padding-block: 0.8rem; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.trio-creds dt { font-weight: 600; color: var(--paper); }
+.trio-creds dd { margin: 0.125rem 0 0; color: #A9A79F; }
+@media (min-width: 48rem) {
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1px; }
+  .trio-text { padding: 2rem clamp(1.25rem, 2.6vw, 2.75rem) clamp(3rem, 5vw, 4.5rem); }
+  .founders-short .trio-shot { aspect-ratio: 1; }
+}
+/* Phones: on the other pages the founders are compact rows. */
+@media (max-width: 47.99rem) {
+  .founders-short .trio { padding-inline: var(--gutter); padding-bottom: 3rem; }
+  .founders-short .trio li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.125rem; align-items: center; padding-block: 1rem; border-top: 1px solid rgb(255 255 255 / 0.14); }
+  .founders-short .trio-text { padding: 0; }
+  .founders-short .trio h3 { font-size: 1.625rem; }
+}
+
+/* Investors: the investor dinner as one dark section. Goes when the dinner leaves the page. */
+.dinner-ink { background: var(--ink); color: var(--paper); }
+.dinner-photo { height: clamp(15rem, 44vw, 40rem); background: var(--ink); }
+.dinner-grid { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
+.dinner-ink h2 { max-width: 8ch; font-size: clamp(3rem, 1.2rem + 5vw, 5.75rem); line-height: 0.98; color: var(--paper); }
+.dinner-ink .intro { margin-top: 0; color: #CFCDC6; }
+.dinner-facts { margin: 2rem 0 0; }
+.dinner-facts div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 0.95rem; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.dinner-facts dt { color: #A9A79F; }
+.dinner-facts dd { margin: 0; font-weight: 500; }
+@media (min-width: 60rem) { .dinner-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.dinner-ink + .founders-ink { border-top: 1px solid rgb(255 255 255 / 0.18); }
 
 /* Other audiences: an index of hairline rows. */
 .index { margin-top: clamp(1.75rem, 3vw, 2.5rem); padding: 0; list-style: none; border-top: 1px solid var(--ink); }
@@ -1996,12 +1984,14 @@ h2.h2-quiet { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.08;
   .index a::after { grid-column: 4; grid-row: auto; }
 }
 
-/* The close: an ink band that runs into the footer and answers the cover. */
+/* The close: an ink band that runs into the footer and answers the cover. The home page and
+   the main pages all end with it. */
 .close { padding-block: clamp(5rem, 11vw, 9.5rem) clamp(3rem, 6vw, 5rem); background: var(--ink); color: var(--paper); }
 .close-title { max-width: 11ch; font-size: clamp(3.25rem, 0.8rem + 10.5vw, 10rem); line-height: 0.94; letter-spacing: -0.03em; color: var(--paper); }
 .close-title em { color: var(--accent); }
 .close-rest { display: grid; gap: 1.75rem; margin-top: clamp(2.25rem, 5vw, 4rem); padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
 .close .intro { color: #CFCDC6; }
+.close .intro a { color: var(--paper); }
 .close .actions { margin-top: 0; }
 .close .btn-primary { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .close .btn-primary.btn-arrow::after { background: var(--ink); color: var(--paper); }

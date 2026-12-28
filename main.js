@@ -86,7 +86,7 @@ if (!reduceMotion) {
 
   // Siblings get a stagger index so grids come in one by one.
   document.querySelectorAll(
-    '.section .eyebrow, .section h2, .section .intro, .grid > *, .flow > li, .split > *, .stages > li, .outcomes, .numbered, .stuck, .faq, .callout, .cta-band, .frontiers, .reel-strip, .reel-close > *'
+    '.section .eyebrow, .section h2, .section .intro, .grid > *, .flow > li, .split > *, .stages > li, .outcomes, .numbered, .stuck, .faq, .callout, .reel-strip, .reel-close > *'
   ).forEach((el) => {
     el.classList.add('reveal');
     el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
@@ -353,9 +353,9 @@ if (opening && !reduceMotion) {
   scrub();
 }
 
-// Frontiers and social links: the hover fill grows from where the pointer comes in and
-// shrinks towards where it leaves.
-document.querySelectorAll('.frontiers li, .social a').forEach((cell) => {
+// Social links: the hover fill grows from where the pointer comes in and shrinks towards
+// where it leaves.
+document.querySelectorAll('.social a').forEach((cell) => {
   const aim = (e) => {
     const r = cell.getBoundingClientRect();
     cell.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);

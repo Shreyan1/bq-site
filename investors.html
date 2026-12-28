@@ -60,20 +60,21 @@
   </header>
 
   <main id="main">
-    <section class="hero page-hero">
+    <section class="hero page-hero hero-cover page-cover">
       <div class="wrap hero-grid">
-        <div>
-          <p class="hero-meta">For investors <i aria-hidden="true">/</i> Angels and early-stage funds <i aria-hidden="true">/</i> Investor dinner</p>
+        <div class="hero-copy">
+          <p class="hero-meta">For investors <i aria-hidden="true">/</i> Angels and early-stage funds</p>
           <h1>Early access to teams you have seen <em>work</em>.</h1>
           <div class="hero-rest">
             <p class="lede">For angels and early-stage investors. Builders’ Quorum is a startup accelerator: meet a few selected teams matched to your stage at the pitch finale, with their mentors’ assessment of how they worked as well as the pitch.</p>
             <div class="actions">
-              <a class="btn btn-primary btn-arrow" href="apply.html?role=investor">I’m an investor</a>
+              <a class="btn btn-primary btn-arrow" href="apply.html?role=investor">Talk to the founders</a>
+              <a class="btn btn-ghost" href="#stage">What you get</a>
             </div>
           </div>
         </div>
-        <figure class="hero-photo photo"><img src="assets/photos/pitch-1000.webp" srcset="assets/photos/pitch-1000.webp 1000w, assets/photos/pitch-2000.webp 2000w" sizes="(min-width: 60rem) 40vw, 100vw" width="1000" height="714" alt="" fetchpriority="high" decoding="async" style="object-position:56% 50%"></figure>
       </div>
+      <figure class="photo hero-plate"><img src="assets/photos/pitch-1000.webp" srcset="assets/photos/pitch-1000.webp 1000w, assets/photos/pitch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="714" alt="" fetchpriority="high" decoding="async" style="object-position:62% 50%"></figure>
     </section>
 
     <section class="section" id="stage" aria-labelledby="stage-title">
@@ -106,28 +107,51 @@
       </div>
     </section>
 
-    <section class="section" id="dinner" aria-labelledby="dinner-title">
-      <div class="wrap">
-        <p class="eyebrow">The BQ Investor Dinner</p>
-        <h2 id="dinner-title">An evening built for <em>investors</em>.</h2>
-        <p class="intro">Saturday 30 January 2027. BQ is bringing 20 to 30 angel and early-stage investors to one dinner, with a small group of founders BQ has selected and the companies that sponsor the evening. Seats are by invitation.</p>
-        <ul class="grid grid-2 cards">
-          <li>
-            <p class="tag tag-accent">Investors first</p>
-            <h3>20 to 30 investors</h3>
-            <p>Angels and early-stage investors, at shared tables, with time to talk before dinner.</p>
-          </li>
-          <li>
-            <p class="tag">Selected founders</p>
-            <h3>Founders BQ has chosen</h3>
-            <p>A small group of founders, selected from their applications, each building a company now.</p>
-          </li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary btn-arrow" href="apply.html?role=investor">Request an invitation</a>
-          <a class="btn btn-ghost" href="about.html">Who runs BQ</a>
+    <!-- Investor dinner. To take it off this page, delete this section and change the heading of the
+         next one ("Who is inviting you.") to "Run by three founders." -->
+    <section class="dinner-ink" id="dinner" aria-labelledby="dinner-title">
+      <figure class="photo dinner-photo"><img class="grade-done" src="assets/photos/conversation-1000.webp" srcset="assets/photos/conversation-1000.webp 1000w, assets/photos/conversation-2000.webp 2000w" sizes="100vw" width="1000" height="473" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
+      <div class="wrap dinner-grid">
+        <h2 id="dinner-title">The investor <em>dinner</em>.</h2>
+        <div>
+          <p class="intro">A private evening for angel and early-stage investors, with a few founders BQ has chosen. The guest list is selected and curated, and every invitation comes from a founder of BQ.</p>
+          <dl class="dinner-facts">
+            <div><dt>Date</dt><dd>Saturday 30 January 2027</dd></div>
+            <div><dt>Guests</dt><dd>By personal invitation</dd></div>
+            <div><dt>Venue</dt><dd>Confirmed to each guest personally</dd></div>
+          </dl>
         </div>
       </div>
+    </section>
+
+    <section class="founders-ink founders-short" id="founders" aria-labelledby="founders-title">
+      <div class="wrap founders-head">
+        <h2 id="founders-title">Who is inviting <em>you</em>.</h2>
+        <a class="link-arrow" href="about.html">About the founders</a>
+      </div>
+      <ul class="trio">
+        <li>
+          <figure class="trio-shot"><img src="assets/photos/team/vanshika-gupta.webp" width="520" height="650" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
+          <div class="trio-text">
+            <h3>Vanshika Gupta</h3>
+            <p class="trio-role">Co-founder, Partnerships and Relations</p>
+          </div>
+        </li>
+        <li>
+          <figure class="trio-shot"><img src="assets/photos/team/shreyan-basu-ray.webp" width="520" height="650" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
+          <div class="trio-text">
+            <h3>Shreyan Basu Ray</h3>
+            <p class="trio-role">Co-founder, Technology and Operations</p>
+          </div>
+        </li>
+        <li>
+          <figure class="trio-shot"><img src="assets/photos/team/mukul-goyal.webp" width="520" height="650" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
+          <div class="trio-text">
+            <h3>Mukul Goyal</h3>
+            <p class="trio-role">Co-founder, Business and Strategy</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="section section-wash" id="flow" aria-labelledby="flow-title">
@@ -143,15 +167,13 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="close" aria-labelledby="close-title">
       <div class="wrap">
-        <div class="cta-band">
-          <div>
-            <h2>Meet the teams at the <em>finale</em>.</h2>
-            <p class="intro">Tell us the stage and sectors you invest in, whether you would like a seat at the investor dinner and whether you would like to mentor a team first.</p>
-            <div class="actions">
-              <a class="btn btn-primary btn-arrow" href="apply.html?role=investor">I’m an investor</a>
-            </div>
+        <h2 id="close-title" class="close-title">Meet the teams at the <em>finale</em>.</h2>
+        <div class="close-rest">
+          <p class="intro">Tell us the stage and sectors you invest in, and whether you would like to mentor a team first.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-arrow" href="apply.html?role=investor">Talk to the founders</a>
           </div>
         </div>
       </div>
