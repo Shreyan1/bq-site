@@ -50,17 +50,15 @@ SKIP_TEXT = {'script', 'style', 'title'}
 REMOVED_FONTS = re.compile(r'instrument[ -_]?serif|inter[ -_]?tight|urbanist-800', re.I)
 
 # Classes that every component shares on purpose; they never count as a component of their own.
-GENERIC_PARENTS = {'wrap', 'section', 'section-wash', 'section-ink', 'grid', 'stack', 'split'}
+GENERIC_PARENTS = {'page', 'on-ink'}
 
 # (check, file) -> reason. Failures listed here are printed as KNOWN and do not fail the run.
 KNOWN = {
     ('writing-places', 'apply.html'):
         'The organiser and venue options on the form list Delhi NCR areas for the venues page (same decision as venues.html).',
     ('writing-places', 'waitlist.html'):
-        'The application page names where the investor dinner happens. It is noindex and out of the '
-        'header nav and the sitemap (9 November 2026).',
-    ('writing-places', 'about.html'):
-        'The founders\' credentials name the organisations and communities they come from (21 December 2026).',
+        'The application asks which area suits people for BQ events. The page is noindex and out of the sitemap '
+        '(9 November 2026).',
     ('writing-places', 'terms.html'):
         'The terms name the governing law (21 December 2026).',
     ('writing-places', 'venues.html'):
@@ -540,6 +538,11 @@ def local_target(root, base, ref):
     return path.resolve()
 
 
+def moved(page):
+    """An old address that only sends people to the page that replaced it."""
+    return any(e.tag == 'meta' and e.attrs.get('http-equiv') == 'refresh' for e in page.elements)
+
+
 def check_links(rep, root, pages):
     ids_by_page = {rel: {} for rel in pages}
     for rel, page in pages.items():
@@ -578,6 +581,9 @@ def check_links(rep, root, pages):
                     continue
                 if not exists(target):
                     rep.fail(rel, el.line, 'links', f'{k} "{ref}" does not exist')
+                    continue
+                if el.tag == 'a' and target.name in pages and moved(pages[target.name]):
+                    rep.fail(rel, el.line, 'links', f'{k} "{ref}" goes to an old address; link to the page that replaced it')
                     continue
                 frag = urlparse(ref).fragment
                 if frag and target.suffix == '.html':
@@ -726,6 +732,8 @@ def check_head(rep, pages):
         if not title:
             rep.fail(rel, 1, 'head', 'missing <title>')
         titles[title].append(rel)
+        if moved(page):
+            continue
         d = meta(page, name='description')
         noindex = meta(page, name='robots')
         noindex = bool(noindex and 'noindex' in noindex.attrs.get('content', ''))
@@ -843,12 +851,11 @@ def check_generated(rep, root):
         return
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
-        for name in ('partners.html', 'venues.html'):
+        for name in ('investors.html', 'venues.html'):
             shutil.copy(root / name, t / name)
         (t / 'tools').mkdir()
         (t / 'data').mkdir()
         shutil.copy(gen, t / 'tools/build_venues.py')
-        shutil.copy(root / 'tools/venues-sketch.html', t / 'tools/venues-sketch.html')
         shutil.copy(root / 'data/venues.json', t / 'data/venues.json')
         done = subprocess.run([sys.executable, '-I', str(t / 'tools/build_venues.py')], capture_output=True, text=True)
         if done.returncode:

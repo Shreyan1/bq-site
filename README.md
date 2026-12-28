@@ -3,48 +3,38 @@
 Plain HTML, CSS and a little JS. No framework. Only venues.html and assets/field.js are generated (see below). Prepared for GitHub Pages at https://buildersquorum.com.
 
 ```
-index.html        home: a cover (headline, the positioning sentence, the apply button, four facts and one
-                  photograph), the problem (three questions), what a selected team gets, how BQ works in four
-                  steps, who should apply, the builders reel, the sector grid, what BQ asks in return, the three
-                  founders, the other ways in (universities, partners, investors, mentors), FAQ and a closing band.
-                  `<body class="home">` limits its pacing rules to this page
-universities.html an accelerator cohort for students: what students get, the 12-week cycle, mentors, what a
-                  university gets and commits, the pilot, ground rules
-partners.html     for industry partners and sponsors: the challenge partner offer and commitments, the six
-                  ways to partner, plus the hidden "Backed by" section
-investors.html    for investors: selected teams matched to their stage, mentor assessments, the ground rules
-network.html      the mentor network: builder and senior mentors, how networking events lead to a role in a
-                  cycle, BQ's promise to mentors
+index.html        home: the cover, what BQ is for in one sentence, what a selected team gets, the four steps,
+                  the builders reel, the three founders, two doors (investors, work with us) and the closing
+investors.html    for investors: what they get, the investor dinner (one marked section, easy to remove) and
+                  who is inviting them
+apply.html        "Work with us": one section each for universities (#universities), companies and sponsors
+                  (#partners) and mentors (#mentors), then the contact form (#write). Links can preselect a role:
+                  apply.html?role=campus | partner | investor | member | builder | reader | organiser | venue
+                  apply.html?role=organiser&venue=Name fills in the space the organiser picked. The organiser
+                  and venue options only appear when a link from the venues page asks for them
+waitlist.html     "Apply": the application form (#apply), what BQ asks in return (#terms) and questions
+                  (#questions). noindex and out of the sitemap. See "Applications" below
+about.html        the three founders (portraits in assets/photos/team/, 520 x 650), why BQ exists and the rules
 venues.html       generated: one open page listing spaces for tech events, with capacity, terms, contact
                   details, filters and an FAQ. Built from data/venues.json by tools/build_venues.py
-founders.html     for founders: what the accelerator gives, the four steps, the terms (including equity), the
-                  investor dinner and an FAQ
-about.html        the three founders (portraits in assets/photos/team/, cropped from the sponsorship proposal)
-                  and why BQ exists. Linked from the footer, the investors and partners dinner sections
+founders.html, universities.html, partners.html, network.html
+                  old addresses. Each sends people to the section that replaced it, with or without scripts.
+                  Keep them, because the links are out in messages and documents, but never link to them
 privacy.html      privacy policy: what the forms collect, the services that handle it, retention, deletion
 terms.html        terms and the refund policy for founder seats. The refund rules (full refund if BQ cancels or
                   moves the date, or if the founder cancels 7 days or more before) are a first draft set on
                   21 December 2026: have a lawyer read both legal pages, and add the registered entity's name
-apply.html        "Work with us", a short letter in numbered parts, each on its own soft panel. Four main ways in
-                  (university, industry partner or sponsor, investor, mentor), plus a builder option that
-                  points to the application page and The BQ Brief; the questions and the "What happens next"
-                  column change with the choice. The organiser and venue options only appear when a link
-                  from the venues page asks for them. Links can preselect a role:
-                  apply.html?role=campus | partner | investor | member | builder | reader | organiser | venue
-                  apply.html?role=organiser&venue=Name fills in the space the organiser picked
-waitlist.html     the application page for Builders’ Quorum itself (noindex, not in the nav or sitemap). Linked as
-                  "Apply to Builders’ Quorum" from the home page, the founders page and every footer. The
-                  investor dinner is one answer in its questions. See "Waitlist" below
 styles.css        design tokens at the top, then components, then motion
-main.js           nav, scroll reveal, sketch drawing, tabs, form, and lazy-loading the hero field
-src/field.js      the home hero's Three.js scene. Built into assets/field.js with `npm install` then
+main.js           nav, scroll effects, the reel, venue filters and both forms
+src/field.js      a Three.js map of the world, not used on any page now. Built into assets/field.js with `npm install` then
                   `npm run build` (run inside website/). Commit the built file; the site needs no build
 assets/fonts/     self-hosted woff2 files (Latin only) with their OFL licences, declared at the top of styles.css.
                   The source zip may sit here locally; it is git-ignored
 src/land.json     the world's land as a grid of dots for the hero map (about 12,800 dots, 7 KB). Rebuild
                   with `npm run land` (tools/build_land.mjs: Natural Earth 1:50m via world-atlas, Miller
                   projection, spherical land test with d3-geo; takes about two minutes)
-assets/photos/    nine photographs at 1000 and 2000 px wide, WebP. Credits below
+assets/photos/    photographs at 1000, 1400 and 2000 px wide, WebP. The ones in use are stored in grey to keep
+                  them small (the colour versions are in the history before 28 December 2026). Credits below
 assets/photos/builders/
                   twelve black-and-white portraits for the builders reel on the home page, WebP, all cropped
                   to 4:5 with the head in frame, 800 x 1000 px. Sources and licences below. source/ holds the originals locally and is git-ignored
@@ -54,12 +44,14 @@ favicon.ico       16, 32 and 48 px, also from ../logo
 tools/            build_venues.py (generates venues.html), build_land.mjs (hero map), check_site.py (checks, see below)
 ```
 
-The header, footer and pencil filter are repeated on every page. If you change one, change every page. The Venues page is out of the footer and the sitemap while its listings are samples; put both back when it has real listings. 404.html uses root-relative links (`/network.html`) so it works at any path.
+The header and footer are repeated on every page. If you change one, change every page and run `python3 tools/build_venues.py`. The Venues page is out of the footer and the sitemap while its listings are samples; put both back when it has real listings. 404.html uses root-relative links (`/about.html`) so it works at any path.
+
+Nine pages became five on 28 December 2026 because the same facts were scattered over all of them. Each fact now has one home: what a team gets is on Home, terms and questions are on Apply, the dinner is on Investors, and everything for universities, companies and mentors is on Work with us. Before adding a line, check that no other page already says it.
 
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000 --directory website
+python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
@@ -67,10 +59,10 @@ Then open http://localhost:8000.
 ## Checks
 
 ```bash
-python3 tools/check_site.py          # from website/; Python standard library only
+python3 tools/check_site.py          # Python standard library only
 ```
 
-It exits 1 if anything fails and prints `file:line [check] message`. It covers CSS class collisions (a bare selector such as `.step` that styles unrelated components on different pages), local links, anchors and ids, image alt, width and height against the real file size, portrait credits against this README, fonts, head tags, JSON-LD, whether `venues.html` is stale against its generator, the CLAUDE.md writing rules (em dashes, brand spelling, Oxford comma, US spelling, Indian place names outside the footer) and leftover square-bracket placeholders such as `[EVENT NAME]`. `FAIL` must be fixed, `WARN` needs a look, `NOTE` is information, and `KNOWN` is a failure the founders have been told about, listed with its reason in `KNOWN` at the top of the script. By default `NOTE` lines are only counted and `KNOWN` ones are grouped; `--verbose` lists every one of them, `--collisions` also lists every shared class, `--quiet` hides warnings and `--root PATH` checks another copy of the site. It runs from any folder. Run it before every push; it takes under a second. The deploy workflow runs it too, and a `FAIL` stops the site being published. It does not render anything, so layout, overflow and contrast still need a look in the browser at 1440 px and 375 px.
+It exits 1 if anything fails and prints `file:line [check] message`. It fails on links to old addresses. It covers CSS class collisions (a bare selector such as `.step` that styles unrelated components on different pages), local links, anchors and ids, image alt, width and height against the real file size, portrait credits against this README, fonts, head tags, JSON-LD, whether `venues.html` is stale against its generator, the CLAUDE.md writing rules (em dashes, brand spelling, Oxford comma, US spelling, Indian place names outside the footer) and leftover square-bracket placeholders such as `[EVENT NAME]`. `FAIL` must be fixed, `WARN` needs a look, `NOTE` is information, and `KNOWN` is a failure the founders have been told about, listed with its reason in `KNOWN` at the top of the script. By default `NOTE` lines are only counted and `KNOWN` ones are grouped; `--verbose` lists every one of them, `--collisions` also lists every shared class, `--quiet` hides warnings and `--root PATH` checks another copy of the site. It runs from any folder. Run it before every push; it takes under a second. The deploy workflow runs it too, and a `FAIL` stops the site being published. It does not render anything, so layout, overflow and contrast still need a look in the browser at 1440 px and 375 px.
 
 ## Deploy to GitHub Pages
 
@@ -81,32 +73,28 @@ In GoDaddy DNS for `buildersquorum.com`, point the apex (`@`) to GitHub Pages wi
 ## Common changes
 
 - Logo: the chosen mark (11 October 2026) lives in `../logo`, with its own README and build scripts. To update the site, copy `svg/bq-icon.svg` to `assets/logo.svg`, `svg/bq-favicon.svg` to `assets/favicon.svg`, `png/apple-touch-icon.png` to `assets/` and `favicon.ico` to the site root.
-- Accent colour: change `--accent` in `styles.css`. `--accent-ink` and `--accent-wash` are derived from it.
+- Accent colour: change `--accent` in `styles.css`. `--accent-ink` is the same colour with 18% black, so change both.
 - Form: Web3Forms emails submissions to hello@buildersquorum.com. The public access key is set as `FORM_ACCESS_KEY` in `main.js`. If it is emptied, the form sends nothing.
-- Apply links go to `waitlist.html#apply`, so they open at the form and not at the top of the page. The two "I’m a builder" links (universities and mentors pages) go to the top, because people there have not read what BQ is yet.
-- Header: the button is "Apply" (to `waitlist.html#apply`) on every page. On wide screens it takes the place of "Work with us", which stays in the footer and in the phone menu. On phones "Apply" is a small pill beside Menu (`.header-apply`). The header is copied into every page, so change them together and run `python3 tools/build_venues.py` after.
-- FAQ: the answers appear twice in `index.html`, in the visible FAQ and in the FAQPage JSON-LD in `<head>`. Edit both.
-- Backed by: `#backers` in `partners.html` is hidden. Open `partners.html?preview` to see it. Only name people and organisations who have agreed in writing.
-- Venues: edit `data/venues.json`, then run `python3 website/tools/build_venues.py`. Don't edit `venues.html` by hand. Listings are labelled venue partner or paid, and contact details are shown in full so search engines and AI assistants can read them. Publish only the contacts a venue has agreed to in writing. While any entry has `"sample": true` the page is marked noindex; delete the samples before launch, then add `venues.html` to the sitemap if it isn't there.
+- Apply links go to `waitlist.html#apply`, so they open at the form and not at the top of the page.
+- Header: the button is "Apply" (to `waitlist.html#apply`) on every page. On phones it is a button beside Menu (`.header-apply`).
+- The founders’ roles are on the home, investors and about pages. Change them together.
+- Removing the investor dinner: delete the marked section in `investors.html` and follow the note there. Then remove "or on the investor dinner" under "Other ways to partner" in `apply.html` and the seat and refund sections in `terms.html`.
+- Venues: edit `data/venues.json`, then run `python3 tools/build_venues.py`. Don't edit `venues.html` by hand. Listings are labelled venue partner or paid, and contact details are shown in full so search engines and AI assistants can read them. Publish only the contacts a venue has agreed to in writing. While any entry has `"sample": true` the page is marked noindex; delete the samples before launch, then add `venues.html` to the sitemap if it isn't there.
 
-## Waitlist
+## Applications
 
-`waitlist.html` is the application page for Builders’ Quorum, the accelerator. The site’s main call to action is "Apply to Builders’ Quorum" (decided by Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for the dinner, and BQ invites the investors itself. Founders for the dinner are selected by BQ from the same applications. The first event is the BQ Investor Dinner (Saturday 30 January 2027, Delhi, venue not booked yet). The dinner is built for 20 to 30 angel and early-stage investors; a small group of founders join on paid seats, and it has one title sponsor and two co-sponsors (shown in `partners.html#dinner` and `investors.html#dinner`). No price is published; the payment link goes to selected founders. It keeps its file name so existing and UTM links still work. BQ reads every application and selects the founders, who then get the venue and a payment link. It is the one page that names a place outside the footer, so it stays out of search (`noindex`), the main nav and the sitemap, and `tools/check_site.py` lists it as KNOWN.
+`waitlist.html` is the application page for Builders’ Quorum, the accelerator. It keeps its file name so existing links and UTM links still work. The site’s main call to action is "Apply to Builders’ Quorum" (Shreyan, 21 December 2026): the investor dinner is one event, so no button, title or headline asks people to apply for it, and BQ invites the investors itself.
 
-The dinner details are partly drafts. When they change, update these lines (search for the wording shown):
+The form is one HTML form in four fieldsets. `main.js` shows them one at a time with a list of parts beside them (a line above them on phones). Continue checks the part you are on and says in words what is missing. Back and the browser’s own Back button return to the part before. The answers are kept in the visitor’s own tab (`sessionStorage`), so a refresh doesn’t lose them, and cleared once they are sent; the privacy page says so. Without scripts all four parts show, one after another.
 
-| Detail | Wording now | Where |
+| Detail | Wording | Where |
 |---|---|---|
-| Event name | "the BQ Investor Dinner", "the investor dinner" | `waitlist.html` (the cost answer and "What is the BQ Investor Dinner?"), the home FAQ and its FAQPage data, `founders.html#dinner` and its cost answer, `investors.html#dinner`, `partners.html#dinner` |
-| Date | "Saturday 30 January 2027" (draft, venue not booked) | `waitlist.html` "What is the BQ Investor Dinner?", the home FAQ, `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
-| Venue | "in Delhi", with the venue shared with selected founders | `waitlist.html` "What is the BQ Investor Dinner?" |
-| Investors | "20 to 30 angel and early-stage investors" | `founders.html#dinner`, `investors.html#dinner`, `partners.html#dinner` |
-| Cost | "There is no fee to apply. The investor dinner is a separate, ticketed event: only founders BQ selects for it pay for a seat." | the cost answers on `index.html` (and its FAQPage data), `waitlist.html` and `founders.html` |
-| Sponsors | "one title sponsor and two co-sponsors", standees in the room | `partners.html#dinner` |
-| Founder seat | "Paid, only after you are selected" (no price on the site) | `waitlist.html` "Before you send" and the cost answer; the home FAQ and its FAQPage data; `founders.html` |
-| Applications close | not stated | add a closing date to the home closing band and the `waitlist.html` intro ("Four short parts...") when there is one |
+| Joining fee | "The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place." (Shreyan, 28 December 2026). This is all the site says about it: every other detail goes to interested teams in documents before onboarding, and stays out of this repository, which is public. Other lines don’t explain the fee, and never suggest that the programme is free or that equity is the only cost | once on `waitlist.html#terms`, once in "The accelerator" in `terms.html` |
+| Equity | the sentence under "Positioning" | the same two places |
+| Investor dinner | "Saturday 30 January 2027", "By personal invitation", "selected and curated". No number of guests, no price and no venue | `investors.html#dinner`; the paid founder seats and their refunds are in `terms.html` |
+| Applications close | not stated | add a closing date to the home closing band and the cover of `waitlist.html` when there is one |
 
-Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published. The founder seat is paid only after selection; the page never shows a pay button or a price.
+Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: `tools/check_site.py` fails on them, and the deploy workflow runs it, so a page with one won't be published.
 
 - Where applications go: a private Google Sheet, through the Apps Script in `tools/waitlist-sheet.gs` (setup steps at the top of that file). Its web app address is in `WAITLIST_ENDPOINT` in `main.js`. After changing the script, redeploy it (Deploy > Manage deployments > Edit > New version), or the live address keeps the old columns.
 - The sheet: an Applications tab with one row per application, a "Repeat email" flag, and Status and Notes columns for selection. An older Requests tab from the seat requests is left as it was. `setup()` also rebuilds a Summary tab that counts every answer (kind of builder, team, role, experience, interest areas, area, where people heard about BQ).
@@ -115,26 +103,32 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 
 ## Design system
 
-- Type: Gloock for display and headings. It has one upright weight, so serif text is never italic or bold, and font synthesis is off so browsers never fake either. Urbanist for everything else: 400 for body text, 500 for interface text (buttons, labels, navigation, small headings) and 800 for the wordmark. To rebuild the fonts, subset to Latin and convert to woff2 with fontTools, keeping the name table, and limit Urbanist's weight axis to 400–800.
-- Colour: ink on warm paper (#FBFAF7) with a faint grain, one accent used sparingly. The header and the footer are the dark areas that frame every page, and everything between them stays light, except the builders reel on the home page, which plays on ink like a film. The home page also has one ink chapter ("Who should apply", `.section-ink`) that runs into the reel, and an ink closing band that runs into the footer. In the wordmark (header, footer and the large closing mark) the apostrophe and the full stop are always the accent colour: `Builders<span class="accent">’</span> Quorum<span class="accent">.</span>`. Running text spells the name plainly.
-- Shape and layout: soft corners. Cards, panels and portraits are rounded (16px; 20px for the panels of the form), buttons and tags are pills, and hairlines still separate rows and sections. Buttons and labels use small tracked capitals. On hover a button's fill rises from its bottom edge, and the arrow on a primary button sits in its own disc and turns towards where it leads. The sector grid (home and network) uses the same idea: an ink fill grows from where the pointer enters. FAQ questions are set in the serif, with the + in a disc that fills on hover. Hover feedback starts within about a quarter of a second everywhere; slow, calm motion is for scroll reveals, not for answering the pointer. On wide screens each section has a sticky left column with its number (01, 02...) and label, and the content sits on the right. The home page has a ticker of sectors and formats, a large statement that lights up word by word as you scroll, and every page ends with a large wordmark.
-- Spacing: section padding tops out at 7rem, and the sticky left column starts at 56rem (896px). The closing call-to-action band splits into heading left and text and buttons right from the same width, so no block leaves half the width empty.
-- The style sheet is layered: base styles first, then "Layout v2", then the "Refinement pass", which overrides earlier rules. When changing a component, check the refinement pass first.
-- Pencil sketches: inline SVG strokes in graphite, with one accent element each. A shared `#pencil` filter roughens the lines. Each stroke has `pathLength="1"`, so CSS can draw it in. To add a sketch, give it `class="sketch"`, put the strokes inside a `<g>`, and give every stroke `pathLength="1"`.
-- Living sketches: once drawn, parts keep moving. The rocket bobs and its flame flickers, the pencil writes, the flag waves, the seedling sways and sticky notes wiggle. Dots travel along paths (SMIL `animateMotion`, made by `mover()`), and hero sketches "boil" by swapping between three pencil filters. Moving parts are nested `<g>` groups with classes like `bob`, `sway` or `wave`.
-- Hero map (not on any page since the December 2026 home page; the code and `assets/field.js` are kept so it can come back, and `main.js` loads it only where a `[data-field]` element exists): the world's land drawn as ink dots, each one a person, across the full width of the hero (faint behind the text, full on the right). The map is flat and in true proportion (Miller projection, 84°N to 56°S), so continents keep the shapes people know; don't tilt or stretch it. Every couple of seconds someone is found: circled in pencil, labelled with the industry that found them, and linked to the nearest earlier find by an arc. Only the newest circle is in the accent. Near the pointer people come into focus and gather in, the camera shifts with it, a faint circle offers the nearest person and clicking (or tapping) finds them. The scene loads after the page is idle (about 130 KB gzipped), pauses off screen and in background tabs, shows one finished cohort for reduced motion, and is removed for data saver or when WebGL fails. On narrow screens it is a figure below the buttons. Tune it in `src/field.js`, then `npm run build`.
-- Photographs: warm black and white (grayscale with a little sepia). The four audience pages (universities, enterprises, investors, network) open on their photograph, beside the headline on wide screens and under the buttons on phones, in place of a pencil sketch, so the first screen has a real scene in it. Long pages are broken up with full-width photograph bands (`<figure class="photo photo-band">`), each chosen for what the section above it says and used only once on the site: a mentor with a mixed pod after the universities programme, a London skyline with cranes after the sectors (real estate and the City), a university lecture hall before the formats borrowed from leading universities, a conference audience on enterprises (flagship events), a small team pitching on investors and a researcher at a chalkboard of equations on the network page. No band shows a logo, a flag or a recognisable public figure. Replace them with BQ's own photographs when there are some. The home page has a pair of photographs and three captioned sectors (robotics, space tech, energy) under the frontiers grid. Each one shows what its page is about: students building on the home page, a hackathon for companies, a pitch for investors, a small technical session for the network. Avoid stock that only signals "technology" (chips, circuit boards), and avoid close-up faces and visible brands. They open upwards as they arrive. They are atmosphere, so `alt` is empty, and none of them is presented as BQ's own people or events. Replace them with photographs from real BQ chapters and sessions when there are some.
+Black, ivory and one thin red line. Simpler means more elegant, not basic (Shreyan, 28 December 2026): few things on a screen, set large, with a lot of space.
+
+- Type: Gloock for headings and names only. Full sentences are never set in it, because they are hard to read. It has one upright weight, so serif text is never italic or bold. Urbanist for everything else: 400 for text, 500 for interface text and 800 for the wordmark. To rebuild the fonts, subset to Latin and convert to woff2 with fontTools, keeping the name table, and limit Urbanist’s weight axis to 400–800.
+- Colour: ink #15151A, ivory #FBFAF7 and vermilion #E0482B. The accent is a line, a word or a full stop, never an area: it shows where you are (the page in the header, the part of the form, the row you point at). Wherever the wordmark stands alone its apostrophe and full stop are in the accent; running text spells the name plainly.
+- Layout: square corners, hairlines and no cards, icons, numbers or small capital labels. A section is either ivory or `.on-ink`. `.pair` keeps its heading in view beside a list, form or questions.
+- Photographs: all black and white, neutral and deep, for a private and exclusive feel (Shreyan, 28 December 2026). `--grade` in `styles.css` sets the look; a photograph that starts out dark, flat or bright takes a grade class. Text never sits on a photograph. Each one is used once on the site and is chosen for what the text beside it says. None shows a logo, a flag or a recognisable public figure. They are atmosphere, so `alt` is empty, and none is presented as BQ’s own people or events. Replace them with photographs from real cohorts when there are some.
+- Founders: three equal portraits, always in the order Vanshika, Shreyan, Mukul. The About page has each founder’s role, one line and one paragraph, and no list of credentials (Shreyan, 28 December 2026).
 - Global first: nothing outside the footer says where BQ is based. Language tags are en-GB and spelling is British.
-- Accent discipline: vermilion means "chosen". It marks the newest find in the home hero, the selection step (selection on the home page, the shortlist on universities), the one key stroke in each sketch, the brand mark and the current page in the nav. Sub-heading underlines, callouts, note bullets, FAQ toggles, section markers and tags are ink. Keep it that way when adding sections.
-- Social links: LinkedIn, Instagram, Facebook and X sit in every footer, in the side panel of `apply.html` and in the Organization `sameAs` in `index.html`. They are round buttons with each platform's mark alone (the name is in `aria-label`) that fill vermilion from the pointer like the sector grid (`.social`, aimed by `main.js`). The marks are in `assets/social.svg`, from Bootstrap Icons (MIT, licence beside it). The profile addresses are repeated in those places, so change them in all of them.
-- Speed: fonts are self-hosted and the two above the fold are preloaded, so no request leaves the site before text renders. The paper grain carries its own alpha instead of using `mix-blend-mode`, which made every scroll frame repaint the whole page.
-- Motion: on page load the headline rises in and the underline under "worth" draws. Sketches draw stroke by stroke as they scroll into view. Reveals are triggered by scroll position, not IntersectionObserver, so anything already scrolled past is shown at once and fast scrolling never leaves gaps. Other content fades up as you scroll, and there is a reading-progress line under the header. Pages cross-fade in browsers that support view transitions. The builders reel on the home page never holds the page: it scrolls like any section. Its opening lines come out of a blur one by one as you scroll (and blur again if you scroll back), then a film strip of the twelve builders drifts to the left and loops, fading in and out at the edges. It can be dragged or swiped, scrolled sideways on a trackpad or moved with the arrow keys, and it keeps the momentum it is given before settling back to its drift; portraits lean a little into fast motion. Speed eases rather than jumps, so pressing Pause brings it to a soft stop, and scrolling the page gives it a push. It only runs while on screen and goes idle once stopped. With reduced motion or without JS the strip stands still and scrolls sideways. All motion switches off for `prefers-reduced-motion`, and content stays visible without JS.
-- Chrome gotcha: match sketch strokes by tag (`path`, `circle`), not with `[pathLength]` selectors. Chrome doesn't restyle camelCase SVG attribute selectors when an ancestor's class changes.
+- Social links: LinkedIn, Instagram, Facebook and X sit in every footer and in the Organization `sameAs` in `index.html`. The marks are in `assets/social.svg`, from Bootstrap Icons (MIT, licence beside it).
+
+### What moves
+
+Everything moves for a reason: it answers the pointer, follows the scroll or shows where you are. All of it is skipped with `prefers-reduced-motion`, everything is visible without scripts, and nothing ever holds the page.
+
+- Home cover: the headline rises line by line while the photograph opens. Every page has a red line under the header that grows as you read, and pages cross-fade where the browser can.
+- Home statement: a red thread draws itself down to the sentence, which lights up word by word.
+- What a selected team gets (`.story`): the photograph stays in place and changes with the point you are reading or pointing at.
+- Four steps (`.path`): the red line reaches one step after another as they come up the screen, or runs to the one you point at.
+- Builders reel: drifts and loops. It can be dragged, swiped, scrolled sideways or moved with the arrow keys, and Pause brings it to a soft stop. It only runs while it is on screen.
+- Founders on Home and Investors: pointing at one brings up their line and dims the others. Each opens that founder on the About page. On touch screens the lines always show.
+- Work with us: the button in each section picks that role in the form and brings you to it. Someone who arrives with a role sees it as one line with "Change" beside it. A sent message gives way to a thank-you with what happens next.
+- Questions: one is open at a time.
 
 ## Before going live
 
 - [ ] Trademark check (IP India, classes 41 and 35) is clean
-- [ ] Domain bought. Then add canonical links, `og:url`, and a `url` and `logo` in the Organization JSON-LD. Replace `YOUR-DOMAIN` in `sitemap.xml` and uncomment the sitemap line in `robots.txt`
 - [ ] Trademark check on the logo as a device mark, as well as the name
 - [ ] Registration and payment for the evenings: pick the tool, put it on a subdomain, and link it from invitations. The request form on this site only collects requests
 - [x] 1200x630 PNG for `og:image` (`assets/og.png`, on every page, 21 December 2026)
@@ -146,40 +140,40 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 
 ## Positioning
 
-Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word in the home lede, the FAQ, meta descriptions and JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors." It matches the description in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
+Repositioned as a startup accelerator on 20 December 2026 (decided by Shreyan; it replaces "venture programme" everywhere). The one-sentence description, used word for word on the home cover, the About page and in JSON-LD: "Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors." It matches the description in the proposal edit brief, so the site and the sponsorship proposal say the same thing.
 
-Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. Equity (decided by Shreyan, 21 December 2026): "BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort." Use that sentence word for word (founders page, home FAQ and its FAQPage data, terms page). BQ does not promise investment, so never say or imply that it funds teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
+Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", "incubator" or "programme" for BQ itself. Equity (decided by Shreyan, 21 December 2026): "BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort." Use that sentence word for word (`waitlist.html#terms` and `terms.html`). BQ does not promise investment, so never say or imply that it funds teams, and never promise that investors will back anyone. Never compare BQ to a named accelerator (such as Y Combinator). Tagline: "Build what’s worth building." Supporting line: "Open to apply. Selected to build." Short line: "Proof over pitch."
 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
 ## Copy that still needs founder sign-off
 
-- The general wording for the first event (name, date, group size, ticket, agenda, closing date), listed under "Waitlist", until the real details replace it
-- The 12-week cycle and mentor commitments on the universities page, which come from the partner proposal and are indicative
-- The six ways to partner, and "pricing on request" or "scoped to the brief" for universities and partners
-- The nav labels "Partners" and "Mentors" (previously "Enterprises" and "Network")
-- Work with us: "One of the founders reads every message and writes back", "Never shared outside the BQ team", and the "What happens next" steps for each role
+- The 12-week cycle and mentor commitments on Work with us, which come from the partner proposal and are indicative
+- The ways to partner, and "pricing on request" for universities
+- Work with us: "One of the founders reads every message and writes back" and what happens next for each role
 - Venues page (unchanged): "you can change or remove it at any time" and "through the communities we run"
 
 ## Photo credits
 
-All from Unsplash, under the Unsplash Licence (free for commercial use; credit is not required but we give it).
+From Unsplash, under the Unsplash Licence (free for commercial use; credit is not required but we give it), except the last one.
 
-- team-code (home): Flipsnack, "Two men sitting in front of a laptop computer" (unsplash.com/photos/Hp4RPL_Z6wE)
-- table (home): Jaykumar Bherwani, "Students studying together at a long table" (unsplash.com/photos/Dg8WzlOE1as)
-- robot-arm (home, Robotics): ZHENYU LUO, "White robotic arm in display showroom" (unsplash.com/photos/kE0JmtbvXxM)
-- launch (home, Space tech): SpaceX, "Rocket launch light trail at dusk" (unsplash.com/photos/-p-KCm6xB9I)
-- solar (home, Energy): American Public Power Association, "Solar panels on green field" (unsplash.com/photos/513dBrMJ_5w)
-- robot-lab (universities): Testalize.me, "Industrial robotic arm in blue lit factory" (unsplash.com/photos/9xHsWmh3m_4)
-- hackathon (companies): Alex Kotliarskyi, "People doing office works" (unsplash.com/photos/QBpZGqEMsKg)
-- pitch (investors): Teemu Paananen, "Person discussing while standing in front of a large screen" (unsplash.com/photos/bzdhc5b3Bxs)
-- small-room (network, and the full-width band on the home page): Product School, "People sitting and using laptops" (unsplash.com/photos/XZkk5xT8Xrk)
-- mentor-pod (universities band): Vitaly Gariev, "Diverse team collaborating on a project in an office" (unsplash.com/photos/PSksbOVDhWk)
-- london-cranes (universities band): MChe Lee, "London skyline with construction cranes" (unsplash.com/photos/EXLnFP4p3Vg)
-- lecture-hall (universities band): Austin, "A group of people sitting in front of a blackboard" (unsplash.com/photos/N8Z8s3n3qBk)
-- conference (enterprises band): Headway, "Crowd of people sitting on chairs inside room" (unsplash.com/photos/F2KRf_QfCqw)
-- team-pitch (investors band): Austin Distel, "Three men sitting while using laptops and watching man beside whiteboard" (unsplash.com/photos/wD1LRb9OeEo)
-- chalkboard (network band, and the home page cover): Vitaly Gariev, "Woman writing complex formulas on a chalkboard wall" (unsplash.com/photos/4wSQmHIlD0Q)
+- chalkboard (home cover): Vitaly Gariev, "Woman writing complex formulas on a chalkboard wall" (unsplash.com/photos/4wSQmHIlD0Q)
+- hackathon (home, a place you earn): Alex Kotliarskyi, "People doing office works" (unsplash.com/photos/QBpZGqEMsKg)
+- solar (home, a problem someone has): American Public Power Association, "Solar panels on green field" (unsplash.com/photos/513dBrMJ_5w)
+- listening (home, people who test your case): Molla Monir, "Businesswoman engaging in professional conversation", from Pexels under the Pexels licence (pexels.com/photo/businesswoman-engaging-in-professional-conversation-41422458)
+- mentor-pod (not used now): Vitaly Gariev, "Diverse team collaborating on a project in an office" (unsplash.com/photos/PSksbOVDhWk)
+- lecture-hall (Work with us, universities): Austin, "A group of people sitting in front of a blackboard" (unsplash.com/photos/N8Z8s3n3qBk)
+- table (Apply cover): Jaykumar Bherwani, "Students studying together at a long table" (unsplash.com/photos/Dg8WzlOE1as)
+- london-cranes (not used now): MChe Lee, "London skyline with construction cranes" (unsplash.com/photos/EXLnFP4p3Vg)
+- robot-lab (Work with us, companies and sponsors): Testalize.me, "Industrial robotic arm in blue lit factory" (unsplash.com/photos/9xHsWmh3m_4)
+- conference (home band): Headway, "Crowd of people sitting on chairs inside room" (unsplash.com/photos/F2KRf_QfCqw)
+- pitch (investors cover): Teemu Paananen, "Person discussing while standing in front of a large screen" (unsplash.com/photos/bzdhc5b3Bxs)
+- small-room (Work with us, mentors): Product School, "People sitting and using laptops" (unsplash.com/photos/XZkk5xT8Xrk)
+- team-code (not used now): Flipsnack, "Two men sitting in front of a laptop computer" (unsplash.com/photos/Hp4RPL_Z6wE)
+- team-pitch (not used now): Austin Distel, "Three men sitting while using laptops and watching man beside whiteboard" (unsplash.com/photos/wD1LRb9OeEo)
+- robot-arm (not used now): ZHENYU LUO, "White robotic arm in display showroom" (unsplash.com/photos/kE0JmtbvXxM)
+- launch (home, a pitch to the right stage): SpaceX, "Rocket launch light trail at dusk" (unsplash.com/photos/-p-KCm6xB9I)
+- conversation (investors, the dinner section): Ron Lach, "A people talking and drinking", from Pexels under the Pexels licence (pexels.com/photo/a-people-talking-and-drinking-8922190). Already graded for the sponsor booklet
 
 Builders reel portraits (`assets/photos/builders/`), all from Wikimedia Commons, cropped to 4:5 and converted to black and white. The reel shows founders whose brands the world still knows and whose start was hard, because that is what BQ helps students do. Keep it to founders who clearly made it, and let each caption carry the struggle in a few words (every fact is from the person's Wikipedia article). All twelve photographs are in the public domain, so the page carries no credit line. Don't add one under a Creative Commons licence unless the page also credits it: the check script fails if one is missing.
 
@@ -202,4 +196,4 @@ Rejected while choosing, so they are not tried again: Commons tags some photogra
 
 "BQ Fellow" and "The BQ Brief" are used instead of "Quorum Fellow" and "Quorum Brief" until trademark clearance. Always write the brand as "Builders’ Quorum" or "BQ", never "Quorum" alone.
 
-Research behind the student material (now on the universities page) and the student questions in the form is in `../research/student-demand.md`. The survey draft is in `../survey/bq-survey.md`.
+Research behind the student material (now on Work with us) and the student questions in the form is in `../research/student-demand.md`. The survey draft is in `../survey/bq-survey.md`.

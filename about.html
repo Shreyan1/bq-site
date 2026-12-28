@@ -30,29 +30,25 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="pencil" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-2" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-3" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+    <div class="page header-inner">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
-      <a class="btn btn-primary btn-small header-apply" href="waitlist.html#apply">Apply</a>
+      <a class="btn header-apply" href="waitlist.html#apply">Apply</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="founders.html">Founders</a></li>
-          <li><a href="universities.html">Universities</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="investors.html">Investors</a></li>
-          <li><a href="network.html">Mentors</a></li>
-          <li class="nav-work"><a class="btn btn-primary btn-small" href="apply.html">Work with us</a></li>
-          <li class="nav-apply"><a class="btn btn-primary btn-small" href="waitlist.html#apply">Apply</a></li>
+          <li><a href="apply.html">Work with us</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li class="nav-apply"><a class="btn" href="waitlist.html#apply">Apply</a></li>
         </ul>
       </nav>
     </div>
@@ -60,76 +56,110 @@
   </header>
 
   <main id="main">
-    <section class="hero page-hero">
-      <div class="wrap">
-        <p class="hero-meta">About <i aria-hidden="true">/</i> Startup accelerator</p>
-        <h1>The people behind Builders’ <em>Quorum</em>.</h1>
-        <p class="lede">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
+    <section class="cover cover-type on-ink">
+      <div class="page">
+        <h1 class="h1-page">The people behind Builders’ Quorum.</h1>
+        <p class="cover-say">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
       </div>
     </section>
 
-    <section class="section" id="team" aria-labelledby="team-title">
-      <div class="wrap">
-        <p class="eyebrow">The team</p>
-        <h2 id="team-title">BQ is run by three <em>founders</em>.</h2>
-        <ul class="team">
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/mukul-goyal.webp" width="600" height="800" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
-            <h3>Mukul Goyal</h3>
-            <p class="tag">Business lead</p>
-            <p>Leads BQ’s business side and its investor relationships.</p>
-            <ul class="team-creds"><li>Founder, Dimraj Group</li><li>Founding growth and digital strategy leader, QuickTouch Technologies</li><li>Executive strategy alumnus, IIM Ahmedabad</li></ul>
+    <section class="people people-full on-ink" id="team" aria-label="The three founders">
+      <div class="page">
+        <ul class="three three-full">
+          <li id="vanshika">
+            <figure><img src="assets/photos/team/vanshika-gupta.webp" width="520" height="650" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
+            <h2 class="name">Vanshika Gupta</h2>
+            <p class="role">Co-founder, Partnerships and Relations</p>
+            <p class="line">The technologist who gets the right people into one room.</p>
+            <p class="para">Vanshika is the force behind every relationship we have with sponsors, mentors and partners. Without Vanshika, the right people never meet and the room stays empty.</p>
           </li>
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/vanshika-gupta.webp" width="600" height="800" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
-            <h3>Vanshika Gupta</h3>
-            <p class="tag">Partnerships</p>
-            <p>Leads BQ’s partnerships, outreach and brand, and brings sponsors and mentors into the accelerator.</p>
-            <ul class="team-creds"><li>Co-founder and CTO, Bhoomidex</li><li>Published co-author on enterprise AI strategy</li><li>Co-founder, ML Reading Club Delhi NCR</li></ul>
+          <li id="shreyan">
+            <figure><img src="assets/photos/team/shreyan-basu-ray.webp" width="520" height="650" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
+            <h2 class="name">Shreyan Basu Ray</h2>
+            <p class="role">Co-founder, Technology and Operations</p>
+            <p class="line">The AI engineer who wrote a book on building it responsibly.</p>
+            <p class="para">Shreyan looks after our technology and operations. From selection to event day, Shreyan keeps things running behind the scenes.</p>
           </li>
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/shreyan-basu-ray.webp" width="600" height="800" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
-            <h3>Shreyan Basu Ray</h3>
-            <p class="tag">Operations</p>
-            <p>Runs BQ’s operations, from selecting builders to running every event.</p>
-            <ul class="team-creds"><li>Senior Applied ML Engineer</li><li>Founder, Claude Developers India</li><li>Hackathon judge</li></ul>
+          <li id="mukul">
+            <figure><img src="assets/photos/team/mukul-goyal.webp" width="520" height="650" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
+            <h2 class="name">Mukul Goyal</h2>
+            <p class="role">Co-founder, Business and Strategy</p>
+            <p class="line">The operator who has been building businesses since 2017.</p>
+            <p class="para">Mukul is the strategist behind our business and our investor relationships. Without Mukul, there is no business and there are no investors.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section section-wash" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <p class="eyebrow">Why BQ exists</p>
-        <h2 id="why-title">People can build. Few learn what is worth <em>building</em>.</h2>
-        <p class="intro">Hackathons usually end at a demo, and incubators usually expect a business. BQ works in the gap between the two, and helps teams answer three questions before they pitch.</p>
-        <ol class="numbered">
-          <li><strong>Is the problem real?</strong><span>Who has it, how they handle it today and why they would switch.</span></li>
-          <li><strong>Will anyone pay?</strong><span>Pricing, what it costs to deliver and who signs off on the purchase.</span></li>
-          <li><strong>Is the case credible?</strong><span>Evidence an investor at the right stage would take seriously.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="cta-band">
-          <div>
-            <h2 id="contact-title">Talk to the <em>founders</em>.</h2>
-            <p class="intro">One of the founders reads every message. Write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a> or use the form.</p>
-            <div class="actions">
-              <a class="btn btn-primary btn-arrow" href="apply.html">Work with us</a>
-              <a class="btn btn-ghost" href="founders.html">For founders</a>
-            </div>
-          </div>
+    <section class="pair" id="why" aria-labelledby="why-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="why-title"><span>People can build.</span> <span>Few learn what is worth building.</span></h2>
+          <p class="say">BQ helps every team answer three questions before it pitches.</p>
+        </div>
+        <div class="pair-body">
+          <ol class="list">
+            <li>
+              <h3 class="name">Is the problem real?</h3>
+              <p>Who has it, how they handle it today and why they would switch.</p>
+            </li>
+            <li>
+              <h3 class="name">Will anyone pay?</h3>
+              <p>Pricing, what it costs to deliver and who signs off on the purchase.</p>
+            </li>
+            <li>
+              <h3 class="name">Is the case credible?</h3>
+              <p>Evidence an investor at the right stage would take seriously.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
+    <section class="pair pair-next" id="rules" aria-labelledby="rules-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="rules-title">The same rules for everyone.</h2>
+        </div>
+        <div class="pair-body">
+          <ul class="list">
+            <li>
+              <h3 class="name">BQ runs selection</h3>
+              <p>On the strength of each team’s problem and evidence.</p>
+            </li>
+            <li>
+              <h3 class="name">One finale for every investor</h3>
+              <p>Every investor at the finale sees the same pitches.</p>
+            </li>
+            <li>
+              <h3 class="name">No conflicts on the panel</h3>
+              <p>No one judges a team they advise or plan to invest in.</p>
+            </li>
+            <li>
+              <h3 class="name">Introductions are opt-in</h3>
+              <p>Every hiring or investment introduction happens only if the team agrees to it.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="end on-ink" id="contact" aria-labelledby="end-title">
+      <div class="page">
+        <h2 class="big" id="end-title">Talk to the founders.</h2>
+        <div>
+          <p class="say">One of the founders reads every message. Write to <a href="mailto:hello@buildersquorum.com">hello@buildersquorum.com</a> or use the form.</p>
+          <div class="do">
+            <a class="btn" href="apply.html#write">Write to us</a>
+            <a class="quiet" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="site-footer on-ink">
+    <div class="page">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html">
@@ -149,12 +179,9 @@
         <nav aria-label="Footer">
           <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="founders.html">For founders</a></li>
-            <li><a href="universities.html">For universities</a></li>
-            <li><a href="partners.html">For partners</a></li>
-            <li><a href="investors.html">For investors</a></li>
-            <li><a href="network.html">For mentors</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="waitlist.html#apply">Apply to Builders’ Quorum</a></li>
+            <li><a href="investors.html">Investors</a></li>
             <li><a href="apply.html">Work with us</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
@@ -162,9 +189,9 @@
           </ul>
         </nav>
         <div>
-          <h2 class="footer-title">The BQ Brief <span class="tag tag-accent">Coming soon</span></h2>
+          <h2 class="footer-title">The BQ Brief <span>Coming soon</span></h2>
           <p>A weekly briefing, written by the BQ team, on what moved in AI, finance and the sectors builders work in, in India and globally, with practical notes on building businesses that scale and last.</p>
-          <p><a class="link-arrow" href="apply.html?role=reader">Get the first issue</a></p>
+          <p><a class="quiet" href="apply.html?role=reader#write">Get the first issue</a></p>
         </div>
       </div>
       <p class="footer-base">© 2026 Builders’ Quorum. Delhi NCR, India.</p>

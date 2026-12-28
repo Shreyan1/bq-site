@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,101 +80,28 @@
       "publisher": {
         "@id": "#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do I need a company already?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can apply with a registered company, a team or on your own with a problem you want to work on."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need a team?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can apply on your own or as a team of two to four. BQ forms mixed teams of tech and business builders from the people it selects."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need to be technical?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Business builders are as welcome as engineers. BQ puts both on the same team, because showing that a problem is real and that someone will pay takes both."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does it cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There is no fee to apply. The investor dinner is a separate, ticketed event: only founders BQ selects for it pay for a seat."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does BQ take equity?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does BQ invest in my company?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "BQ does not promise investment. It prepares teams and puts the strongest in front of angel and early-stage investors, who make their own decisions."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How are people selected?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "BQ reads every application and picks the strongest people and teams, with the clearest problem and early evidence. Each team mixes tech and business. No one judges a team they advise or plan to invest in."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the BQ Investor Dinner?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is BQ’s first event, on Saturday 30 January 2027: one dinner where a small number of founders BQ has selected meet angel and early-stage investors invited by BQ. Founder seats are ticketed, and you pay only after you are selected."
-          }
-        }
-      ]
     }
   ]
 }
   </script>
 </head>
-<body class="home">
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="pencil" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-2" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-3" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+    <div class="page header-inner">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
-      <a class="btn btn-primary btn-small header-apply" href="waitlist.html#apply">Apply</a>
+      <a class="btn header-apply" href="waitlist.html#apply">Apply</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="founders.html">Founders</a></li>
-          <li><a href="universities.html">Universities</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="investors.html">Investors</a></li>
-          <li><a href="network.html">Mentors</a></li>
-          <li class="nav-work"><a class="btn btn-primary btn-small" href="apply.html">Work with us</a></li>
-          <li class="nav-apply"><a class="btn btn-primary btn-small" href="waitlist.html#apply">Apply</a></li>
+          <li><a href="apply.html">Work with us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="nav-apply"><a class="btn" href="waitlist.html#apply">Apply</a></li>
         </ul>
       </nav>
     </div>
@@ -182,313 +109,246 @@
   </header>
 
   <main id="main">
-    <section class="hero hero-cover">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-meta"><span class="hero-meta-lead">Startup accelerator</span> <i class="hero-meta-lead" aria-hidden="true">/</i> Open to apply <i aria-hidden="true">/</i> Selected to build</p>
-          <h1 class="headline">
-            <span class="w"><span style="--i:0">Build</span></span>
-            <span class="w"><span style="--i:1">what’s</span></span>
-            <span class="w w-open"><em style="--i:2">worth<svg class="sketch scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 40 7, 90 5, 140 9 S 188 15, 197 8"/></svg></em></span>
-            <span class="w"><span style="--i:3">building</span></span><span class="w"><span style="--i:4">.</span></span>
+    <section class="cover on-ink">
+      <div class="page cover-in">
+        <div class="cover-copy">
+          <h1>
+            <span class="l"><span>Build what’s</span></span>
+            <span class="l"><span style="--i:1"><em>worth</em></span></span>
+            <span class="l"><span style="--i:2">building.</span></span>
           </h1>
-          <div class="hero-rest">
-            <p class="lede">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
-            <div class="actions">
-              <a class="btn btn-primary btn-arrow" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
-              <a class="btn btn-ghost" href="#get">What you get</a>
-            </div>
+          <p class="cover-say">Builders’ Quorum is a startup accelerator for early-stage founders and builders. It is open to apply and selected to build: BQ picks the strongest people and teams, works real problems through with them and experienced mentors, and puts the best in front of angel and early-stage investors.</p>
+          <div class="do">
+            <a class="btn" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
+            <a class="quiet" href="#get">What you get</a>
           </div>
         </div>
       </div>
-      <div class="hero-facts">
-        <ul class="wrap" aria-label="The essentials">
-          <li>No fee to apply</li>
-          <li>Alone or a team of two to four</li>
-          <li>Cycles of about 12 weeks</li>
-          <li>Teams own their ideas and code</li>
+      <figure class="photo cover-plate"><img class="grade-board" src="assets/photos/chalkboard-1000.webp" srcset="assets/photos/chalkboard-1000.webp 1000w, assets/photos/chalkboard-1400.webp 1400w, assets/photos/chalkboard-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="563" alt="" fetchpriority="high" decoding="async" style="object-position: 35% 50%"></figure>
+      <ul class="cover-facts" aria-label="The essentials">
+        <li>Every application read</li>
+        <li>Alone or a team of two to four</li>
+        <li>Cycles of about 12 weeks</li>
+        <li>Teams own their ideas and code</li>
+      </ul>
+    </section>
+
+    <section class="thought" aria-label="The problem Builders’ Quorum solves">
+      <span class="thread" aria-hidden="true"></span>
+      <p class="page statement-text">Hackathons usually end at a demo. Incubators usually expect a business. Builders’ Quorum is where the work in between gets done.</p>
+    </section>
+
+    <section class="story" id="get" aria-labelledby="get-title">
+      <div class="story-stage">
+        <figure class="photo"><img src="assets/photos/hackathon-1000.webp" srcset="assets/photos/hackathon-1000.webp 1000w, assets/photos/hackathon-1400.webp 1400w, assets/photos/hackathon-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 40% 50%"></figure>
+        <figure class="photo"><img src="assets/photos/solar-1000.webp" srcset="assets/photos/solar-1000.webp 1000w, assets/photos/solar-1400.webp 1400w, assets/photos/solar-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="665" alt="" loading="lazy" decoding="async" style="object-position: 30% 50%"></figure>
+        <figure class="photo"><img class="grade-listen" src="assets/photos/listening-1000.webp" srcset="assets/photos/listening-1000.webp 1000w, assets/photos/listening-1400.webp 1400w, assets/photos/listening-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 46% 50%"></figure>
+        <figure class="photo"><img src="assets/photos/launch-1000.webp" srcset="assets/photos/launch-1000.webp 1000w, assets/photos/launch-1400.webp 1400w, assets/photos/launch-2000.webp 2000w" sizes="(min-width: 60rem) 120vh, 100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 62% 50%"></figure>
+      </div>
+      <div class="story-copy">
+        <h2 class="big" id="get-title">What a selected team gets.</h2>
+        <ul class="list">
+          <li>
+            <h3 class="name">A place you earn</h3>
+            <p>BQ reads every application and picks the strongest people and teams, so the people beside you were chosen too.</p>
+          </li>
+          <li>
+            <h3 class="name">A problem someone has</h3>
+            <p>Work on your own company’s problem or on a challenge brief from an industry partner, in fields from AI products and fintech to climate and health.</p>
+          </li>
+          <li>
+            <h3 class="name">People who test your case</h3>
+            <p>Builder mentors work with your team every week. Senior mentors test demand, cost and the business case.</p>
+          </li>
+          <li>
+            <h3 class="name">A pitch to the right stage</h3>
+            <p>The strongest teams pitch to angel and early-stage investors matched to their stage.</p>
+          </li>
         </ul>
       </div>
-      <figure class="photo hero-plate">
-        <img src="assets/photos/chalkboard-1000.webp" srcset="assets/photos/chalkboard-1000.webp 1000w, assets/photos/chalkboard-2000.webp 2000w" sizes="(min-width: 60rem) 180vh, 100vw" width="1000" height="563" alt="" fetchpriority="high" decoding="async">
-        <figcaption>Proof over pitch.</figcaption>
-      </figure>
     </section>
 
-
-    <section class="statement" aria-label="The problem Builders’ Quorum solves">
-      <div class="wrap">
-        <p class="statement-text">Hackathons usually end at a demo. Incubators usually expect a business. Builders’ Quorum is where the work in between gets <em>done</em>.</p>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="problem" aria-labelledby="problem-title">
-      <div class="wrap">
-        <p class="eyebrow">The problem</p>
-        <h2 id="problem-title" class="h2-quiet">BQ helps teams answer three questions before they <em>pitch</em>.</h2>
-        <ul class="grid grid-3 gets">
-          <li><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><circle pathLength="1" cx="32" cy="17" r="6"/><circle pathLength="1" cx="17" cy="42" r="6"/><circle pathLength="1" cx="47" cy="42" r="6" class="acc"/>
-      <path pathLength="1" d="M28 22 L21 36 M36 22 L43 36 M23 43 H41" class="faint"/></g></svg><h3>Is the problem real?</h3><p>Who has it, how they handle it today and why they would switch.</p></li>
-          <li><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M10 54 H54"/><path pathLength="1" d="M22 54 C 22 46, 22 42, 23 36"/>
-      <path pathLength="1" d="M23 40 C 16 40, 14 34, 15 31 C 21 31, 23 35, 23 40 M23 38 C 28 34, 33 34, 34 36 C 31 40, 27 41, 23 38"/>
-      <path pathLength="1" d="M30 48 C 38 44, 44 34, 52 16" class="acc"/><path pathLength="1" d="M46 17 L52 15 L54 22" class="acc"/></g></svg><h3>Will anyone pay?</h3><p>Pricing, what it costs to deliver and who signs off the purchase.</p></li>
-          <li><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M10 54 H54"/><path pathLength="1" d="M22 54 V40 H42 V54"/><path pathLength="1" d="M16 8 L26 36 M48 8 L38 36" class="faint"/>
-      <path pathLength="1" d="M32 16 V26 M27 21 H37" class="acc"/></g></svg><h3>Is the case credible?</h3><p>Evidence an investor at the right stage would take seriously.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="get" aria-labelledby="get-title">
-      <div class="wrap">
-        <p class="eyebrow">What you get</p>
-        <h2 id="get-title">What a selected team <em>gets</em>.</h2>
-        <p class="intro">A cohort runs for about 12 weeks. This is what a selected team gets from it.</p>
-        <ul class="grid grid-2 cards get-cards">
-          <li><p class="tag tag-accent">Selection</p><h3>A place you earn</h3><p>BQ reads every application and picks the strongest people and teams, so the people beside you were chosen too.</p></li>
-          <li><p class="tag">Real problems</p><h3>A problem someone has</h3><p>Work on your own company’s problem or on a challenge brief from an industry partner.</p></li>
-          <li><p class="tag">Mentors</p><h3>People who test your case</h3><p>Builder mentors work with your team every week. Senior mentors test demand, cost and the business case.</p></li>
-          <li><p class="tag">Investors</p><h3>A pitch to the right stage</h3><p>The strongest teams pitch to angel and early-stage investors matched to their stage.</p></li>
-        </ul>
-        <p class="actions"><a class="link-arrow" href="founders.html">For founders</a></p>
-      </div>
-    </section>
-
-    <figure class="photo photo-bleed"><img src="assets/photos/small-room-1000.webp" srcset="assets/photos/small-room-1000.webp 1000w, assets/photos/small-room-2000.webp 2000w" sizes="100vw" width="1000" height="750" alt="" loading="lazy" decoding="async"></figure>
-
-    <section class="section section-wide" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title">Open to apply. Selected to <em>build</em>.</h2>
-        <p class="intro">Four steps over about 12 weeks. The plan is indicative.</p>
-        <ol class="grid grid-4 journey journey-wide">
-          <li><span class="dots" data-count="18" aria-hidden="true"></span><span class="step">01</span><h3>Apply</h3><p>Alone or as a team of two to four, from tech or from business. There is no fee to apply.</p></li>
-          <li class="is-selective"><span class="dots" data-count="6" aria-hidden="true"></span><span class="step">02</span><h3>Selection</h3><p>BQ picks the people and teams with the clearest problem and early evidence, and tells every applicant either way.</p></li>
-          <li><span class="dots" data-count="6" aria-hidden="true"></span><span class="step">03</span><h3>Mentored build</h3><p>Each team tests who has the problem, what they would pay and what it costs to deliver.</p></li>
-          <li><span class="dots" data-count="6" aria-hidden="true"></span><span class="step">04</span><h3>Pitch finale</h3><p>The strongest teams pitch to angel and early-stage investors matched to their stage. Every investor sees the same teams at the same time.</p></li>
-        </ol>
-        <div class="actions"><a class="btn btn-primary btn-arrow" href="waitlist.html#apply">Apply to Builders’ Quorum</a></div>
-      </div>
-    </section>
-
-    <section class="section section-ink section-wide who-chapter" id="who" aria-labelledby="who-title">
-      <div class="wrap">
-        <p class="eyebrow">Who should apply</p>
-        <h2 id="who-title">Anyone who <em>builds</em>.</h2>
-        <p class="intro">Students, working professionals and early founders, from tech and from business. You can apply with a registered company, a team or on your own with a problem you want to work on.</p>
-        <ol class="types">
-          <li><span class="types-n">01</span><strong>Tech builders</strong><span>Engineers, designers and product people who can make the thing, and want to know it is worth making.</span></li>
-          <li><span class="types-n">02</span><strong>Business builders</strong><span>Analysts, consultants, marketers and operators who can find the customer, price the offer and make the case.</span></li>
-          <li><span class="types-n">03</span><strong>Teams that have both</strong><span>A problem worth solving needs both kinds of builder. Apply together, or BQ forms the team from the people it selects.</span></li>
+    <section class="path" id="how" aria-labelledby="how-title">
+      <div class="page">
+        <div class="path-head">
+          <h2 class="big" id="how-title">Open to apply. Selected to build.</h2>
+          <p class="say">Four steps, from your application to the finale. The plan is indicative.</p>
+        </div>
+        <ol class="path-steps">
+          <li>
+            <h3 class="name">Apply</h3>
+            <p>Alone or as a team of two to four, from tech or from business.</p>
+          </li>
+          <li>
+            <h3 class="name">Selection</h3>
+            <p>BQ picks the people and teams with the clearest problem and early evidence, and tells every applicant either way.</p>
+          </li>
+          <li>
+            <h3 class="name">Mentored build</h3>
+            <p>Each team tests who has the problem, what they would pay and what it costs to deliver.</p>
+          </li>
+          <li>
+            <h3 class="name">Pitch finale</h3>
+            <p>The strongest teams pitch to angel and early-stage investors at one finale.</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="reel" id="builders" aria-label="Who is a builder">
-      <div class="wrap reel-intro">
-        <p class="reel-label">Who is a builder</p>
-        <p class="reel-open">
-          <span class="reel-line">The people who built the modern world had little in common.</span>
-          <span class="reel-line">Some made things. Many more sold, designed, financed or ran them.</span>
-          <span class="reel-line">Most of them started with little money and no proof it would work.</span>
-          <span class="reel-line reel-line-big">They built anyway.</span>
-        </p>
+    <figure class="photo wide"><img class="grade-hall" src="assets/photos/conference-1000.webp" srcset="assets/photos/conference-1000.webp 1000w, assets/photos/conference-1400.webp 1400w, assets/photos/conference-2000.webp 2000w" sizes="100vw" width="1000" height="667" alt="" loading="lazy" decoding="async" style="object-position: 50% 72%"></figure>
+
+    <section class="makers on-ink" id="builders" aria-labelledby="makers-title">
+      <div class="page makers-head">
+        <h2 class="big" id="makers-title">Anyone who builds.</h2>
+        <div>
+          <p class="say">Students, working professionals and early founders, from tech and from business. A problem worth solving needs both.</p>
+          <p class="say">The people who built the modern world had little in common. Most of them started with little money and no proof it would work.</p>
+        </div>
       </div>
       <div class="reel-strip">
         <ol class="reel-track" id="reel-track">
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/jamsetji-tata.webp" width="600" height="750" alt="Jamsetji Tata in a portrait published in 1911" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">01</span><span class="reel-name">Jamsetji Tata</span><span class="reel-did">Started the Tata group with 21,000 rupees <span class="reel-year">1868</span></span></figcaption>
+              <figcaption><span class="reel-name">Jamsetji Tata</span><span class="reel-did">Started the Tata group with 21,000 rupees <span class="reel-year">1868</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/bertha-benz.webp" width="800" height="1000" alt="Bertha Benz as a young woman, around 1871" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">02</span><span class="reel-name">Bertha Benz</span><span class="reel-did">Drove the first Benz car 106 km to prove it worked <span class="reel-year">1888</span></span></figcaption>
+              <figcaption><span class="reel-name">Bertha Benz</span><span class="reel-did">Drove the first Benz car 106 km to prove it worked <span class="reel-year">1888</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/george-eastman.webp" width="800" height="1000" alt="George Eastman photographed by Paul Nadar, 1890" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">03</span><span class="reel-name">George Eastman</span><span class="reel-did">Left school early, then founded Kodak <span class="reel-year">1888</span></span></figcaption>
+              <figcaption><span class="reel-name">George Eastman</span><span class="reel-did">Left school early, then founded Kodak <span class="reel-year">1888</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/thomas-lipton.webp" width="690" height="862" alt="Thomas Lipton on the deck of a ship, 1903" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">04</span><span class="reel-name">Thomas Lipton</span><span class="reel-did">Grew one Glasgow shop into Lipton tea <span class="reel-year">1890</span></span></figcaption>
+              <figcaption><span class="reel-name">Thomas Lipton</span><span class="reel-did">Grew one Glasgow shop into Lipton tea <span class="reel-year">1890</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/milton-hershey.webp" width="600" height="750" alt="Milton Hershey around 1905" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">05</span><span class="reel-name">Milton Hershey</span><span class="reel-did">Sold his caramel company to bet on chocolate <span class="reel-year">1900</span></span></figcaption>
+              <figcaption><span class="reel-name">Milton Hershey</span><span class="reel-did">Sold his caramel company to bet on chocolate <span class="reel-year">1900</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/elizabeth-arden.webp" width="800" height="1000" alt="Elizabeth Arden at the races, 1939" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">06</span><span class="reel-name">Elizabeth Arden</span><span class="reel-did">Opened one salon and built Elizabeth Arden <span class="reel-year">1910</span></span></figcaption>
+              <figcaption><span class="reel-name">Elizabeth Arden</span><span class="reel-did">Opened one salon and built Elizabeth Arden <span class="reel-year">1910</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/walt-disney.webp" width="667" height="833" alt="Walt Disney in 1954" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">07</span><span class="reel-name">Walt Disney</span><span class="reel-did">Went bankrupt, then co-founded Disney <span class="reel-year">1923</span></span></figcaption>
+              <figcaption><span class="reel-name">Walt Disney</span><span class="reel-did">Went bankrupt, then co-founded Disney <span class="reel-year">1923</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/hewlett-packard.webp" width="800" height="1000" alt="Bill Hewlett and David Packard working over plans, 1960" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">08</span><span class="reel-name">Bill Hewlett and David Packard</span><span class="reel-did">Started HP in a garage with $538 <span class="reel-year">1939</span></span></figcaption>
+              <figcaption><span class="reel-name">Bill Hewlett and David Packard</span><span class="reel-did">Started HP in a garage with $538 <span class="reel-year">1939</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/estee-lauder.webp" width="800" height="1000" alt="Estée Lauder demonstrating make-up, 1966" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">09</span><span class="reel-name">Estée Lauder</span><span class="reel-did">Sold her uncle’s creams, then founded Estée Lauder <span class="reel-year">1946</span></span></figcaption>
+              <figcaption><span class="reel-name">Estée Lauder</span><span class="reel-did">Sold her uncle’s creams, then founded Estée Lauder <span class="reel-year">1946</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/steve-jobs.webp" width="800" height="1000" alt="Steve Jobs with the first Macintosh, 1984" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">10</span><span class="reel-name">Steve Jobs</span><span class="reel-did">Co-founded Apple, was fired and came back <span class="reel-year">1976</span></span></figcaption>
+              <figcaption><span class="reel-name">Steve Jobs</span><span class="reel-did">Co-founded Apple, was fired and came back <span class="reel-year">1976</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/oprah-winfrey.webp" width="440" height="550" alt="Oprah Winfrey at the White House, 2013" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">11</span><span class="reel-name">Oprah Winfrey</span><span class="reel-did">Born into poverty, founded Harpo Productions <span class="reel-year">1986</span></span></figcaption>
+              <figcaption><span class="reel-name">Oprah Winfrey</span><span class="reel-did">Born into poverty, founded Harpo Productions <span class="reel-year">1986</span></span></figcaption>
             </figure>
           </li>
           <li class="reel-frame">
             <figure>
               <div class="reel-shot"><img loading="lazy" src="assets/photos/builders/morris-chang.webp" width="800" height="1000" alt="Morris Chang in his 1951 university yearbook portrait" decoding="async"></div>
-              <figcaption><span class="reel-n" aria-hidden="true">12</span><span class="reel-name">Morris Chang</span><span class="reel-did">Founded TSMC at 55 <span class="reel-year">1987</span></span></figcaption>
+              <figcaption><span class="reel-name">Morris Chang</span><span class="reel-did">Founded TSMC at 55 <span class="reel-year">1987</span></span></figcaption>
             </figure>
           </li>
         </ol>
       </div>
-      <div class="wrap reel-foot">
+      <div class="page makers-foot">
+        <p class="big">They built anyway.</p>
         <button class="reel-toggle" type="button" aria-controls="reel-track" hidden>Pause</button>
       </div>
     </section>
 
-    <section class="section section-wide" id="frontiers" aria-labelledby="frontiers-title">
-      <div class="wrap">
-        <p class="eyebrow">Real problems</p>
-        <h2 id="frontiers-title">Problems from real <em>organisations</em>.</h2>
-        <p class="intro">Some of the areas problems come from. They are examples and not an entry requirement: builders from any field can apply.</p>
-        <ul class="frontiers">
-          <li>AI products</li>
-          <li>Fintech</li>
-          <li>Climate and energy</li>
-          <li>Health</li>
-          <li>Consumer and D2C</li>
-          <li>Education</li>
-          <li>B2B SaaS</li>
-          <li>Mobility</li>
-          <li>Social impact</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-wash" id="terms" aria-labelledby="terms-title">
-      <div class="wrap">
-        <p class="eyebrow">The terms</p>
-        <h2 id="terms-title">What BQ asks in <em>return</em>.</h2>
-        <p class="intro">Nothing is signed until you have read the terms.</p>
-        <ol class="numbered">
-          <li><strong>No fee to apply</strong><span>Applying to the accelerator costs nothing.</span></li>
-          <li><strong>Equity</strong><span>BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort.</span></li>
-          <li><strong>You own what you build</strong><span>Teams own their ideas and their code.</span></li>
-          <li><strong>Introductions are opt-in</strong><span>Every hiring or investment introduction happens only if you agree to it.</span></li>
-          <li><strong>No conflicts on the panel</strong><span>No one judges a team they advise or plan to invest in.</span></li>
-        </ol>
-        <p class="actions"><a class="link-arrow" href="terms.html">Terms and refunds</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="team" aria-labelledby="team-title">
-      <div class="wrap">
-        <p class="eyebrow">Who runs it</p>
-        <h2 id="team-title">BQ is run by three <em>founders</em>.</h2>
-        <ul class="team team-home">
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/mukul-goyal.webp" width="600" height="800" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
-            <h3>Mukul Goyal</h3><p class="tag">Business lead</p>
-            <p>Leads BQ’s business side and its investor relationships.</p>
-          </li>
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/vanshika-gupta.webp" width="600" height="800" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
-            <h3>Vanshika Gupta</h3><p class="tag">Partnerships</p>
-            <p>Leads BQ’s partnerships, outreach and brand, and brings sponsors and mentors into the accelerator.</p>
-          </li>
-          <li>
-            <figure class="team-shot"><img src="assets/photos/team/shreyan-basu-ray.webp" width="600" height="800" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
-            <h3>Shreyan Basu Ray</h3><p class="tag">Operations</p>
-            <p>Runs BQ’s operations, from selecting builders to running every event.</p>
-          </li>
-        </ul>
-        <p class="actions"><a class="link-arrow" href="about.html">About the founders</a></p>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="ways-in" aria-labelledby="ways-title">
-      <div class="wrap">
-        <p class="eyebrow">Ways in</p>
-        <h2 id="ways-title" class="h2-quiet">Not applying as a <em>builder</em>?</h2>
-        <ul class="index">
-          <li><a href="universities.html"><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M10 24 L32 11 L54 24 Z"/><path pathLength="1" d="M14 28 H50"/><path pathLength="1" d="M18 30 V48 M27 30 V48 M37 30 V48 M46 30 V48"/>
-      <path pathLength="1" d="M12 52 H52 M10 56 H54"/><circle pathLength="1" cx="32" cy="19" r="2.5" class="acc"/></g></svg><strong>Universities</strong><span>Give your students an accelerator cohort, from a real challenge to a pitch finale.</span></a></li>
-          <li><a href="partners.html"><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M10 12 H54 V44 H10 Z"/><path pathLength="1" d="M24 44 L18 57 M40 44 L46 57"/>
-      <path pathLength="1" d="M16 18 h11 v9 h-11 z M33 18 h11 v9 h-11 z" class="faint"/><path pathLength="1" d="M24 31 h11 v9 h-11 z" class="acc"/></g></svg><strong>Partners</strong><span>Put a real problem in front of builders, mentor the teams and meet the strongest first.</span></a></li>
-          <li><a href="investors.html"><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M10 54 H54"/><path pathLength="1" d="M22 54 C 22 46, 22 42, 23 36"/>
-      <path pathLength="1" d="M23 40 C 16 40, 14 34, 15 31 C 21 31, 23 35, 23 40 M23 38 C 28 34, 33 34, 34 36 C 31 40, 27 41, 23 38"/>
-      <path pathLength="1" d="M30 48 C 38 44, 44 34, 52 16" class="acc"/><path pathLength="1" d="M46 17 L52 15 L54 22" class="acc"/></g></svg><strong>Investors</strong><span>Meet teams you have seen work.</span></a></li>
-          <li><a href="network.html"><svg class="sketch icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g><circle pathLength="1" cx="24" cy="22" r="7"/><path pathLength="1" d="M11 52 C 11 38, 37 38, 37 52"/>
-      <circle pathLength="1" cx="44" cy="25" r="6" class="acc"/><path pathLength="1" d="M36 40 C 40 36, 53 37, 55 50" class="acc"/></g></svg><strong>Mentors</strong><span>Mentor one team through a cycle.</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="faq" aria-labelledby="faq-title">
-      <div class="wrap narrow">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title" class="h2-quiet">Questions</h2>
-        <div class="faq">
-          <details><summary>Do I need a company already?</summary><p>You can apply with a registered company, a team or on your own with a problem you want to work on.</p></details>
-          <details><summary>Do I need a team?</summary><p>You can apply on your own or as a team of two to four. BQ forms mixed teams of tech and business builders from the people it selects.</p></details>
-          <details><summary>Do I need to be technical?</summary><p>Business builders are as welcome as engineers. BQ puts both on the same team, because showing that a problem is real and that someone will pay takes both.</p></details>
-          <details>
-            <summary>How much does it cost?</summary>
-            <p>There is no fee to apply. The investor dinner is a separate, ticketed event: only founders BQ selects for it pay for a seat.</p>
-          </details>
-          <details><summary>Does BQ take equity?</summary><p>Yes. BQ takes 3 to 5 per cent equity on the investable amount. The exact figure is set out in a written agreement with each team before it joins a cohort.</p></details>
-          <details><summary>Does BQ invest in my company?</summary><p>BQ does not promise investment. It prepares teams and puts the strongest in front of angel and early-stage investors, who make their own decisions.</p></details>
-          <details><summary>How are people selected?</summary><p>BQ reads every application and picks the strongest people and teams, with the clearest problem and early evidence. Each team mixes tech and business. No one judges a team they advise or plan to invest in.</p></details>
-          <details><summary>What is the BQ Investor Dinner?</summary><p>It is BQ’s first event, on Saturday 30 January 2027: one dinner where a small number of founders BQ has selected meet angel and early-stage investors invited by BQ. Founder seats are ticketed, and you pay only after you are selected.</p></details>
+    <section class="people" id="team" aria-labelledby="team-title">
+      <div class="page">
+        <div class="people-head">
+          <h2 class="big" id="team-title">Run by three founders.</h2>
+          <a class="quiet" href="about.html">About the founders</a>
         </div>
+        <ul class="three three-short">
+          <li>
+            <a href="about.html#vanshika">
+              <figure><img src="assets/photos/team/vanshika-gupta.webp" width="520" height="650" alt="Vanshika Gupta" loading="lazy" decoding="async"></figure>
+              <h3 class="name">Vanshika Gupta</h3>
+              <p class="role">Partnerships and Relations</p>
+              <p class="line">The technologist who gets the right people into one room.</p>
+            </a>
+          </li>
+          <li>
+            <a href="about.html#shreyan">
+              <figure><img src="assets/photos/team/shreyan-basu-ray.webp" width="520" height="650" alt="Shreyan Basu Ray" loading="lazy" decoding="async"></figure>
+              <h3 class="name">Shreyan Basu Ray</h3>
+              <p class="role">Technology and Operations</p>
+              <p class="line">The AI engineer who wrote a book on building it responsibly.</p>
+            </a>
+          </li>
+          <li>
+            <a href="about.html#mukul">
+              <figure><img src="assets/photos/team/mukul-goyal.webp" width="520" height="650" alt="Mukul Goyal" loading="lazy" decoding="async"></figure>
+              <h3 class="name">Mukul Goyal</h3>
+              <p class="role">Business and Strategy</p>
+              <p class="line">The operator who has been building businesses since 2017.</p>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="close" aria-labelledby="close-title">
-      <div class="wrap">
-        <h2 id="close-title" class="close-title">Build what’s <em>worth</em> building.</h2>
-        <div class="close-rest">
-          <p class="intro">Applications are open, and there is no fee to apply.</p>
-          <div class="actions">
-            <a class="btn btn-primary btn-arrow" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
-            <a class="btn btn-ghost" href="mailto:hello@buildersquorum.com">Write to us</a>
+    <nav class="doorway" aria-label="Other ways in">
+      <a href="investors.html">
+        <h2>Investors</h2>
+        <p>Meet teams you have seen work.</p>
+      </a>
+      <a href="apply.html">
+        <h2>Work with us</h2>
+        <p>For universities, companies and mentors.</p>
+      </a>
+    </nav>
+
+    <section class="end on-ink" aria-labelledby="end-title">
+      <div class="page">
+        <h2 class="big" id="end-title">Proof over pitch.</h2>
+        <div>
+          <p class="say">Applications are open.</p>
+          <div class="do">
+            <a class="btn" href="waitlist.html#apply">Apply to Builders’ Quorum</a>
+            <a class="quiet" href="waitlist.html#terms">Read the terms</a>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="site-footer on-ink">
+    <div class="page">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html">
@@ -508,12 +368,9 @@
         <nav aria-label="Footer">
           <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="founders.html">For founders</a></li>
-            <li><a href="universities.html">For universities</a></li>
-            <li><a href="partners.html">For partners</a></li>
-            <li><a href="investors.html">For investors</a></li>
-            <li><a href="network.html">For mentors</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="waitlist.html#apply">Apply to Builders’ Quorum</a></li>
+            <li><a href="investors.html">Investors</a></li>
             <li><a href="apply.html">Work with us</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
@@ -521,9 +378,9 @@
           </ul>
         </nav>
         <div>
-          <h2 class="footer-title">The BQ Brief <span class="tag tag-accent">Coming soon</span></h2>
+          <h2 class="footer-title">The BQ Brief <span>Coming soon</span></h2>
           <p>A weekly briefing, written by the BQ team, on what moved in AI, finance and the sectors builders work in, in India and globally, with practical notes on building businesses that scale and last.</p>
-          <p><a class="link-arrow" href="apply.html?role=reader">Get the first issue</a></p>
+          <p><a class="quiet" href="apply.html?role=reader#write">Get the first issue</a></p>
         </div>
       </div>
       <p class="footer-base">© 2026 Builders’ Quorum. Delhi NCR, India.</p>

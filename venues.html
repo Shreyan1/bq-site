@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="main.js" defer></script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <meta name="robots" content="noindex">
   <script type="application/ld+json">
 {
@@ -332,26 +332,22 @@
   </script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="pencil" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-2" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pencil-3" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+    <div class="page header-inner">
+      <a class="brand" href="index.html" aria-label="Builders’ Quorum, home">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         <span>Builders<span class="accent">’</span> Quorum<span class="accent">.</span></span>
       </a>
-      <a class="btn btn-primary btn-small header-apply" href="waitlist.html#apply">Apply</a>
+      <a class="btn header-apply" href="waitlist.html#apply">Apply</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="founders.html">Founders</a></li>
-          <li><a href="universities.html">Universities</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="investors.html">Investors</a></li>
-          <li><a href="network.html">Mentors</a></li>
-          <li class="nav-work"><a class="btn btn-primary btn-small" href="apply.html">Work with us</a></li>
-          <li class="nav-apply"><a class="btn btn-primary btn-small" href="waitlist.html#apply">Apply</a></li>
+          <li><a href="apply.html">Work with us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="nav-apply"><a class="btn" href="waitlist.html#apply">Apply</a></li>
         </ul>
       </nav>
     </div>
@@ -359,41 +355,17 @@
   </header>
 
   <main id="main">
-    <section class="hero page-hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="hero-meta">Venues <i aria-hidden="true">/</i> Delhi NCR <i aria-hidden="true">/</i> Updated 7 October 2026</p>
-          <h1>Find a room for your next <em>event</em>.</h1>
-          <div class="hero-rest">
-            <p class="lede">Colleges, coworking spaces and company offices across Delhi NCR that host tech meetups, hackathons and workshops. Every listing shows the capacity, the terms and how to reach the host.</p>
-            <p class="venue-stats"><strong>6</strong> spaces <i aria-hidden="true">/</i> <strong>700</strong> seats <i aria-hidden="true">/</i> <strong>3</strong> areas</p>
-            <div class="actions">
-              <a class="btn btn-primary btn-arrow" href="#spaces">Browse spaces</a>
-              <a class="btn btn-ghost" href="apply.html?role=venue">List your space</a>
-            </div>
-            <p class="note">A free community list, kept by Builders’ Quorum. We take no fee or commission from venues or organisers. If it helps you find a room, a mention of BQ on your event is always welcome.</p>
-          </div>
-        </div>
-        <div class="hero-art"><svg class="sketch" viewBox="0 0 360 300" aria-hidden="true" focusable="false"><g><path pathLength="1" d="M16 272 C 120 268, 240 270, 344 266"/>
-  <path pathLength="1" d="M70 262 V118 L182 58 L294 118 V262"/>
-  <path pathLength="1" d="M60 124 L182 52 L304 124"/>
-  <path pathLength="1" d="M160 262 V196 C 160 184, 204 184, 204 196 V262"/>
-  <path pathLength="1" d="M96 144 h44 v32 h-44 Z M118 144 v32" class="faint"/>
-  <path pathLength="1" d="M224 144 h44 v32 h-44 Z M246 144 v32" class="faint"/>
-  <path pathLength="1" d="M168 104 h28 M172 114 h20" class="faint"/>
-  <path pathLength="1" d="M18 244 C 58 240, 104 262, 172 246" class="faint"/>
-  <g class="bob">
-    <path pathLength="1" d="M318 30 C 306 30, 298 39, 298 50 C 298 64, 318 82, 318 82 C 318 82, 338 64, 338 50 C 338 39, 330 30, 318 30 Z" class="acc"/>
-    <circle pathLength="1" cx="318" cy="50" r="6" class="acc"/>
-  </g></g><circle class="mover" r="3" style="--start:1.6s"><animateMotion dur="3.6s" begin="1.6s" repeatCount="indefinite" path="M18 244 C 58 240, 104 262, 172 246"/></circle><circle class="mover" r="3" style="--start:2.4s"><animateMotion dur="4.2s" begin="2.4s" repeatCount="indefinite" path="M24 258 C 70 262, 120 270, 176 250"/></circle></svg></div>
+    <section class="cover cover-type on-ink">
+      <div class="page">
+        <h1 class="h1-page">Find a room for your next event.</h1>
+        <p class="cover-say">Colleges, coworking spaces and company offices across Delhi NCR that host tech meetups, hackathons and workshops. A free community list, kept by Builders’ Quorum. Updated 7 October 2026.</p>
       </div>
     </section>
 
-    <section class="section section-wash" id="spaces" aria-labelledby="spaces-title">
-      <div class="wrap">
-        <p class="eyebrow">Spaces</p>
-        <h2 id="spaces-title">Rooms that host <em>builders</em>.</h2>
-        <p class="intro">Every space is a venue partner, which hosts in return for something it values, or paid. Contact the host directly.</p>
+    <section class="pair-wide" id="spaces" aria-labelledby="spaces-title">
+      <div class="page">
+        <h2 class="big" id="spaces-title">Rooms that host builders.</h2>
+        <p class="say">Every space is a venue partner, which hosts in return for something it values, or paid. Contact the host directly.</p>
         <form class="venue-filters" aria-label="Filter spaces">
           <div class="field">
             <label for="f-area">Area</label>
@@ -415,9 +387,9 @@
         </form>
         <ul class="venue-list">
           <li class="venue" id="sample-college-auditorium" data-area="noida" data-type="college" data-seats="250" data-terms="partner">
-            <p class="venue-meta"><span>Noida</span><span>College</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample college auditorium</h3>
-            <p class="venue-terms venue-terms-partner">Venue partner<span>Co-branding and places for its students</span></p>
+            <p class="venue-meta"><span>Noida</span><span>College</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample college auditorium</h3>
+            <p class="venue-terms">Venue partner<span>Co-branding and places for its students</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>250 theatre style</dd></div>
               <div><dt>Notice</dt><dd>Three weeks</dd></div>
@@ -431,9 +403,9 @@
             <p class="venue-confirmed">Last confirmed 7 October 2026</p>
           </li>
           <li class="venue" id="sample-coworking-event-room" data-area="gurugram" data-type="coworking" data-seats="80" data-terms="paid">
-            <p class="venue-meta"><span>Gurugram</span><span>Coworking space</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample coworking event room</h3>
-            <p class="venue-terms venue-terms-paid">Paid<span>Hourly rate, with a community rate on request</span></p>
+            <p class="venue-meta"><span>Gurugram</span><span>Coworking space</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample coworking event room</h3>
+            <p class="venue-terms">Paid<span>Hourly rate, with a community rate on request</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>80 theatre style, 40 classroom</dd></div>
               <div><dt>Notice</dt><dd>A week</dd></div>
@@ -448,9 +420,9 @@
             <p class="venue-confirmed">Last confirmed 7 October 2026</p>
           </li>
           <li class="venue" id="sample-company-office" data-area="gurugram" data-type="office" data-seats="120" data-terms="partner">
-            <p class="venue-meta"><span>Gurugram</span><span>Company office</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample company office</h3>
-            <p class="venue-terms venue-terms-partner">Venue partner<span>Co-branding, weekends only</span></p>
+            <p class="venue-meta"><span>Gurugram</span><span>Company office</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample company office</h3>
+            <p class="venue-terms">Venue partner<span>Co-branding, weekends only</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>120 theatre style, 60 at tables</dd></div>
               <div><dt>Notice</dt><dd>Two weeks</dd></div>
@@ -464,9 +436,9 @@
             <p class="venue-confirmed">Last confirmed 7 October 2026</p>
           </li>
           <li class="venue" id="sample-college-innovation-lab" data-area="delhi" data-type="college" data-seats="60" data-terms="partner">
-            <p class="venue-meta"><span>Delhi</span><span>College</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample college innovation lab</h3>
-            <p class="venue-terms venue-terms-partner">Venue partner<span>Places for its students</span></p>
+            <p class="venue-meta"><span>Delhi</span><span>College</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample college innovation lab</h3>
+            <p class="venue-terms">Venue partner<span>Places for its students</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>60 at tables</dd></div>
               <div><dt>Notice</dt><dd>A week</dd></div>
@@ -480,9 +452,9 @@
             <p class="venue-confirmed">Last confirmed 7 October 2026</p>
           </li>
           <li class="venue" id="sample-coworking-event-hall" data-area="delhi" data-type="coworking" data-seats="150" data-terms="paid">
-            <p class="venue-meta"><span>Delhi</span><span>Coworking space</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample coworking event hall</h3>
-            <p class="venue-terms venue-terms-paid">Paid<span>Half-day and full-day packages</span></p>
+            <p class="venue-meta"><span>Delhi</span><span>Coworking space</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample coworking event hall</h3>
+            <p class="venue-terms">Paid<span>Half-day and full-day packages</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>150 theatre style, 80 classroom</dd></div>
               <div><dt>Notice</dt><dd>Two weeks</dd></div>
@@ -497,9 +469,9 @@
             <p class="venue-confirmed">Last confirmed 7 October 2026</p>
           </li>
           <li class="venue" id="sample-startup-office" data-area="noida" data-type="office" data-seats="40" data-terms="partner">
-            <p class="venue-meta"><span>Noida</span><span>Company office</span> <span class="tag tag-sample">Sample</span></p>
-            <h3>Sample startup office</h3>
-            <p class="venue-terms venue-terms-partner">Venue partner<span>Co-branding</span></p>
+            <p class="venue-meta"><span>Noida</span><span>Company office</span><span class="sample">Sample</span></p>
+            <h3 class="name">Sample startup office</h3>
+            <p class="venue-terms">Venue partner<span>Co-branding</span></p>
             <dl class="venue-facts">
               <div><dt>Seats</dt><dd>40 theatre style</dd></div>
               <div><dt>Notice</dt><dd>A week</dd></div>
@@ -517,62 +489,53 @@
       </div>
     </section>
 
-    <section class="section" id="hosts" aria-labelledby="hosts-title">
-      <div class="wrap">
-        <p class="eyebrow">For venues</p>
-        <h2 id="hosts-title">List your <em>space</em>.</h2>
-        <ul class="grid grid-3 cards">
-          <li>
-            <h3>Organisers who fit</h3>
-            <p>Your listing reaches the people who run tech meetups, hackathons and workshops across Delhi NCR, through the communities we run.</p>
-          </li>
-          <li>
-            <h3>Your terms, in plain words</h3>
-            <p>Say what you want in return, whether that is your name on the event, places for your students or a fee.</p>
-          </li>
-          <li>
-            <h3>The contact you choose</h3>
-            <p>We publish the events email, number or booking link you give us, and you can change or remove it at any time.</p>
-          </li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary btn-arrow" href="apply.html?role=venue">List your space</a>
+    <section class="pair" id="venue-faq" aria-labelledby="venue-faq-title">
+      <div class="page">
+        <div class="pair-head">
+          <h2 class="big" id="venue-faq-title">About these venues.</h2>
+        </div>
+        <div class="pair-body">
+          <div class="faq">
+            <details name="venue-faq">
+              <summary>Where can I host a tech meetup in Delhi NCR?</summary>
+              <p>This page lists 6 spaces across Delhi NCR that host tech meetups, hackathons and workshops, including colleges, coworking spaces and company offices. Each listing shows capacity, terms, the nearest metro and how to contact the host.</p>
+            </details>
+            <details name="venue-faq">
+              <summary>Do these venues charge?</summary>
+              <p>Every space is either a venue partner or paid. A venue partner hosts in return for something it values, such as its name on the event or places for its students. A paid venue rents the space, often at a community rate.</p>
+            </details>
+            <details name="venue-faq">
+              <summary>How do I book a space?</summary>
+              <p>Contact the host directly with the email, phone or booking link on the listing.</p>
+            </details>
+            <details name="venue-faq">
+              <summary>Does Builders’ Quorum charge for this?</summary>
+              <p>No. This is a free community list. Builders’ Quorum takes no fee or commission from venues or organisers. If the list helps you find a room, a mention of Builders’ Quorum on your event is welcome.</p>
+            </details>
+            <details name="venue-faq">
+              <summary>How do I list my space?</summary>
+              <p>Fill in the short venue form. We confirm the details with you before the listing goes up, and you can change or remove it at any time.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="venue-faq" aria-labelledby="venue-faq-title">
-      <div class="wrap">
-        <p class="eyebrow">Questions</p>
-        <h2 id="venue-faq-title">About these <em>venues</em>.</h2>
-        <div class="faq">
-          <details>
-            <summary>Where can I host a tech meetup in Delhi NCR?</summary>
-            <p>This page lists 6 spaces across Delhi NCR that host tech meetups, hackathons and workshops, including colleges, coworking spaces and company offices. Each listing shows capacity, terms, the nearest metro and how to contact the host.</p>
-          </details>
-          <details>
-            <summary>Do these venues charge?</summary>
-            <p>Every space is either a venue partner or paid. A venue partner hosts in return for something it values, such as its name on the event or places for its students. A paid venue rents the space, often at a community rate.</p>
-          </details>
-          <details>
-            <summary>How do I book a space?</summary>
-            <p>Contact the host directly with the email, phone or booking link on the listing.</p>
-          </details>
-          <details>
-            <summary>Does Builders’ Quorum charge for this?</summary>
-            <p>No. This is a free community list. Builders’ Quorum takes no fee or commission from venues or organisers. If the list helps you find a room, a mention of Builders’ Quorum on your event is welcome.</p>
-          </details>
-          <details>
-            <summary>How do I list my space?</summary>
-            <p>Fill in the short venue form. We confirm the details with you before the listing goes up, and you can change or remove it at any time.</p>
-          </details>
+    <section class="end on-ink" id="hosts" aria-labelledby="hosts-title">
+      <div class="page">
+        <h2 class="big" id="hosts-title">List your space.</h2>
+        <div>
+          <p class="say">Say what you want in return, whether that is your name on the event, places for your students or a fee. We publish the contact you give us, and you can change or remove it at any time.</p>
+          <div class="do">
+            <a class="btn" href="apply.html?role=venue#write">List your space</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="site-footer on-ink">
+    <div class="page">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html">
@@ -592,12 +555,9 @@
         <nav aria-label="Footer">
           <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="founders.html">For founders</a></li>
-            <li><a href="universities.html">For universities</a></li>
-            <li><a href="partners.html">For partners</a></li>
-            <li><a href="investors.html">For investors</a></li>
-            <li><a href="network.html">For mentors</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="waitlist.html#apply">Apply to Builders’ Quorum</a></li>
+            <li><a href="investors.html">Investors</a></li>
             <li><a href="apply.html">Work with us</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
@@ -605,9 +565,9 @@
           </ul>
         </nav>
         <div>
-          <h2 class="footer-title">The BQ Brief <span class="tag tag-accent">Coming soon</span></h2>
+          <h2 class="footer-title">The BQ Brief <span>Coming soon</span></h2>
           <p>A weekly briefing, written by the BQ team, on what moved in AI, finance and the sectors builders work in, in India and globally, with practical notes on building businesses that scale and last.</p>
-          <p><a class="link-arrow" href="apply.html?role=reader">Get the first issue</a></p>
+          <p><a class="quiet" href="apply.html?role=reader#write">Get the first issue</a></p>
         </div>
       </div>
       <p class="footer-base">© 2026 Builders’ Quorum. Delhi NCR, India.</p>
