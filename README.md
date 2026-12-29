@@ -96,7 +96,7 @@ The form is one HTML form in four fieldsets. `main.js` shows them one at a time 
 
 | Detail | Wording | Where |
 |---|---|---|
-| Joining fee | "The three-month programme has a joining fee, which we refund if an investor you meet at our final pitch invests in your team. We share the full terms with selected teams before they accept a place." (Shreyan, 28 December 2026). This is all the site says about it: every other detail goes to interested teams in documents before onboarding, and stays out of this repository, which is public. Other lines don’t explain the fee, and never suggest that the programme is free or that equity is the only cost | once on `/apply#terms`, once in "The accelerator" in `terms.html` |
+| Joining fee | "The three-month programme has a joining fee, which we refund if an investor you meet through BQ invests in your team. We share the full terms with selected teams before they accept a place. Students who join through their university don’t pay it, because the university’s fee covers them." (Shreyan, 28 and 29 December 2026). This is all the site says about it: every other detail goes to interested teams in documents before onboarding, and stays out of this repository, which is public. Other lines don’t explain the fee, and never suggest that the programme is free or that equity is the only cost | once on `/apply#terms`, once in "The accelerator" in `terms.html` |
 | Equity | the sentence under "Positioning" | the same two places |
 | Investor dinner | "Saturday 30 January 2027", "By personal invitation", "selected and curated". No number of guests, no price and no venue | `/investors#dinner`; the paid founder seats and their refunds are in `terms.html` |
 | Applications close | not stated | add a closing date to the home closing band and the cover of `apply.html` when there is one |
@@ -154,6 +154,8 @@ Say "startup accelerator" (or "the BQ accelerator"), never "venture programme", 
 BQ helps teams answer three questions before they pitch: is the problem real, will anyone pay and is the case credible. Anyone who builds can apply, and BQ mixes tech and business builders in the same teams. Sectors appear only as examples of where problems come from, never as an entry requirement. Never name or compare BQ to another programme anywhere on the site, in metadata or in JSON-LD. Don't add numbers, partners, mentors, investors or results that the founders have not confirmed.
 
 The three months, or about 12 weeks, start when a team is selected and end at the pitch finale (Shreyan, 28 December 2026). Never count them from the application, and don’t say how long selection takes, because that has not been decided.
+
+How investors meet teams (Shreyan, 29 December 2026): only after thorough mentorship. An interested investor can meet a team before the finale, in person or at the investor’s office, and the cycle ends with a finale in a small room. A team’s profile is shared only if the team agrees. Nobody scores teams: an investor who likes a team can invest. A finale has one title sponsor and one co-sponsor, with space for a media partner, and a sponsor can be an investor’s firm. Never let sponsoring read as earlier or better access to teams, because every investor sees the same teams at the same time.
 
 ## Copy that still needs founder sign-off
 
