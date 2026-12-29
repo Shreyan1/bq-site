@@ -22,6 +22,17 @@ const params = new URLSearchParams(location.search);
 const movedTo = { '#terms': 'apply#terms', '#faq': 'apply#questions' }[location.hash];
 if (movedTo && !document.querySelector(location.hash)) location.replace(movedTo);
 
+// Visits are counted with Cloudflare Web Analytics, which sets no cookies. The token is public by
+// design. While it is empty nothing loads and nothing is counted. Only the live address counts, so
+// previews and tests don't. spa=false keeps the parts of the application from counting as pages.
+const ANALYTICS_TOKEN = '';
+if (ANALYTICS_TOKEN && /^(www\.)?buildersquorum\.com$/.test(location.hostname)) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = `https://static.cloudflareinsights.com/beacon.min.js?token=${ANALYTICS_TOKEN}&spa=false`;
+  document.head.append(beacon);
+}
+
 // Venue filters: hide listings that don't match the area, type or size.
 const filters = document.querySelector('.venue-filters');
 

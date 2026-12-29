@@ -108,6 +108,16 @@ Don't put square-bracket placeholders such as `[EVENT NAME]` back on the pages: 
 - Tracking: every application gets a six-character code. After sending, people get a link with `?ref=CODE` to share, and applications that arrive through it record the code. `utm_source`, `utm_medium` and `utm_campaign` are saved too, so give each channel its own link, for example `buildersquorum.com/apply?utm_source=whatsapp&utm_campaign=cdi`.
 - The site has no pay button. If there is a ticket price, the payment link goes to selected applicants in their selection email.
 
+## Visits
+
+Cloudflare Web Analytics counts visits (Shreyan asked for it on 29 December 2026). `main.js` loads it on every page once `ANALYTICS_TOKEN` is set. The token comes from the snippet that Cloudflare shows under Manage site, and it is public by design. Don’t paste the snippet into the pages as well, or visits count twice.
+
+- The numbers are in the Cloudflare dashboard under Web Analytics, for the past six months. It has visits, page views, pages, referring sites, countries, browsers and devices, but not unique visitors.
+- `spa=false` is there because the application adds a browser history entry for each of its four parts, and each would otherwise count as a page view.
+- It ignores everything after `?` in an address, so it can’t split visits by `utm_source`. Applications record that themselves (see “Applications”).
+- Only buildersquorum.com counts, so local previews don’t. Ad blockers, and Brave by default, stop the counter, so the real numbers are higher.
+- `privacy.html` says what is measured and by whom. Change it with the tool.
+
 ## Design system
 
 Black, ivory and one thin red line. Simpler means more elegant, not basic (Shreyan, 28 December 2026): few things on a screen, set large, with a lot of space.
@@ -140,7 +150,7 @@ Everything moves for a reason: it answers the pointer, follows the scroll or sho
 - [ ] Registration and payment for the evenings: pick the tool, put it on a subdomain, and link it from invitations. The request form on this site only collects requests
 - [x] 1200x630 PNG for `og:image` (`assets/og.png`, on every page, 21 December 2026)
 - [ ] Name the registered entity in the footer and on `terms.html`, and have a lawyer read `privacy.html` and `terms.html`
-- [ ] Analytics: none yet. If a counter is added, name it in `privacy.html`, which says the site runs none
+- [ ] Analytics: Cloudflare Web Analytics, counting once `ANALYTICS_TOKEN` in `main.js` is set. See “Visits”
 - [x] Form endpoint approved and set (Web3Forms), plus a privacy note next to the form
 - [x] Contact email in the footer (hello@buildersquorum.com, 19 October 2026)
 - [ ] Venues: about 20 confirmed listings with photos before the page is shared, each with written agreement to publish its contact, and a named owner who rechecks every listing every three months
